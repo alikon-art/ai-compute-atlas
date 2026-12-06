@@ -1,0 +1,783 @@
+{
+  "vendor": "Intel",
+  "architectures": [
+    {
+      "id": "xe-hpg",
+      "name": "Xe-HPG (Alchemist)",
+      "notes_zh": "XMX是独立脉动阵列（每Xe核16个1024位）；INT8为16位的2倍、INT4/INT2为4倍；FP32累加不降速；XMX无TF32/FP8/FP4。",
+      "notes_en": "XMX systolic arrays (16/Xe-core); INT8 2x, INT4/INT2 4x FP16 rate; FP32 accumulate full rate; no TF32/FP8/FP4."
+    },
+    {
+      "id": "xe-lpg-plus",
+      "name": "Xe-LPG+ (Arrow Lake-H)",
+      "notes_zh": "Xe-LPG加入与Xe-HPG相同的XMX独立脉动阵列；INT8为16位的2倍、INT4为4倍；FP32累加不降速；无TF32/FP8/FP4。",
+      "notes_en": "Xe-LPG plus Xe-HPG-style XMX; INT8 2x, INT4 4x FP16 rate; FP32 accumulate full rate; no TF32/FP8/FP4."
+    },
+    {
+      "id": "xe2",
+      "name": "Xe2 (Lunar Lake / Battlemage)",
+      "notes_zh": "XMX是独立脉动阵列（每Xe2核8个2048位）；INT8为16位的2倍、INT4为4倍，TF32为半速；FP32累加不降速；无FP8/FP4。",
+      "notes_en": "XMX systolic arrays (8x2048-bit/Xe2-core); INT8 2x, INT4 4x, TF32 0.5x FP16; FP32 accumulate full rate; no FP8/FP4."
+    },
+    {
+      "id": "xe3",
+      "name": "Xe3 (Panther Lake)",
+      "notes_zh": "XMX结构同Xe2；INT8为16位的2倍、INT4为4倍，TF32半速；FP32累加不降速；FP8仅在向量单元反量化，XMX无FP8/FP4。",
+      "notes_en": "XMX as Xe2: INT8 2x, INT4 4x, TF32 0.5x FP16; FP32 acc full rate; FP8 only dequantized in vector EU, no FP8/FP4 XMX."
+    }
+  ],
+  "products": [
+    {
+      "id": "arc-140t-285h",
+      "name": "Arc 140T (Core Ultra 9 285H)",
+      "short": "140T · 285H",
+      "line": "Core Ultra iGPU",
+      "generation": "Xe-LPG+ (Arrow Lake-H)",
+      "arch": "xe-lpg-plus",
+      "chip": "Arrow Lake-H",
+      "kind": "iGPU",
+      "year": 2025,
+      "units": {
+        "count": 8,
+        "label": "Xe-core"
+      },
+      "clock_mhz": 2350,
+      "memory": {
+        "capacity_gb": [
+          128
+        ],
+        "type": "LPDDR5X-8400 / DDR5-6400",
+        "bus_bits": 128,
+        "bandwidth_gbs": 134.4,
+        "shared": true
+      },
+      "power_w": 45,
+      "peaks": {
+        "fp32": {
+          "v": 4.81,
+          "s": "vector"
+        },
+        "tf32": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "bf16": {
+          "v": 38.5,
+          "s": "native"
+        },
+        "fp16": {
+          "v": 38.5,
+          "s": "native"
+        },
+        "fp16_acc16": {
+          "v": 38.5,
+          "s": "native"
+        },
+        "fp8": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "fp8_acc16": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "int8": {
+          "v": 77.0,
+          "s": "native"
+        },
+        "fp6": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "fp4": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "int4": {
+          "v": 154.0,
+          "s": "native"
+        }
+      },
+      "sparsity_2x": [],
+      "confidence": "derived",
+      "notes_zh": "8 Xe核×2.35GHz×4096=77 INT8 TOPS（官方）。“99平台TOPS”=GPU 77+NPU 13+CPU约9。带宽按LPDDR5X-8400，DDR5为102.4。",
+      "notes_en": "8 Xe x 2.35 GHz x 4096 = 77 INT8 TOPS (official). 99 platform TOPS = GPU 77 + NPU 13 + CPU ~9. BW: LPDDR5X-8400.",
+      "sources": [
+        {
+          "label": "Intel ARK, Core Ultra 9 285H specifications (Arc 140T, 2.35 GHz, GPU 77 / NPU 13 / overall 99 TOPS)",
+          "url": "https://www.intel.com/content/www/us/en/products/sku/241747/intel-core-ultra-9-processor-285h-24m-cache-up-to-5-40-ghz/specifications.html"
+        },
+        {
+          "label": "Intel, Introduction to the Xe-HPG Architecture (XMX ops/clk table, 275.2 TOPS @2.1 GHz)",
+          "url": "https://www.intel.com/content/www/us/en/developer/articles/technical/introduction-to-the-xe-hpg-architecture.html"
+        },
+        {
+          "label": "Intel SYCL joint_matrix extension spec (supported XMX type combos per arch; TF32 not on DG2/ARL-H, FP8/FP4 only on CRI)",
+          "url": "https://github.com/intel/llvm/blob/sycl/sycl/doc/extensions/experimental/sycl_ext_matrix/sycl_ext_oneapi_matrix.asciidoc"
+        },
+        {
+          "label": "Wccftech, Arrow Lake to feature Arc Xe-LPG Plus GPU with XMX",
+          "url": "https://wccftech.com/intel-arrow-lake-cpus-feature-arc-xe-lpg-plus-gpu-xmx-hardware-xess-acceleration/"
+        }
+      ]
+    },
+    {
+      "id": "arc-140v-258v",
+      "name": "Arc 140V (Core Ultra 7 258V)",
+      "short": "140V · 258V",
+      "line": "Core Ultra iGPU",
+      "generation": "Xe2 (Lunar Lake)",
+      "arch": "xe2",
+      "chip": "Lunar Lake",
+      "kind": "iGPU",
+      "year": 2024,
+      "units": {
+        "count": 8,
+        "label": "Xe-core"
+      },
+      "clock_mhz": 1950,
+      "memory": {
+        "capacity_gb": [
+          32
+        ],
+        "type": "LPDDR5X-8533 (on-package)",
+        "bus_bits": 128,
+        "bandwidth_gbs": 136.5,
+        "shared": true
+      },
+      "power_w": 17,
+      "peaks": {
+        "fp32": {
+          "v": 3.99,
+          "s": "vector"
+        },
+        "tf32": {
+          "v": 16.0,
+          "s": "native"
+        },
+        "bf16": {
+          "v": 31.9,
+          "s": "native"
+        },
+        "fp16": {
+          "v": 31.9,
+          "s": "native"
+        },
+        "fp16_acc16": {
+          "v": 31.9,
+          "s": "native"
+        },
+        "fp8": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "fp8_acc16": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "int8": {
+          "v": 63.9,
+          "s": "native"
+        },
+        "fp6": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "fp4": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "int4": {
+          "v": 127.8,
+          "s": "native"
+        }
+      },
+      "sparsity_2x": [],
+      "confidence": "derived",
+      "notes_zh": "8 Xe2核×1.95GHz×4096=64 INT8 TOPS（官方64）；288V为2.05GHz/67。平台115 TOPS=GPU 64+NPU 47+CPU 4。",
+      "notes_en": "8 Xe2 x 1.95 GHz x 4096 = 64 INT8 TOPS (official). 288V: 2.05 GHz/67. Platform 115 TOPS = GPU 64 + NPU 47 + CPU 4.",
+      "sources": [
+        {
+          "label": "Intel ARK, Core Ultra 7 258V specifications (Arc 140V, 1.95 GHz, GPU 64 / NPU 47 / overall 115 TOPS)",
+          "url": "https://www.intel.com/content/www/us/en/products/sku/240957/intel-core-ultra-7-processor-258v-12m-cache-up-to-4-80-ghz/specifications.html"
+        },
+        {
+          "label": "Notebookcheck, Intel reveals Xe2 architecture (8x 2048-bit XMX; FP16 2048, INT8 4096 ops/clk; INT2/INT4/INT8/FP16/BF16)",
+          "url": "https://www.notebookcheck.net/Intel-reveals-Xe2-Battlemage-GPU-architecture-initially-launching-with-Lunar-Lake-CPUs-in-low-power-form.843925.0.html"
+        },
+        {
+          "label": "Intel SYCL joint_matrix extension spec (supported XMX type combos per arch; TF32 not on DG2/ARL-H, FP8/FP4 only on CRI)",
+          "url": "https://github.com/intel/llvm/blob/sycl/sycl/doc/extensions/experimental/sycl_ext_matrix/sycl_ext_oneapi_matrix.asciidoc"
+        },
+        {
+          "label": "Intel Graphics Compiler vISA DPAS spec (OPS_PER_CHAN: TF32 1, FP16/BF16 2, INT8 4, INT4/INT2 8)",
+          "url": "https://github.com/intel/intel-graphics-compiler/blob/master/documentation/visa/instructions/DPAS.md"
+        }
+      ]
+    },
+    {
+      "id": "arc-130v-228v",
+      "name": "Arc 130V (Core Ultra 5 228V)",
+      "short": "130V · 228V",
+      "line": "Core Ultra iGPU",
+      "generation": "Xe2 (Lunar Lake)",
+      "arch": "xe2",
+      "chip": "Lunar Lake",
+      "kind": "iGPU",
+      "year": 2024,
+      "units": {
+        "count": 7,
+        "label": "Xe-core"
+      },
+      "clock_mhz": 1850,
+      "memory": {
+        "capacity_gb": [
+          32
+        ],
+        "type": "LPDDR5X-8533 (on-package)",
+        "bus_bits": 128,
+        "bandwidth_gbs": 136.5,
+        "shared": true
+      },
+      "power_w": 17,
+      "peaks": {
+        "fp32": {
+          "v": 3.32,
+          "s": "vector"
+        },
+        "tf32": {
+          "v": 13.3,
+          "s": "native"
+        },
+        "bf16": {
+          "v": 26.5,
+          "s": "native"
+        },
+        "fp16": {
+          "v": 26.5,
+          "s": "native"
+        },
+        "fp16_acc16": {
+          "v": 26.5,
+          "s": "native"
+        },
+        "fp8": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "fp8_acc16": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "int8": {
+          "v": 53.0,
+          "s": "native"
+        },
+        "fp6": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "fp4": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "int4": {
+          "v": 106.1,
+          "s": "native"
+        }
+      },
+      "sparsity_2x": [],
+      "confidence": "derived",
+      "notes_zh": "7 Xe2核×1.85GHz×4096=53 INT8 TOPS（官方53）。平台97 TOPS=GPU 53+NPU 40+CPU 4。TF32/INT4按DPAS每通道运算比推算。",
+      "notes_en": "7 Xe2 x 1.85 GHz x 4096 = 53 INT8 TOPS (official). Platform 97 TOPS = GPU 53 + NPU 40 + CPU 4. TF32/INT4 from DPAS ops ratio.",
+      "sources": [
+        {
+          "label": "Intel ARK, Core Ultra 5 228V specifications (Arc 130V, 1.85 GHz, GPU 53 / NPU 40 / overall 97 TOPS)",
+          "url": "https://www.intel.com/content/www/us/en/products/sku/240955/intel-core-ultra-5-processor-228v-8m-cache-up-to-4-50-ghz/specifications.html"
+        },
+        {
+          "label": "Notebookcheck, Intel reveals Xe2 architecture (8x 2048-bit XMX; FP16 2048, INT8 4096 ops/clk; INT2/INT4/INT8/FP16/BF16)",
+          "url": "https://www.notebookcheck.net/Intel-reveals-Xe2-Battlemage-GPU-architecture-initially-launching-with-Lunar-Lake-CPUs-in-low-power-form.843925.0.html"
+        },
+        {
+          "label": "Intel SYCL joint_matrix extension spec (supported XMX type combos per arch; TF32 not on DG2/ARL-H, FP8/FP4 only on CRI)",
+          "url": "https://github.com/intel/llvm/blob/sycl/sycl/doc/extensions/experimental/sycl_ext_matrix/sycl_ext_oneapi_matrix.asciidoc"
+        },
+        {
+          "label": "Intel Graphics Compiler vISA DPAS spec (OPS_PER_CHAN: TF32 1, FP16/BF16 2, INT8 4, INT4/INT2 8)",
+          "url": "https://github.com/intel/intel-graphics-compiler/blob/master/documentation/visa/instructions/DPAS.md"
+        }
+      ]
+    },
+    {
+      "id": "arc-b390-388h",
+      "name": "Arc B390 (Core Ultra X9 388H)",
+      "short": "B390 · 388H",
+      "line": "Core Ultra iGPU",
+      "generation": "Xe3 (Panther Lake)",
+      "arch": "xe3",
+      "chip": "Panther Lake 12Xe",
+      "kind": "iGPU",
+      "year": 2026,
+      "units": {
+        "count": 12,
+        "label": "Xe-core"
+      },
+      "clock_mhz": 2500,
+      "memory": {
+        "capacity_gb": [
+          96
+        ],
+        "type": "LPDDR5X-9600",
+        "bus_bits": 128,
+        "bandwidth_gbs": 153.6,
+        "shared": true
+      },
+      "power_w": 25,
+      "peaks": {
+        "fp32": {
+          "v": 7.68,
+          "s": "vector"
+        },
+        "tf32": {
+          "v": 30.7,
+          "s": "native"
+        },
+        "bf16": {
+          "v": 61.4,
+          "s": "native"
+        },
+        "fp16": {
+          "v": 61.4,
+          "s": "native"
+        },
+        "fp16_acc16": {
+          "v": 61.4,
+          "s": "native"
+        },
+        "fp8": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "fp8_acc16": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "int8": {
+          "v": 122.9,
+          "s": "native"
+        },
+        "fp6": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "fp4": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "int4": {
+          "v": 245.8,
+          "s": "native"
+        }
+      },
+      "sparsity_2x": [],
+      "confidence": "derived",
+      "notes_zh": "12 Xe3核×2.5GHz×4096=122.9 INT8 TOPS（ARK标122；架构发布时称约120）。X7 358H同为12核2.5GHz。FP8仅向量单元反量化，XMX不支持。",
+      "notes_en": "12 Xe3 x 2.5 GHz x 4096 = 122.9 INT8 TOPS (ARK 122; ~120 at arch reveal). X7 358H same 12 Xe/2.5 GHz. FP8 only dequant in XVE.",
+      "sources": [
+        {
+          "label": "Intel ARK, Core Ultra X9 388H specifications (Arc B390, 12 Xe-cores, 2.5 GHz, 122 GPU TOPS)",
+          "url": "https://www.intel.com/content/www/us/en/products/sku/245526/intel-core-ultra-x9-processor-388h-18m-cache-up-to-5-10-ghz/specifications.html"
+        },
+        {
+          "label": "Intel ARK, Core Ultra X7 358H specifications (Arc B390, 2.5 GHz, 122 GPU TOPS)",
+          "url": "https://www.intel.com/content/www/us/en/products/sku/245527/intel-core-ultra-x7-processor-358h-18m-cache-up-to-4-80-ghz/specifications.html"
+        },
+        {
+          "label": "Wccftech, Intel Xe3 graphics official (Xe3 XMX TF32 1024 / FP16 2048 / INT8 4096 / INT4, INT2 8192 ops/clk; FP8 dequant in XVE)",
+          "url": "https://wccftech.com/intel-xe3-graphics-official-50-percent-faster-than-xe2-xe3p-next-gen-arc-family/"
+        },
+        {
+          "label": "Intel SYCL joint_matrix extension spec (supported XMX type combos per arch; TF32 not on DG2/ARL-H, FP8/FP4 only on CRI)",
+          "url": "https://github.com/intel/llvm/blob/sycl/sycl/doc/extensions/experimental/sycl_ext_matrix/sycl_ext_oneapi_matrix.asciidoc"
+        }
+      ]
+    },
+    {
+      "id": "arc-a770-16gb",
+      "name": "Arc A770 16GB",
+      "short": "Arc A770",
+      "line": "Arc",
+      "generation": "A-series · Xe-HPG",
+      "arch": "xe-hpg",
+      "chip": "ACM-G10",
+      "kind": "dGPU",
+      "year": 2022,
+      "units": {
+        "count": 32,
+        "label": "Xe-core"
+      },
+      "clock_mhz": 2100,
+      "memory": {
+        "capacity_gb": [
+          16
+        ],
+        "type": "GDDR6",
+        "bus_bits": 256,
+        "bandwidth_gbs": 560,
+        "shared": false
+      },
+      "power_w": 225,
+      "peaks": {
+        "fp32": {
+          "v": 17.2,
+          "s": "vector"
+        },
+        "tf32": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "bf16": {
+          "v": 137.6,
+          "s": "native"
+        },
+        "fp16": {
+          "v": 137.6,
+          "s": "native"
+        },
+        "fp16_acc16": {
+          "v": 137.6,
+          "s": "native"
+        },
+        "fp8": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "fp8_acc16": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "int8": {
+          "v": 275.2,
+          "s": "native"
+        },
+        "fp6": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "fp4": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "int4": {
+          "v": 550.5,
+          "s": "native"
+        }
+      },
+      "sparsity_2x": [],
+      "confidence": "official",
+      "notes_zh": "Intel Xe-HPG文档：2.1GHz时FP16 137.6、INT8 275.2、FP32 17.2；INT4按其每时钟表。ARK另标262 INT8 TOPS（约合2.0GHz）。",
+      "notes_en": "Intel Xe-HPG doc @2.1 GHz: FP16 137.6, INT8 275.2, FP32 17.2; INT4 from its ops/clk table. ARK lists 262 INT8 TOPS (~2.0 GHz).",
+      "sources": [
+        {
+          "label": "Intel, Introduction to the Xe-HPG Architecture (XMX ops/clk table, 275.2 TOPS @2.1 GHz)",
+          "url": "https://www.intel.com/content/www/us/en/developer/articles/technical/introduction-to-the-xe-hpg-architecture.html"
+        },
+        {
+          "label": "Intel ARK, Arc A770 Graphics (16GB) specifications",
+          "url": "https://www.intel.com/content/www/us/en/products/sku/229151/intel-arc-a770-graphics-16gb/specifications.html"
+        },
+        {
+          "label": "Intel oneAPI GPU Optimization Guide 2025.0, Intel Xe GPU Architecture (Xe-HPG: 2048 FP16 / 4096 INT8 ops/clk per Xe-core)",
+          "url": "https://www.intel.com/content/www/us/en/docs/oneapi/optimization-guide-gpu/2025-0/intel-xe-gpu-architecture.html"
+        },
+        {
+          "label": "Intel SYCL joint_matrix extension spec (supported XMX type combos per arch; TF32 not on DG2/ARL-H, FP8/FP4 only on CRI)",
+          "url": "https://github.com/intel/llvm/blob/sycl/sycl/doc/extensions/experimental/sycl_ext_matrix/sycl_ext_oneapi_matrix.asciidoc"
+        }
+      ]
+    },
+    {
+      "id": "arc-b580",
+      "name": "Arc B580",
+      "short": "Arc B580",
+      "line": "Arc",
+      "generation": "B-series · Xe2-HPG",
+      "arch": "xe2",
+      "chip": "BMG-G21",
+      "kind": "dGPU",
+      "year": 2024,
+      "units": {
+        "count": 20,
+        "label": "Xe-core"
+      },
+      "clock_mhz": 2850,
+      "memory": {
+        "capacity_gb": [
+          12
+        ],
+        "type": "GDDR6",
+        "bus_bits": 192,
+        "bandwidth_gbs": 456,
+        "shared": false
+      },
+      "power_w": 190,
+      "peaks": {
+        "fp32": {
+          "v": 14.6,
+          "s": "vector"
+        },
+        "tf32": {
+          "v": 58.4,
+          "s": "native"
+        },
+        "bf16": {
+          "v": 116.7,
+          "s": "native"
+        },
+        "fp16": {
+          "v": 116.7,
+          "s": "native"
+        },
+        "fp16_acc16": {
+          "v": 116.7,
+          "s": "native"
+        },
+        "fp8": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "fp8_acc16": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "int8": {
+          "v": 233.5,
+          "s": "native"
+        },
+        "fp6": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "fp4": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "int4": {
+          "v": 466.9,
+          "s": "native"
+        }
+      },
+      "sparsity_2x": [],
+      "confidence": "derived",
+      "notes_zh": "20 Xe2核×2.85GHz峰值频率×4096=233 INT8 TOPS，与官方233一致；Intel标称图形频率为2670MHz。TF32为FP16的一半。",
+      "notes_en": "20 Xe2 x 2.85 GHz peak x 4096 = 233 INT8 TOPS (official 233); rated graphics clock 2670 MHz. TF32 = half FP16 rate.",
+      "sources": [
+        {
+          "label": "Intel ARK, Arc B580 Graphics specifications (233 INT8 TOPS)",
+          "url": "https://www.intel.com/content/www/us/en/products/sku/241598/intel-arc-b580-graphics/specifications.html"
+        },
+        {
+          "label": "KitGuru, Arc B580 Limited Edition review (rated 2670 MHz, peak 2850 MHz, BMG-G21)",
+          "url": "https://www.kitguru.net/components/graphic-cards/dominic-moass/intel-arc-b580-limited-edition-review/"
+        },
+        {
+          "label": "Notebookcheck, Intel reveals Xe2 architecture (8x 2048-bit XMX; FP16 2048, INT8 4096 ops/clk; INT2/INT4/INT8/FP16/BF16)",
+          "url": "https://www.notebookcheck.net/Intel-reveals-Xe2-Battlemage-GPU-architecture-initially-launching-with-Lunar-Lake-CPUs-in-low-power-form.843925.0.html"
+        },
+        {
+          "label": "Intel SYCL joint_matrix extension spec (supported XMX type combos per arch; TF32 not on DG2/ARL-H, FP8/FP4 only on CRI)",
+          "url": "https://github.com/intel/llvm/blob/sycl/sycl/doc/extensions/experimental/sycl_ext_matrix/sycl_ext_oneapi_matrix.asciidoc"
+        }
+      ]
+    },
+    {
+      "id": "arc-pro-b60",
+      "name": "Arc Pro B60 24GB",
+      "short": "Arc Pro B60",
+      "line": "Arc Pro",
+      "generation": "B-series · Xe2-HPG",
+      "arch": "xe2",
+      "chip": "BMG-G21",
+      "kind": "dGPU",
+      "year": 2025,
+      "units": {
+        "count": 20,
+        "label": "Xe-core"
+      },
+      "clock_mhz": 2400,
+      "memory": {
+        "capacity_gb": [
+          24
+        ],
+        "type": "GDDR6",
+        "bus_bits": 192,
+        "bandwidth_gbs": 456,
+        "shared": false
+      },
+      "power_w": 200,
+      "peaks": {
+        "fp32": {
+          "v": 12.3,
+          "s": "vector"
+        },
+        "tf32": {
+          "v": 49.2,
+          "s": "native"
+        },
+        "bf16": {
+          "v": 98.3,
+          "s": "native"
+        },
+        "fp16": {
+          "v": 98.3,
+          "s": "native"
+        },
+        "fp16_acc16": {
+          "v": 98.3,
+          "s": "native"
+        },
+        "fp8": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "fp8_acc16": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "int8": {
+          "v": 196.6,
+          "s": "native"
+        },
+        "fp6": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "fp4": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "int4": {
+          "v": 393.2,
+          "s": "native"
+        }
+      },
+      "sparsity_2x": [],
+      "confidence": "derived",
+      "notes_zh": "20 Xe2核×2.4GHz×4096=196.6 INT8 TOPS（官方197）。与B580同为BMG-G21，显存24GB；板卡功耗由厂商定在120–200W。",
+      "notes_en": "20 Xe2 x 2.4 GHz x 4096 = 196.6 INT8 TOPS (official 197). Same BMG-G21 as B580, 24 GB; partner TBP 120-200 W.",
+      "sources": [
+        {
+          "label": "Intel ARK, Arc Pro B60 Graphics specifications (197 INT8 TOPS)",
+          "url": "https://www.intel.com/content/www/us/en/products/sku/243916/intel-arc-pro-b60-graphics/specifications.html"
+        },
+        {
+          "label": "Notebookcheck, Intel reveals Xe2 architecture (8x 2048-bit XMX; FP16 2048, INT8 4096 ops/clk; INT2/INT4/INT8/FP16/BF16)",
+          "url": "https://www.notebookcheck.net/Intel-reveals-Xe2-Battlemage-GPU-architecture-initially-launching-with-Lunar-Lake-CPUs-in-low-power-form.843925.0.html"
+        },
+        {
+          "label": "Intel SYCL joint_matrix extension spec (supported XMX type combos per arch; TF32 not on DG2/ARL-H, FP8/FP4 only on CRI)",
+          "url": "https://github.com/intel/llvm/blob/sycl/sycl/doc/extensions/experimental/sycl_ext_matrix/sycl_ext_oneapi_matrix.asciidoc"
+        },
+        {
+          "label": "Intel Graphics Compiler vISA DPAS spec (OPS_PER_CHAN: TF32 1, FP16/BF16 2, INT8 4, INT4/INT2 8)",
+          "url": "https://github.com/intel/intel-graphics-compiler/blob/master/documentation/visa/instructions/DPAS.md"
+        }
+      ]
+    },
+    {
+      "id": "arc-pro-b70",
+      "name": "Arc Pro B70 32GB",
+      "short": "Arc Pro B70",
+      "line": "Arc Pro",
+      "generation": "B-series · Xe2-HPG",
+      "arch": "xe2",
+      "chip": "BMG-G31",
+      "kind": "dGPU",
+      "year": 2026,
+      "units": {
+        "count": 32,
+        "label": "Xe-core"
+      },
+      "clock_mhz": 2800,
+      "memory": {
+        "capacity_gb": [
+          32
+        ],
+        "type": "GDDR6",
+        "bus_bits": 256,
+        "bandwidth_gbs": 608,
+        "shared": false
+      },
+      "power_w": 230,
+      "peaks": {
+        "fp32": {
+          "v": 22.9,
+          "s": "vector"
+        },
+        "tf32": {
+          "v": 91.8,
+          "s": "native"
+        },
+        "bf16": {
+          "v": 183.5,
+          "s": "native"
+        },
+        "fp16": {
+          "v": 183.5,
+          "s": "native"
+        },
+        "fp16_acc16": {
+          "v": 183.5,
+          "s": "native"
+        },
+        "fp8": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "fp8_acc16": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "int8": {
+          "v": 367.0,
+          "s": "native"
+        },
+        "fp6": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "fp4": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "int4": {
+          "v": 734.0,
+          "s": "native"
+        }
+      },
+      "sparsity_2x": [],
+      "confidence": "derived",
+      "notes_zh": "32 Xe2核×2.8GHz最高频率×4096=367 INT8 TOPS（官方367）；Intel标称图形频率2280MHz。2026年3月发布，TBP 230W（可调160–290W）。",
+      "notes_en": "32 Xe2 x 2.8 GHz max x 4096 = 367 INT8 TOPS (official 367); rated graphics clock 2280 MHz. Mar 2026; TBP 230 W (160-290 W).",
+      "sources": [
+        {
+          "label": "Intel ARK, Arc Pro B70 Graphics specifications (367 INT8 TOPS)",
+          "url": "https://www.intel.com/content/www/us/en/products/sku/245797/intel-arc-pro-b70-graphics/specifications.html"
+        },
+        {
+          "label": "StorageReview, Intel Arc Pro B70 review (boost 2800 MHz, BMG-G31, FP32 22.94 TFLOPS)",
+          "url": "https://www.storagereview.com/review/intel-arc-pro-b70-review"
+        },
+        {
+          "label": "Notebookcheck, Intel reveals Xe2 architecture (8x 2048-bit XMX; FP16 2048, INT8 4096 ops/clk; INT2/INT4/INT8/FP16/BF16)",
+          "url": "https://www.notebookcheck.net/Intel-reveals-Xe2-Battlemage-GPU-architecture-initially-launching-with-Lunar-Lake-CPUs-in-low-power-form.843925.0.html"
+        },
+        {
+          "label": "Intel SYCL joint_matrix extension spec (supported XMX type combos per arch; TF32 not on DG2/ARL-H, FP8/FP4 only on CRI)",
+          "url": "https://github.com/intel/llvm/blob/sycl/sycl/doc/extensions/experimental/sycl_ext_matrix/sycl_ext_oneapi_matrix.asciidoc"
+        }
+      ]
+    }
+  ]
+}

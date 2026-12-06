@@ -1,0 +1,853 @@
+{
+  "vendor": "Apple",
+  "architectures": [
+    {
+      "id": "apple-m4-gpu",
+      "name": "Apple GPU (M4 generation)",
+      "notes_zh": "无矩阵单元，矩阵乘走 SIMD；每核每周期 FP32 256，FP16 同速（可与 FP32 并发）；BF16 经 FP32 运算",
+      "notes_en": "No matrix unit; matmul runs on SIMD. Per core/clk: FP32 256, FP16 same rate (co-issues with FP32); BF16 via FP32"
+    },
+    {
+      "id": "apple-m5-gpu",
+      "name": "Apple GPU + Neural Accelerators (M5 generation)",
+      "notes_zh": "每核含神经加速器：每周期 FP16/BF16 1024、INT8 约2048；FP16/FP32 累加同速；FP32 矩阵走 SIMD；FP8/FP4 软件转换",
+      "notes_en": "Per-core Neural Accelerator: FP16/BF16 1024, INT8 ~2048 /clk; FP16/FP32 acc same; FP32 matmul on SIMD; FP8/FP4 converted"
+    },
+    {
+      "id": "apple-m6-gpu",
+      "name": "Apple GPU + Neural Accelerators (M6 generation)",
+      "notes_zh": "神经加速器每核每周期 FP16/BF16 1024、INT8 2048（同 M5）；9to5Mac 称新增 FP8 硬件支持（Apple 稿未提），速率未公开",
+      "notes_en": "Neural Accelerators as M5 (FP16/BF16 1024, INT8 2048 /core/clk); 9to5Mac: native FP8 (not in Apple PR), rate unpublished"
+    }
+  ],
+  "products": [
+    {
+      "id": "apple-m4",
+      "name": "Apple M4 (10-core GPU)",
+      "short": "M4",
+      "line": "Mac (M series)",
+      "generation": "M4",
+      "arch": "apple-m4-gpu",
+      "chip": "G16G",
+      "kind": "SoC",
+      "year": 2024,
+      "units": {
+        "count": 10,
+        "label": "GPU core"
+      },
+      "clock_mhz": 1578,
+      "memory": {
+        "capacity_gb": [
+          16,
+          24,
+          32
+        ],
+        "type": "LPDDR5X-7500",
+        "bus_bits": 128,
+        "bandwidth_gbs": 120,
+        "shared": true
+      },
+      "power_w": null,
+      "peaks": {
+        "fp32": {
+          "v": 4.04,
+          "s": "vector"
+        },
+        "tf32": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "bf16": {
+          "v": 4.04,
+          "s": "vector"
+        },
+        "fp16": {
+          "v": 4.04,
+          "s": "vector"
+        },
+        "fp16_acc16": {
+          "v": 4.04,
+          "s": "vector"
+        },
+        "fp8": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "fp8_acc16": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "int8": {
+          "v": null,
+          "s": "unknown"
+        },
+        "fp6": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "fp4": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "int4": {
+          "v": null,
+          "s": "unsupported"
+        }
+      },
+      "sparsity_2x": [],
+      "confidence": "derived",
+      "notes_zh": "推算=10核×256×1578MHz（GPU 设备树最高P态）；无矩阵单元，FP16/BF16 按 SIMD 与 FP32 同速；INT8 SIMD 速率无可靠资料",
+      "notes_en": "Derived: 10 cores x 256 FLOP/clk x 1578 MHz (top GPU P-state). No matrix unit: FP16/BF16 at FP32 SIMD rate; INT8 SIMD rate unknown",
+      "sources": [
+        {
+          "label": "Apple Newsroom: Apple introduces M4 Pro and M4 Max (M4 120GB/s; M4 Pro 273GB/s; M4 Max 546GB/s)",
+          "url": "https://www.apple.com/newsroom/2024/10/apple-introduces-m4-pro-and-m4-max/"
+        },
+        {
+          "label": "maderix/apple-gpu-dvfs: GPU perf-states (M4 10-core peak 1578 MHz; M5 Max uncapped 1620 MHz)",
+          "url": "https://github.com/maderix/apple-gpu-dvfs"
+        },
+        {
+          "label": "Taras Zakharko: Investigating the GPU Neural Accelerators on Apple A19/M5 (per-core/clk rates)",
+          "url": "https://tzakharko.github.io/apple-neural-accelerators-benchmark/"
+        },
+        {
+          "label": "Wikipedia: Apple M4 (memory type, controllers, configurations)",
+          "url": "https://en.wikipedia.org/wiki/Apple_M4"
+        }
+      ]
+    },
+    {
+      "id": "apple-m4-pro",
+      "name": "Apple M4 Pro (20-core GPU)",
+      "short": "M4 Pro",
+      "line": "Mac (M series)",
+      "generation": "M4",
+      "arch": "apple-m4-gpu",
+      "chip": null,
+      "kind": "SoC",
+      "year": 2024,
+      "units": {
+        "count": 20,
+        "label": "GPU core"
+      },
+      "clock_mhz": 1578,
+      "memory": {
+        "capacity_gb": [
+          24,
+          48,
+          64
+        ],
+        "type": "LPDDR5X-8533",
+        "bus_bits": 256,
+        "bandwidth_gbs": 273,
+        "shared": true
+      },
+      "power_w": null,
+      "peaks": {
+        "fp32": {
+          "v": 8.08,
+          "s": "vector"
+        },
+        "tf32": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "bf16": {
+          "v": 8.08,
+          "s": "vector"
+        },
+        "fp16": {
+          "v": 8.08,
+          "s": "vector"
+        },
+        "fp16_acc16": {
+          "v": 8.08,
+          "s": "vector"
+        },
+        "fp8": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "fp8_acc16": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "int8": {
+          "v": null,
+          "s": "unknown"
+        },
+        "fp6": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "fp4": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "int4": {
+          "v": null,
+          "s": "unsupported"
+        }
+      },
+      "sparsity_2x": [],
+      "confidence": "derived",
+      "notes_zh": "推算=20核×256×1578MHz（powermetrics 实测最高频率）；无矩阵单元，FP16/BF16 按 SIMD 与 FP32 同速；INT8 速率未知",
+      "notes_en": "Derived: 20 cores x 256 FLOP/clk x 1578 MHz (powermetrics max). FP16/BF16 on SIMD at FP32 rate; INT8 rate unknown",
+      "sources": [
+        {
+          "label": "Apple Newsroom: Apple introduces M4 Pro and M4 Max (M4 120GB/s; M4 Pro 273GB/s; M4 Max 546GB/s)",
+          "url": "https://www.apple.com/newsroom/2024/10/apple-introduces-m4-pro-and-m4-max/"
+        },
+        {
+          "label": "Eclectic Light: Power Modes and Apple silicon GPUs (M4 Pro GPU max 1,578 MHz via powermetrics)",
+          "url": "https://eclecticlight.co/2025/01/06/power-modes-and-apple-silicon-gpus/"
+        },
+        {
+          "label": "Taras Zakharko: Investigating the GPU Neural Accelerators on Apple A19/M5 (per-core/clk rates)",
+          "url": "https://tzakharko.github.io/apple-neural-accelerators-benchmark/"
+        },
+        {
+          "label": "Wikipedia: Apple M4 (memory type, controllers, configurations)",
+          "url": "https://en.wikipedia.org/wiki/Apple_M4"
+        }
+      ]
+    },
+    {
+      "id": "apple-m4-max",
+      "name": "Apple M4 Max (40-core GPU)",
+      "short": "M4 Max",
+      "line": "Mac (M series)",
+      "generation": "M4",
+      "arch": "apple-m4-gpu",
+      "chip": null,
+      "kind": "SoC",
+      "year": 2024,
+      "units": {
+        "count": 40,
+        "label": "GPU core"
+      },
+      "clock_mhz": 1578,
+      "memory": {
+        "capacity_gb": [
+          48,
+          64,
+          128
+        ],
+        "type": "LPDDR5X-8533",
+        "bus_bits": 512,
+        "bandwidth_gbs": 546,
+        "shared": true
+      },
+      "power_w": null,
+      "peaks": {
+        "fp32": {
+          "v": 16.16,
+          "s": "vector"
+        },
+        "tf32": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "bf16": {
+          "v": 16.16,
+          "s": "vector"
+        },
+        "fp16": {
+          "v": 16.16,
+          "s": "vector"
+        },
+        "fp16_acc16": {
+          "v": 16.16,
+          "s": "vector"
+        },
+        "fp8": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "fp8_acc16": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "int8": {
+          "v": null,
+          "s": "unknown"
+        },
+        "fp6": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "fp4": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "int4": {
+          "v": null,
+          "s": "unsupported"
+        }
+      },
+      "sparsity_2x": [],
+      "confidence": "derived",
+      "notes_zh": "推算=40核×256×1578MHz（假定与 M4/M4 Pro 同最高P态，未见实测）；FP16/BF16 按 SIMD 与 FP32 同速；Metal 4.1 FP8 为模拟",
+      "notes_en": "Derived: 40 x 256 x 1578 MHz (clock assumed = M4/M4 Pro top state). FP16/BF16 at FP32 SIMD rate; Metal 4.1 FP8 emulated",
+      "sources": [
+        {
+          "label": "Apple Newsroom: Apple introduces M4 Pro and M4 Max (M4 120GB/s; M4 Pro 273GB/s; M4 Max 546GB/s)",
+          "url": "https://www.apple.com/newsroom/2024/10/apple-introduces-m4-pro-and-m4-max/"
+        },
+        {
+          "label": "Eclectic Light: Power Modes and Apple silicon GPUs (M4 Pro GPU max 1,578 MHz via powermetrics)",
+          "url": "https://eclecticlight.co/2025/01/06/power-modes-and-apple-silicon-gpus/"
+        },
+        {
+          "label": "maderix/apple-gpu-dvfs: GPU perf-states (M4 10-core peak 1578 MHz; M5 Max uncapped 1620 MHz)",
+          "url": "https://github.com/maderix/apple-gpu-dvfs"
+        },
+        {
+          "label": "Rigel (arXiv 2606.12765): Metal 4.1 tensor path on M4 Max; FP8 matmul emulated (~0.9x FP16)",
+          "url": "https://arxiv.org/html/2606.12765"
+        },
+        {
+          "label": "Wikipedia: Apple M4 (memory type, controllers, configurations)",
+          "url": "https://en.wikipedia.org/wiki/Apple_M4"
+        }
+      ]
+    },
+    {
+      "id": "apple-m5",
+      "name": "Apple M5 (10-core GPU)",
+      "short": "M5",
+      "line": "Mac (M series)",
+      "generation": "M5",
+      "arch": "apple-m5-gpu",
+      "chip": "G17G",
+      "kind": "SoC",
+      "year": 2025,
+      "units": {
+        "count": 10,
+        "label": "GPU core"
+      },
+      "clock_mhz": 1578,
+      "memory": {
+        "capacity_gb": [
+          16,
+          24,
+          32
+        ],
+        "type": "LPDDR5X-9600",
+        "bus_bits": 128,
+        "bandwidth_gbs": 153,
+        "shared": true
+      },
+      "power_w": null,
+      "peaks": {
+        "fp32": {
+          "v": 4.04,
+          "s": "vector"
+        },
+        "tf32": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "bf16": {
+          "v": 16.16,
+          "s": "native"
+        },
+        "fp16": {
+          "v": 16.16,
+          "s": "native"
+        },
+        "fp16_acc16": {
+          "v": 16.16,
+          "s": "native"
+        },
+        "fp8": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "fp8_acc16": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "int8": {
+          "v": 32.32,
+          "s": "native"
+        },
+        "fp6": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "fp4": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "int4": {
+          "v": null,
+          "s": "unsupported"
+        }
+      },
+      "sparsity_2x": [],
+      "confidence": "derived",
+      "notes_zh": "推算=10核×1578MHz(powermetrics)×每核每周期 FP16/BF16 1024、INT8 2048、FP32 256；实测 FP16 约14.2T；FP8/FP4 仅软件转换",
+      "notes_en": "Derived: 10 x 1578 MHz x per core/clk FP16/BF16 1024, INT8 2048, FP32 256; FP16 GEMM measured ~14.2T; FP8/FP4 software only",
+      "sources": [
+        {
+          "label": "Apple Newsroom: Apple unleashes M5 (10-core GPU, 153GB/s, >4x peak GPU AI compute vs M4)",
+          "url": "https://www.apple.com/newsroom/2025/10/apple-unleashes-m5-the-next-big-leap-in-ai-performance-for-apple-silicon/"
+        },
+        {
+          "label": "Michael's Tinkerings: Apple M5 GPU roofline (powermetrics top GPU state 1,578 MHz; FP16 SIMD 2x)",
+          "url": "https://www.michaelstinkerings.org/apple-m5-gpu-roofline-analysis/"
+        },
+        {
+          "label": "Taras Zakharko: Investigating the GPU Neural Accelerators on Apple A19/M5 (per-core/clk rates)",
+          "url": "https://tzakharko.github.io/apple-neural-accelerators-benchmark/"
+        },
+        {
+          "label": "Anemll fp8-mlp-metal41-bench: M5 / M5 Max FP16, FP8, INT8 GEMM measurements",
+          "url": "https://github.com/Anemll/fp8-mlp-metal41-bench"
+        },
+        {
+          "label": "kaaburgh/apple-matrix-capabilities: per-dtype matmul ratios on M5/M5 Pro/M5 Max/M6 (BF16 = FP16 rate)",
+          "url": "https://github.com/kaaburgh/apple-matrix-capabilities/blob/main/matrix/MATRIX.md"
+        },
+        {
+          "label": "Apple Tech Talk: Accelerate ML workloads with the M5 and A19 GPUs (bfloat tensors added in 26.1)",
+          "url": "https://developer.apple.com/videos/play/tech-talks/111432/"
+        },
+        {
+          "label": "Wikipedia: Apple M5 (LPDDR5X-9600, configurations, die structure)",
+          "url": "https://en.wikipedia.org/wiki/Apple_M5"
+        }
+      ]
+    },
+    {
+      "id": "apple-m5-pro",
+      "name": "Apple M5 Pro (20-core GPU)",
+      "short": "M5 Pro",
+      "line": "Mac (M series)",
+      "generation": "M5",
+      "arch": "apple-m5-gpu",
+      "chip": "G17S",
+      "kind": "SoC",
+      "year": 2026,
+      "units": {
+        "count": 20,
+        "label": "GPU core"
+      },
+      "clock_mhz": 1620,
+      "memory": {
+        "capacity_gb": [
+          24,
+          48,
+          64
+        ],
+        "type": "LPDDR5X-9600",
+        "bus_bits": 256,
+        "bandwidth_gbs": 307,
+        "shared": true
+      },
+      "power_w": null,
+      "peaks": {
+        "fp32": {
+          "v": 8.29,
+          "s": "vector"
+        },
+        "tf32": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "bf16": {
+          "v": 33.18,
+          "s": "native"
+        },
+        "fp16": {
+          "v": 33.18,
+          "s": "native"
+        },
+        "fp16_acc16": {
+          "v": 33.18,
+          "s": "native"
+        },
+        "fp8": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "fp8_acc16": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "int8": {
+          "v": 66.36,
+          "s": "native"
+        },
+        "fp6": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "fp4": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "int4": {
+          "v": null,
+          "s": "unsupported"
+        }
+      },
+      "sparsity_2x": [],
+      "confidence": "derived",
+      "notes_zh": "推算=20核×1620MHz×每核每周期 FP16/BF16 1024、INT8 2048；频率按同 G17S 架构的 M5 Max 取值（未实测）；实测 FP16/BF16 约32T",
+      "notes_en": "Derived: 20 x 1620 MHz x FP16/BF16 1024, INT8 2048 per core/clk; clock assumed = M5 Max (same G17S); BF16/FP16 measured ~32T",
+      "sources": [
+        {
+          "label": "Apple Newsroom: Apple debuts M5 Pro and M5 Max (20/40-core GPU, 307/614GB/s)",
+          "url": "https://www.apple.com/newsroom/2026/03/apple-debuts-m5-pro-and-m5-max-to-supercharge-the-most-demanding-pro-workflows/"
+        },
+        {
+          "label": "Apple MacBook Pro tech specs (memory configurations, bandwidth)",
+          "url": "https://www.apple.com/macbook-pro/specs/"
+        },
+        {
+          "label": "kaaburgh/apple-matrix-capabilities: per-dtype matmul ratios on M5/M5 Pro/M5 Max/M6 (BF16 = FP16 rate)",
+          "url": "https://github.com/kaaburgh/apple-matrix-capabilities/blob/main/matrix/MATRIX.md"
+        },
+        {
+          "label": "Taras Zakharko: Investigating the GPU Neural Accelerators on Apple A19/M5 (per-core/clk rates)",
+          "url": "https://tzakharko.github.io/apple-neural-accelerators-benchmark/"
+        },
+        {
+          "label": "feedback-assistant report #830: M5 Max GPU ~1.62 GHz healthy (powermetrics/macmon)",
+          "url": "https://github.com/feedback-assistant/reports/issues/830"
+        },
+        {
+          "label": "Wikipedia: Apple M5 (LPDDR5X-9600, configurations, die structure)",
+          "url": "https://en.wikipedia.org/wiki/Apple_M5"
+        }
+      ]
+    },
+    {
+      "id": "apple-m5-max",
+      "name": "Apple M5 Max (40-core GPU)",
+      "short": "M5 Max",
+      "line": "Mac (M series)",
+      "generation": "M5",
+      "arch": "apple-m5-gpu",
+      "chip": "G17S",
+      "kind": "SoC",
+      "year": 2026,
+      "units": {
+        "count": 40,
+        "label": "GPU core"
+      },
+      "clock_mhz": 1620,
+      "memory": {
+        "capacity_gb": [
+          48,
+          64,
+          128
+        ],
+        "type": "LPDDR5X-9600",
+        "bus_bits": 512,
+        "bandwidth_gbs": 614,
+        "shared": true
+      },
+      "power_w": null,
+      "peaks": {
+        "fp32": {
+          "v": 16.59,
+          "s": "vector"
+        },
+        "tf32": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "bf16": {
+          "v": 66.36,
+          "s": "native"
+        },
+        "fp16": {
+          "v": 66.36,
+          "s": "native"
+        },
+        "fp16_acc16": {
+          "v": 66.36,
+          "s": "native"
+        },
+        "fp8": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "fp8_acc16": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "int8": {
+          "v": 132.71,
+          "s": "native"
+        },
+        "fp6": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "fp4": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "int4": {
+          "v": null,
+          "s": "unsupported"
+        }
+      },
+      "sparsity_2x": [],
+      "confidence": "derived",
+      "notes_zh": "推算=40核×1620MHz(powermetrics)×每核每周期 FP16/BF16 1024、INT8 2048；实测 FP16 达65.6T、INT8 109–127T；FP8同FP16速",
+      "notes_en": "Derived: 40 x 1620 MHz (powermetrics) x FP16/BF16 1024, INT8 2048/clk; measured FP16 up to 65.6T, INT8 109-127T; FP8 = FP16 speed",
+      "sources": [
+        {
+          "label": "Apple Newsroom: Apple debuts M5 Pro and M5 Max (20/40-core GPU, 307/614GB/s)",
+          "url": "https://www.apple.com/newsroom/2026/03/apple-debuts-m5-pro-and-m5-max-to-supercharge-the-most-demanding-pro-workflows/"
+        },
+        {
+          "label": "Apple MacBook Pro tech specs (memory configurations, bandwidth)",
+          "url": "https://www.apple.com/macbook-pro/specs/"
+        },
+        {
+          "label": "feedback-assistant report #830: M5 Max GPU ~1.62 GHz healthy (powermetrics/macmon)",
+          "url": "https://github.com/feedback-assistant/reports/issues/830"
+        },
+        {
+          "label": "maderix/apple-gpu-dvfs: GPU perf-states (M4 10-core peak 1578 MHz; M5 Max uncapped 1620 MHz)",
+          "url": "https://github.com/maderix/apple-gpu-dvfs"
+        },
+        {
+          "label": "arXiv 2611.00486: M5 Max matmul2d FP16 54.9-65.6 TFLOPS, INT8 109-127 TOPS",
+          "url": "https://arxiv.org/html/2611.00486v1"
+        },
+        {
+          "label": "Anemll fp8-mlp-metal41-bench: M5 / M5 Max FP16, FP8, INT8 GEMM measurements",
+          "url": "https://github.com/Anemll/fp8-mlp-metal41-bench"
+        },
+        {
+          "label": "kaaburgh/apple-matrix-capabilities: per-dtype matmul ratios on M5/M5 Pro/M5 Max/M6 (BF16 = FP16 rate)",
+          "url": "https://github.com/kaaburgh/apple-matrix-capabilities/blob/main/matrix/MATRIX.md"
+        },
+        {
+          "label": "Taras Zakharko: Investigating the GPU Neural Accelerators on Apple A19/M5 (per-core/clk rates)",
+          "url": "https://tzakharko.github.io/apple-neural-accelerators-benchmark/"
+        }
+      ]
+    },
+    {
+      "id": "apple-m5-ultra",
+      "name": "Apple M5 Ultra (80-core GPU)",
+      "short": "M5 Ultra",
+      "line": "Mac (M series)",
+      "generation": "M5",
+      "arch": "apple-m5-gpu",
+      "chip": null,
+      "kind": "SoC",
+      "year": 2026,
+      "units": {
+        "count": 80,
+        "label": "GPU core"
+      },
+      "clock_mhz": 1620,
+      "memory": {
+        "capacity_gb": [
+          96,
+          256,
+          512
+        ],
+        "type": "LPDDR5X-9600",
+        "bus_bits": 1024,
+        "bandwidth_gbs": 1228,
+        "shared": true
+      },
+      "power_w": null,
+      "peaks": {
+        "fp32": {
+          "v": 33.18,
+          "s": "vector"
+        },
+        "tf32": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "bf16": {
+          "v": 132.71,
+          "s": "native"
+        },
+        "fp16": {
+          "v": 132.71,
+          "s": "native"
+        },
+        "fp16_acc16": {
+          "v": 132.71,
+          "s": "native"
+        },
+        "fp8": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "fp8_acc16": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "int8": {
+          "v": 265.42,
+          "s": "native"
+        },
+        "fp6": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "fp4": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "int4": {
+          "v": null,
+          "s": "unsupported"
+        }
+      },
+      "sparsity_2x": [],
+      "confidence": "derived",
+      "notes_zh": "推算=80核×1620MHz×每核每周期 FP16/BF16 1024、INT8 2048；频率为 MLX 负载下观测峰值；两颗 M5 Max 组成四芯粒；未见矩阵实测",
+      "notes_en": "Derived: 80 x 1620 MHz (peak seen under MLX load) x FP16/BF16 1024, INT8 2048/clk; 2x M5 Max (quad-die); no matmul benchmark yet",
+      "sources": [
+        {
+          "label": "Apple Newsroom: Apple introduces M6 and M5 Ultra (80-core GPU, 1.2TB/s; M6 12-core GPU, 170GB/s)",
+          "url": "https://www.apple.com/newsroom/2026/08/apple-introduces-m6-and-m5-ultra-for-a-big-leap-in-performance-and-ai-compute/"
+        },
+        {
+          "label": "Apple Mac Studio tech specs (M5 Max / M5 Ultra memory and bandwidth)",
+          "url": "https://www.apple.com/mac-studio/specs/"
+        },
+        {
+          "label": "Notebookcheck: Apple M5 Ultra 80-Core GPU (1.62 GHz observed under MLX load)",
+          "url": "https://www.notebookcheck.net/Apple-M5-Ultra-80-Core-GPU-Benchmarks-and-Specs.1452583.0.html"
+        },
+        {
+          "label": "Taras Zakharko: Investigating the GPU Neural Accelerators on Apple A19/M5 (per-core/clk rates)",
+          "url": "https://tzakharko.github.io/apple-neural-accelerators-benchmark/"
+        },
+        {
+          "label": "kaaburgh/apple-matrix-capabilities: per-dtype matmul ratios on M5/M5 Pro/M5 Max/M6 (BF16 = FP16 rate)",
+          "url": "https://github.com/kaaburgh/apple-matrix-capabilities/blob/main/matrix/MATRIX.md"
+        },
+        {
+          "label": "Wikipedia: Apple M5 (LPDDR5X-9600, configurations, die structure)",
+          "url": "https://en.wikipedia.org/wiki/Apple_M5"
+        }
+      ]
+    },
+    {
+      "id": "apple-m6",
+      "name": "Apple M6 (12-core GPU)",
+      "short": "M6",
+      "line": "Mac (M series)",
+      "generation": "M6",
+      "arch": "apple-m6-gpu",
+      "chip": "G18G",
+      "kind": "SoC",
+      "year": 2026,
+      "units": {
+        "count": 12,
+        "label": "GPU core"
+      },
+      "clock_mhz": 1735,
+      "memory": {
+        "capacity_gb": [
+          16,
+          24,
+          32
+        ],
+        "type": "LPDDR5X",
+        "bus_bits": 128,
+        "bandwidth_gbs": 170,
+        "shared": true
+      },
+      "power_w": null,
+      "peaks": {
+        "fp32": {
+          "v": 5.33,
+          "s": "vector"
+        },
+        "tf32": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "bf16": {
+          "v": 21.32,
+          "s": "native"
+        },
+        "fp16": {
+          "v": 21.32,
+          "s": "native"
+        },
+        "fp16_acc16": {
+          "v": 21.32,
+          "s": "native"
+        },
+        "fp8": {
+          "v": null,
+          "s": "unknown"
+        },
+        "fp8_acc16": {
+          "v": null,
+          "s": "unknown"
+        },
+        "int8": {
+          "v": 42.64,
+          "s": "native"
+        },
+        "fp6": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "fp4": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "int4": {
+          "v": null,
+          "s": "unsupported"
+        }
+      },
+      "sparsity_2x": [],
+      "confidence": "derived",
+      "notes_zh": "推算=12核×1735MHz(powermetrics)×每核每周期 FP16/BF16 1024、INT8 2048；FP8 原生支持，速率未公开（社区测约2×FP16）；16GB 版153GB/s",
+      "notes_en": "Derived: 12 x 1735 MHz x FP16/BF16 1024, INT8 2048/clk. FP8 native, rate unpublished (community probe ~2x FP16). 16GB SKU: 153GB/s",
+      "sources": [
+        {
+          "label": "Apple Newsroom: Apple introduces M6 and M5 Ultra (80-core GPU, 1.2TB/s; M6 12-core GPU, 170GB/s)",
+          "url": "https://www.apple.com/newsroom/2026/08/apple-introduces-m6-and-m5-ultra-for-a-big-leap-in-performance-and-ai-compute/"
+        },
+        {
+          "label": "Apple Mac mini tech specs (M6: 16GB 153GB/s, 24/32GB 170GB/s)",
+          "url": "https://www.apple.com/mac-mini/specs/"
+        },
+        {
+          "label": "9to5Mac: Apple launches M6 and M5 Ultra (M6 FP8 natively in hardware; M5 via software)",
+          "url": "https://9to5mac.com/2026/08/25/apple-launches-next-gen-apple-silicon-chips-m6-and-m5-ultra/"
+        },
+        {
+          "label": "nyaa.sh Mac mini M6 review: GPU pinned at 1,735 MHz (powermetrics)",
+          "url": "https://nyaa.sh/reviews/mac-mini-m6-gaming"
+        },
+        {
+          "label": "Notebookcheck: Apple M6 12-Core GPU (1735 MHz boost)",
+          "url": "https://www.notebookcheck.net/Apple-M6-12-Core-GPU-Benchmarks-and-Specs.1401995.0.html"
+        },
+        {
+          "label": "kaaburgh/apple-matrix-capabilities: per-dtype matmul ratios on M5/M5 Pro/M5 Max/M6 (BF16 = FP16 rate)",
+          "url": "https://github.com/kaaburgh/apple-matrix-capabilities/blob/main/matrix/MATRIX.md"
+        },
+        {
+          "label": "Taras Zakharko: Investigating the GPU Neural Accelerators on Apple A19/M5 (per-core/clk rates)",
+          "url": "https://tzakharko.github.io/apple-neural-accelerators-benchmark/"
+        }
+      ]
+    }
+  ]
+}

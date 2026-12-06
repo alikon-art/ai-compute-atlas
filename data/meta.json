@@ -1,0 +1,15 @@
+{
+  "asOf": "2026-12",
+  "defaultSelection": [
+    "rtx-5070-ti",
+    "rtx-5090",
+    "gb10",
+    "radeon-890m-ryzen-ai-9-hx-370",
+    "radeon-8060s-ryzen-ai-max-plus-395",
+    "rx-9070-xt",
+    "arc-b390-388h",
+    "arc-b580",
+    "apple-m5-max",
+    "apple-m6"
+  ]
+}

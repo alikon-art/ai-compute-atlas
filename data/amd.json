@@ -1,0 +1,1338 @@
+{
+  "vendor": "AMD",
+  "architectures": [
+    {
+      "id": "rdna3",
+      "name": "RDNA3",
+      "notes_zh": "WMMA 内部调用 DOT 点积指令、复用向量 SIMD，无独立矩阵单元；INT8 与 FP16 同速，INT4 翻倍；无 FP8/FP4/TF32/稀疏",
+      "notes_en": "WMMA runs via DOT ops on the vector SIMDs (no separate matrix unit); INT8 = FP16 rate, INT4 2x; no FP8/FP4/TF32/sparsity"
+    },
+    {
+      "id": "rdna3-5",
+      "name": "RDNA3.5",
+      "notes_zh": "WMMA 同 RDNA3（gfx1150/1151）：复用向量 SIMD，无独立矩阵单元；INT8 与 FP16 同速，INT4 翻倍；无 FP8/FP4/稀疏",
+      "notes_en": "Same WMMA as RDNA3 (gfx1150/1151): vector-SIMD based; INT8 = FP16 rate, INT4 2x; no FP8/FP4/TF32/sparsity"
+    },
+    {
+      "id": "rdna4",
+      "name": "RDNA4",
+      "notes_zh": "每CU每周期 FP16 1024、FP8/INT8 2048、INT4 4096；FP32累加全速，FP8仅FP32累加；4:2稀疏；无FP4/TF32",
+      "notes_en": "Per CU/clk: FP16/BF16 1024, FP8/INT8 2048, INT4 4096; FP32 acc full rate; FP8 acc FP32 only; 4:2 sparsity; no FP4/TF32"
+    },
+    {
+      "id": "cdna3",
+      "name": "CDNA3",
+      "notes_zh": "独立 Matrix Core；每CU每周期 TF32 1024、FP16 2048、FP8/INT8 4096；FP8为FNUZ；2:4稀疏；无INT4矩阵",
+      "notes_en": "Dedicated Matrix Cores; per CU/clk TF32 1024, FP16 2048, FP8/INT8 4096; FP8 is FNUZ; 2:4 sparsity; no INT4 MFMA"
+    },
+    {
+      "id": "cdna4",
+      "name": "CDNA4",
+      "notes_zh": "≤16 位矩阵每 CU 吞吐翻倍；新增 OCP FP8、MXFP6/MXFP4（FP6 与 FP4 同速）；TF32 改 BF16 软件模拟；FP64 矩阵减半",
+      "notes_en": "2x per-CU matrix rate for <=16-bit; adds OCP FP8, MXFP6/MXFP4 (FP6 = FP4); TF32 via BF16 emulation; FP64 matrix halved"
+    }
+  ],
+  "products": [
+    {
+      "id": "radeon-760m-ryzen-5-7640hs",
+      "name": "Radeon 760M (Ryzen 5 7640HS)",
+      "short": "760M · 7640HS",
+      "line": "Ryzen APU",
+      "generation": "RDNA3 (Phoenix/Hawk Point)",
+      "arch": "rdna3",
+      "chip": "Phoenix",
+      "kind": "iGPU",
+      "year": 2023,
+      "units": {
+        "count": 8,
+        "label": "CU"
+      },
+      "clock_mhz": 2600,
+      "memory": {
+        "capacity_gb": [
+          256
+        ],
+        "type": "LPDDR5X-7500 / DDR5-5600",
+        "bus_bits": 128,
+        "bandwidth_gbs": 120.0,
+        "shared": true
+      },
+      "power_w": 45,
+      "peaks": {
+        "fp32": {
+          "v": 5.32,
+          "s": "vector"
+        },
+        "tf32": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "bf16": {
+          "v": 10.65,
+          "s": "native"
+        },
+        "fp16": {
+          "v": 10.65,
+          "s": "native"
+        },
+        "fp16_acc16": {
+          "v": 10.65,
+          "s": "native"
+        },
+        "fp8": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "fp8_acc16": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "int8": {
+          "v": 10.65,
+          "s": "native"
+        },
+        "fp6": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "fp4": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "int4": {
+          "v": 21.3,
+          "s": "native"
+        }
+      },
+      "sparsity_2x": [],
+      "confidence": "derived",
+      "notes_zh": "推算=CU×频率×512（FP16/INT8）/1024（INT4）/256（FP32 含双发射）；带宽取决于笔记本/迷你主机内存，表中为 LPDDR5X-7500；功耗为 SoC TDP",
+      "notes_en": "Derived: CU x clk x 512 FP16/BF16/INT8, 1024 INT4, 256 FP32 (dual-issue). BW depends on laptop/mini-PC memory; LPDDR5X-7500 shown",
+      "sources": [
+        {
+          "label": "AMD Ryzen 5 7640HS product specifications",
+          "url": "https://www.amd.com/en/products/processors/laptop/ryzen/7000-series/amd-ryzen-5-7640hs.html"
+        },
+        {
+          "label": "AMD GPUOpen: How to accelerate AI applications on RDNA 3 using WMMA (FLOPS/clock/CU table)",
+          "url": "https://gpuopen.com/learn/wmma_on_rdna3/"
+        },
+        {
+          "label": "AMD ROCm Matrix Instruction Calculator (WMMA cycles; gfx1150/1151 mapped to RDNA3)",
+          "url": "https://github.com/ROCm/amd_matrix_instruction_calculator"
+        },
+        {
+          "label": "AMD ROCm docs: Data types and precision support",
+          "url": "https://rocm.docs.amd.com/en/latest/reference/precision-support.html"
+        },
+        {
+          "label": "Chips and Cheese: Examining AMD's RDNA 4 changes in LLVM (quotes RDNA3 ISA: WMMA uses DOT instructions)",
+          "url": "https://chipsandcheese.com/2024/01/28/examining-amds-rdna-4-changes-in-llvm/"
+        }
+      ]
+    },
+    {
+      "id": "radeon-780m-ryzen-7-8845hs",
+      "name": "Radeon 780M (Ryzen 7 8845HS)",
+      "short": "780M · 8845HS",
+      "line": "Ryzen APU",
+      "generation": "RDNA3 (Phoenix/Hawk Point)",
+      "arch": "rdna3",
+      "chip": "Hawk Point",
+      "kind": "iGPU",
+      "year": 2023,
+      "units": {
+        "count": 12,
+        "label": "CU"
+      },
+      "clock_mhz": 2700,
+      "memory": {
+        "capacity_gb": [
+          256
+        ],
+        "type": "LPDDR5X-7500 / DDR5-5600",
+        "bus_bits": 128,
+        "bandwidth_gbs": 120.0,
+        "shared": true
+      },
+      "power_w": 45,
+      "peaks": {
+        "fp32": {
+          "v": 8.29,
+          "s": "vector"
+        },
+        "tf32": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "bf16": {
+          "v": 16.59,
+          "s": "native"
+        },
+        "fp16": {
+          "v": 16.59,
+          "s": "native"
+        },
+        "fp16_acc16": {
+          "v": 16.59,
+          "s": "native"
+        },
+        "fp8": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "fp8_acc16": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "int8": {
+          "v": 16.59,
+          "s": "native"
+        },
+        "fp6": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "fp4": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "int4": {
+          "v": 33.18,
+          "s": "native"
+        }
+      },
+      "sparsity_2x": [],
+      "confidence": "derived",
+      "notes_zh": "推算=CU×频率×512（FP16/INT8）/1024（INT4）/256（FP32 含双发射）；带宽取决于笔记本/迷你主机内存，表中为 LPDDR5X-7500；功耗为 SoC TDP",
+      "notes_en": "Derived: CU x clk x 512 FP16/BF16/INT8, 1024 INT4, 256 FP32 (dual-issue). BW depends on laptop/mini-PC memory; LPDDR5X-7500 shown",
+      "sources": [
+        {
+          "label": "AMD Ryzen 7 8845HS product specifications",
+          "url": "https://www.amd.com/en/products/processors/laptop/ryzen/8000-series/amd-ryzen-7-8845hs.html"
+        },
+        {
+          "label": "AMD GPUOpen: How to accelerate AI applications on RDNA 3 using WMMA (FLOPS/clock/CU table)",
+          "url": "https://gpuopen.com/learn/wmma_on_rdna3/"
+        },
+        {
+          "label": "AMD ROCm Matrix Instruction Calculator (WMMA cycles; gfx1150/1151 mapped to RDNA3)",
+          "url": "https://github.com/ROCm/amd_matrix_instruction_calculator"
+        },
+        {
+          "label": "AMD ROCm docs: Data types and precision support",
+          "url": "https://rocm.docs.amd.com/en/latest/reference/precision-support.html"
+        },
+        {
+          "label": "Chips and Cheese: Examining AMD's RDNA 4 changes in LLVM (quotes RDNA3 ISA: WMMA uses DOT instructions)",
+          "url": "https://chipsandcheese.com/2024/01/28/examining-amds-rdna-4-changes-in-llvm/"
+        }
+      ]
+    },
+    {
+      "id": "radeon-880m-ryzen-ai-9-365",
+      "name": "Radeon 880M (Ryzen AI 9 365)",
+      "short": "880M · AI 9 365",
+      "line": "Ryzen APU",
+      "generation": "RDNA3.5 (Strix/Gorgon Point)",
+      "arch": "rdna3-5",
+      "chip": "Strix Point",
+      "kind": "iGPU",
+      "year": 2024,
+      "units": {
+        "count": 12,
+        "label": "CU"
+      },
+      "clock_mhz": 2900,
+      "memory": {
+        "capacity_gb": [
+          256
+        ],
+        "type": "LPDDR5X-8000 / DDR5-5600",
+        "bus_bits": 128,
+        "bandwidth_gbs": 128.0,
+        "shared": true
+      },
+      "power_w": 28,
+      "peaks": {
+        "fp32": {
+          "v": 8.91,
+          "s": "vector"
+        },
+        "tf32": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "bf16": {
+          "v": 17.82,
+          "s": "native"
+        },
+        "fp16": {
+          "v": 17.82,
+          "s": "native"
+        },
+        "fp16_acc16": {
+          "v": 17.82,
+          "s": "native"
+        },
+        "fp8": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "fp8_acc16": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "int8": {
+          "v": 17.82,
+          "s": "native"
+        },
+        "fp6": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "fp4": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "int4": {
+          "v": 35.64,
+          "s": "native"
+        }
+      },
+      "sparsity_2x": [],
+      "confidence": "derived",
+      "notes_zh": "推算=CU×频率×512（FP16/INT8）/1024（INT4）/256（FP32 含双发射）；带宽取决于笔记本/迷你主机内存，表中为上限 LPDDR5X-8000；功耗为 SoC TDP",
+      "notes_en": "Derived: CU x clk x 512 FP16/BF16/INT8, 1024 INT4, 256 FP32 (dual-issue). BW depends on laptop/mini-PC memory; max LPDDR5X-8000 shown",
+      "sources": [
+        {
+          "label": "AMD Ryzen AI 9 365 product specifications",
+          "url": "https://www.amd.com/en/products/processors/laptop/ryzen/ai-300-series/amd-ryzen-ai-9-365.html"
+        },
+        {
+          "label": "AMD GPUOpen: How to accelerate AI applications on RDNA 3 using WMMA (FLOPS/clock/CU table)",
+          "url": "https://gpuopen.com/learn/wmma_on_rdna3/"
+        },
+        {
+          "label": "AMD ROCm Matrix Instruction Calculator (WMMA cycles; gfx1150/1151 mapped to RDNA3)",
+          "url": "https://github.com/ROCm/amd_matrix_instruction_calculator"
+        },
+        {
+          "label": "AMD ROCm docs: Data types and precision support",
+          "url": "https://rocm.docs.amd.com/en/latest/reference/precision-support.html"
+        },
+        {
+          "label": "Chips and Cheese: Examining AMD's RDNA 4 changes in LLVM (quotes RDNA3 ISA: WMMA uses DOT instructions)",
+          "url": "https://chipsandcheese.com/2024/01/28/examining-amds-rdna-4-changes-in-llvm/"
+        }
+      ]
+    },
+    {
+      "id": "radeon-890m-ryzen-ai-9-hx-370",
+      "name": "Radeon 890M (Ryzen AI 9 HX 370)",
+      "short": "890M · HX 370",
+      "line": "Ryzen APU",
+      "generation": "RDNA3.5 (Strix/Gorgon Point)",
+      "arch": "rdna3-5",
+      "chip": "Strix Point",
+      "kind": "iGPU",
+      "year": 2024,
+      "units": {
+        "count": 16,
+        "label": "CU"
+      },
+      "clock_mhz": 2900,
+      "memory": {
+        "capacity_gb": [
+          256
+        ],
+        "type": "LPDDR5X-8000 / DDR5-5600",
+        "bus_bits": 128,
+        "bandwidth_gbs": 128.0,
+        "shared": true
+      },
+      "power_w": 28,
+      "peaks": {
+        "fp32": {
+          "v": 11.88,
+          "s": "vector"
+        },
+        "tf32": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "bf16": {
+          "v": 23.76,
+          "s": "native"
+        },
+        "fp16": {
+          "v": 23.76,
+          "s": "native"
+        },
+        "fp16_acc16": {
+          "v": 23.76,
+          "s": "native"
+        },
+        "fp8": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "fp8_acc16": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "int8": {
+          "v": 23.76,
+          "s": "native"
+        },
+        "fp6": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "fp4": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "int4": {
+          "v": 47.51,
+          "s": "native"
+        }
+      },
+      "sparsity_2x": [],
+      "confidence": "derived",
+      "notes_zh": "推算=CU×频率×512（FP16/INT8）/1024（INT4）/256（FP32 含双发射）；带宽取决于笔记本/迷你主机内存，表中为上限 LPDDR5X-8000；功耗为 SoC TDP",
+      "notes_en": "Derived: CU x clk x 512 FP16/BF16/INT8, 1024 INT4, 256 FP32 (dual-issue). BW depends on laptop/mini-PC memory; max LPDDR5X-8000 shown",
+      "sources": [
+        {
+          "label": "AMD Ryzen AI 9 HX 370 product specifications",
+          "url": "https://www.amd.com/en/products/processors/laptop/ryzen/ai-300-series/amd-ryzen-ai-9-hx-370.html"
+        },
+        {
+          "label": "Notebookcheck: AMD Radeon 890M specs",
+          "url": "https://www.notebookcheck.net/AMD-Radeon-890M-Benchmarks-and-Specs.843536.0.html"
+        },
+        {
+          "label": "AMD GPUOpen: How to accelerate AI applications on RDNA 3 using WMMA (FLOPS/clock/CU table)",
+          "url": "https://gpuopen.com/learn/wmma_on_rdna3/"
+        },
+        {
+          "label": "AMD ROCm Matrix Instruction Calculator (WMMA cycles; gfx1150/1151 mapped to RDNA3)",
+          "url": "https://github.com/ROCm/amd_matrix_instruction_calculator"
+        },
+        {
+          "label": "AMD ROCm docs: Data types and precision support",
+          "url": "https://rocm.docs.amd.com/en/latest/reference/precision-support.html"
+        },
+        {
+          "label": "Chips and Cheese: Examining AMD's RDNA 4 changes in LLVM (quotes RDNA3 ISA: WMMA uses DOT instructions)",
+          "url": "https://chipsandcheese.com/2024/01/28/examining-amds-rdna-4-changes-in-llvm/"
+        }
+      ]
+    },
+    {
+      "id": "radeon-890m-ryzen-ai-9-hx-470",
+      "name": "Radeon 890M (Ryzen AI 9 HX 470)",
+      "short": "890M · HX 470",
+      "line": "Ryzen APU",
+      "generation": "RDNA3.5 (Strix/Gorgon Point)",
+      "arch": "rdna3-5",
+      "chip": "Gorgon Point",
+      "kind": "iGPU",
+      "year": 2026,
+      "units": {
+        "count": 16,
+        "label": "CU"
+      },
+      "clock_mhz": 3100,
+      "memory": {
+        "capacity_gb": [
+          256
+        ],
+        "type": "LPDDR5X-8533 / DDR5-5600",
+        "bus_bits": 128,
+        "bandwidth_gbs": 136.5,
+        "shared": true
+      },
+      "power_w": 28,
+      "peaks": {
+        "fp32": {
+          "v": 12.7,
+          "s": "vector"
+        },
+        "tf32": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "bf16": {
+          "v": 25.4,
+          "s": "native"
+        },
+        "fp16": {
+          "v": 25.4,
+          "s": "native"
+        },
+        "fp16_acc16": {
+          "v": 25.4,
+          "s": "native"
+        },
+        "fp8": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "fp8_acc16": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "int8": {
+          "v": 25.4,
+          "s": "native"
+        },
+        "fp6": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "fp4": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "int4": {
+          "v": 50.79,
+          "s": "native"
+        }
+      },
+      "sparsity_2x": [],
+      "confidence": "derived",
+      "notes_zh": "推算=CU×频率×512（FP16/INT8）/1024（INT4）/256（FP32 含双发射）；带宽取决于笔记本/迷你主机内存，表中为上限 LPDDR5X-8533；功耗为 SoC TDP",
+      "notes_en": "Derived: CU x clk x 512 FP16/BF16/INT8, 1024 INT4, 256 FP32 (dual-issue). BW depends on laptop/mini-PC memory; max LPDDR5X-8533 shown",
+      "sources": [
+        {
+          "label": "AMD Ryzen AI 9 HX 470 product specifications",
+          "url": "https://www.amd.com/en/products/processors/laptop/ryzen/ai-400-series/amd-ryzen-ai-9-hx-470.html"
+        },
+        {
+          "label": "AMD GPUOpen: How to accelerate AI applications on RDNA 3 using WMMA (FLOPS/clock/CU table)",
+          "url": "https://gpuopen.com/learn/wmma_on_rdna3/"
+        },
+        {
+          "label": "AMD ROCm Matrix Instruction Calculator (WMMA cycles; gfx1150/1151 mapped to RDNA3)",
+          "url": "https://github.com/ROCm/amd_matrix_instruction_calculator"
+        },
+        {
+          "label": "AMD ROCm docs: Data types and precision support",
+          "url": "https://rocm.docs.amd.com/en/latest/reference/precision-support.html"
+        },
+        {
+          "label": "Chips and Cheese: Examining AMD's RDNA 4 changes in LLVM (quotes RDNA3 ISA: WMMA uses DOT instructions)",
+          "url": "https://chipsandcheese.com/2024/01/28/examining-amds-rdna-4-changes-in-llvm/"
+        }
+      ]
+    },
+    {
+      "id": "radeon-8060s-ryzen-ai-max-plus-395",
+      "name": "Radeon 8060S (Ryzen AI Max+ 395)",
+      "short": "8060S · Max+ 395",
+      "line": "Ryzen APU",
+      "generation": "RDNA3.5 (Strix/Gorgon Halo)",
+      "arch": "rdna3-5",
+      "chip": "Strix Halo",
+      "kind": "iGPU",
+      "year": 2025,
+      "units": {
+        "count": 40,
+        "label": "CU"
+      },
+      "clock_mhz": 2900,
+      "memory": {
+        "capacity_gb": [
+          128
+        ],
+        "type": "LPDDR5X-8000",
+        "bus_bits": 256,
+        "bandwidth_gbs": 256.0,
+        "shared": true
+      },
+      "power_w": 55,
+      "peaks": {
+        "fp32": {
+          "v": 29.7,
+          "s": "vector"
+        },
+        "tf32": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "bf16": {
+          "v": 59.39,
+          "s": "native"
+        },
+        "fp16": {
+          "v": 59.39,
+          "s": "native"
+        },
+        "fp16_acc16": {
+          "v": 59.39,
+          "s": "native"
+        },
+        "fp8": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "fp8_acc16": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "int8": {
+          "v": 59.39,
+          "s": "native"
+        },
+        "fp6": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "fp4": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "int4": {
+          "v": 118.78,
+          "s": "native"
+        }
+      },
+      "sparsity_2x": [],
+      "confidence": "derived",
+      "notes_zh": "推算=CU×频率×512（FP16/INT8）/1024（INT4）/256（FP32 含双发射）；带宽取决于笔记本/迷你主机内存，表中为 LPDDR5X-8000；功耗为 SoC TDP",
+      "notes_en": "Derived: CU x clk x 512 FP16/BF16/INT8, 1024 INT4, 256 FP32 (dual-issue). BW depends on laptop/mini-PC memory; LPDDR5X-8000 shown",
+      "sources": [
+        {
+          "label": "AMD Ryzen AI Max+ 395 product specifications",
+          "url": "https://www.amd.com/en/products/processors/laptop/ryzen/ai-300-series/amd-ryzen-ai-max-plus-395.html"
+        },
+        {
+          "label": "AMD GPUOpen: How to accelerate AI applications on RDNA 3 using WMMA (FLOPS/clock/CU table)",
+          "url": "https://gpuopen.com/learn/wmma_on_rdna3/"
+        },
+        {
+          "label": "AMD ROCm Matrix Instruction Calculator (WMMA cycles; gfx1150/1151 mapped to RDNA3)",
+          "url": "https://github.com/ROCm/amd_matrix_instruction_calculator"
+        },
+        {
+          "label": "AMD ROCm docs: GPU hardware specifications (LLVM targets, CU counts)",
+          "url": "https://rocm.docs.amd.com/en/latest/reference/gpu-arch-specs.html"
+        },
+        {
+          "label": "AMD ROCm docs: Data types and precision support",
+          "url": "https://rocm.docs.amd.com/en/latest/reference/precision-support.html"
+        },
+        {
+          "label": "Chips and Cheese: Examining AMD's RDNA 4 changes in LLVM (quotes RDNA3 ISA: WMMA uses DOT instructions)",
+          "url": "https://chipsandcheese.com/2024/01/28/examining-amds-rdna-4-changes-in-llvm/"
+        }
+      ]
+    },
+    {
+      "id": "radeon-8065s-ryzen-ai-max-plus-pro-495",
+      "name": "Radeon 8065S (Ryzen AI Max+ PRO 495)",
+      "short": "8065S · Max+ 495",
+      "line": "Ryzen APU",
+      "generation": "RDNA3.5 (Strix/Gorgon Halo)",
+      "arch": "rdna3-5",
+      "chip": "Gorgon Halo",
+      "kind": "iGPU",
+      "year": 2026,
+      "units": {
+        "count": 40,
+        "label": "CU"
+      },
+      "clock_mhz": 3000,
+      "memory": {
+        "capacity_gb": [
+          192
+        ],
+        "type": "LPDDR5X-8533",
+        "bus_bits": 256,
+        "bandwidth_gbs": 273.1,
+        "shared": true
+      },
+      "power_w": 55,
+      "peaks": {
+        "fp32": {
+          "v": 30.72,
+          "s": "vector"
+        },
+        "tf32": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "bf16": {
+          "v": 61.44,
+          "s": "native"
+        },
+        "fp16": {
+          "v": 61.44,
+          "s": "native"
+        },
+        "fp16_acc16": {
+          "v": 61.44,
+          "s": "native"
+        },
+        "fp8": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "fp8_acc16": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "int8": {
+          "v": 61.44,
+          "s": "native"
+        },
+        "fp6": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "fp4": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "int4": {
+          "v": 122.88,
+          "s": "native"
+        }
+      },
+      "sparsity_2x": [],
+      "confidence": "derived",
+      "notes_zh": "推算=CU×频率×512（FP16/INT8）/1024（INT4）/256（FP32 含双发射）；带宽取决于笔记本/迷你主机内存，表中为 LPDDR5X-8533；功耗为 SoC TDP",
+      "notes_en": "Derived: CU x clk x 512 FP16/BF16/INT8, 1024 INT4, 256 FP32 (dual-issue). BW depends on laptop/mini-PC memory; LPDDR5X-8533 shown",
+      "sources": [
+        {
+          "label": "AMD Ryzen AI Max+ PRO 495 product specifications",
+          "url": "https://www.amd.com/en/products/processors/laptop/ryzen-pro/ai-max-pro-400-series/amd-ryzen-ai-max-plus-pro-495.html"
+        },
+        {
+          "label": "AMD blog: Ryzen AI Halo / Ryzen AI Max PRO 400 (OEM availability Q3 2026)",
+          "url": "https://www.amd.com/en/blogs/2026/amd-powers-next-generation-agent-computers-with-new-ryzen-ai-hal.html"
+        },
+        {
+          "label": "AMD GPUOpen: How to accelerate AI applications on RDNA 3 using WMMA (FLOPS/clock/CU table)",
+          "url": "https://gpuopen.com/learn/wmma_on_rdna3/"
+        },
+        {
+          "label": "AMD ROCm Matrix Instruction Calculator (WMMA cycles; gfx1150/1151 mapped to RDNA3)",
+          "url": "https://github.com/ROCm/amd_matrix_instruction_calculator"
+        },
+        {
+          "label": "AMD ROCm docs: Data types and precision support",
+          "url": "https://rocm.docs.amd.com/en/latest/reference/precision-support.html"
+        },
+        {
+          "label": "Chips and Cheese: Examining AMD's RDNA 4 changes in LLVM (quotes RDNA3 ISA: WMMA uses DOT instructions)",
+          "url": "https://chipsandcheese.com/2024/01/28/examining-amds-rdna-4-changes-in-llvm/"
+        }
+      ]
+    },
+    {
+      "id": "rx-7900-xtx",
+      "name": "Radeon RX 7900 XTX",
+      "short": "RX 7900 XTX",
+      "line": "Radeon",
+      "generation": "RX 7000 · RDNA3",
+      "arch": "rdna3",
+      "chip": "Navi 31",
+      "kind": "dGPU",
+      "year": 2022,
+      "units": {
+        "count": 96,
+        "label": "CU"
+      },
+      "clock_mhz": 2500,
+      "memory": {
+        "capacity_gb": [
+          24
+        ],
+        "type": "GDDR6",
+        "bus_bits": 384,
+        "bandwidth_gbs": 960,
+        "shared": false
+      },
+      "power_w": 355,
+      "peaks": {
+        "fp32": {
+          "v": 61.4,
+          "s": "vector"
+        },
+        "tf32": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "bf16": {
+          "v": 122.9,
+          "s": "native"
+        },
+        "fp16": {
+          "v": 122.9,
+          "s": "native"
+        },
+        "fp16_acc16": {
+          "v": 122.9,
+          "s": "native"
+        },
+        "fp8": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "fp8_acc16": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "int8": {
+          "v": 122.9,
+          "s": "native"
+        },
+        "fp6": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "fp4": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "int4": {
+          "v": 245.8,
+          "s": "native"
+        }
+      },
+      "sparsity_2x": [],
+      "confidence": "official",
+      "notes_zh": "AMD 规格页按 2500 MHz 加速频率：FP32 61.4（含双发射）、FP16 矩阵 123、INT8 123、INT4 246；BF16 依 GPUOpen 与 FP16 同速",
+      "notes_en": "AMD spec @2500 MHz boost: FP32 61.4 (dual-issue), FP16 matrix 123, INT8 123, INT4 246; BF16 = FP16 rate per GPUOpen",
+      "sources": [
+        {
+          "label": "AMD Radeon RX 7900 XTX product specifications",
+          "url": "https://www.amd.com/en/products/graphics/desktops/radeon/7000-series/amd-radeon-rx-7900xtx.html"
+        },
+        {
+          "label": "AMD GPUOpen: How to accelerate AI applications on RDNA 3 using WMMA (FLOPS/clock/CU table)",
+          "url": "https://gpuopen.com/learn/wmma_on_rdna3/"
+        },
+        {
+          "label": "AMD ROCm Matrix Instruction Calculator (WMMA cycles; gfx1150/1151 mapped to RDNA3)",
+          "url": "https://github.com/ROCm/amd_matrix_instruction_calculator"
+        },
+        {
+          "label": "AMD ROCm docs: Data types and precision support",
+          "url": "https://rocm.docs.amd.com/en/latest/reference/precision-support.html"
+        },
+        {
+          "label": "Chips and Cheese: Examining AMD's RDNA 4 changes in LLVM (quotes RDNA3 ISA: WMMA uses DOT instructions)",
+          "url": "https://chipsandcheese.com/2024/01/28/examining-amds-rdna-4-changes-in-llvm/"
+        }
+      ]
+    },
+    {
+      "id": "rx-9070-xt",
+      "name": "Radeon RX 9070 XT",
+      "short": "RX 9070 XT",
+      "line": "Radeon",
+      "generation": "RX 9000 · RDNA4",
+      "arch": "rdna4",
+      "chip": "Navi 48",
+      "kind": "dGPU",
+      "year": 2025,
+      "units": {
+        "count": 64,
+        "label": "CU"
+      },
+      "clock_mhz": 2970,
+      "memory": {
+        "capacity_gb": [
+          16
+        ],
+        "type": "GDDR6",
+        "bus_bits": 256,
+        "bandwidth_gbs": 640,
+        "shared": false
+      },
+      "power_w": 304,
+      "peaks": {
+        "fp32": {
+          "v": 48.7,
+          "s": "vector"
+        },
+        "tf32": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "bf16": {
+          "v": 194.6,
+          "s": "native"
+        },
+        "fp16": {
+          "v": 194.6,
+          "s": "native"
+        },
+        "fp16_acc16": {
+          "v": 194.6,
+          "s": "native"
+        },
+        "fp8": {
+          "v": 389.3,
+          "s": "native"
+        },
+        "fp8_acc16": {
+          "v": 389.3,
+          "s": "native"
+        },
+        "int8": {
+          "v": 389.3,
+          "s": "native"
+        },
+        "fp6": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "fp4": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "int4": {
+          "v": 778.6,
+          "s": "native"
+        }
+      },
+      "sparsity_2x": [
+        "bf16",
+        "fp16",
+        "fp16_acc16",
+        "fp8",
+        "fp8_acc16",
+        "int8",
+        "int4"
+      ],
+      "confidence": "official",
+      "notes_zh": "AMD 规格页按 2970 MHz 加速频率：FP16 195、FP8/INT8 389、INT4 779（稠密，稀疏翻倍）；BF16 依 GPUOpen 与 FP16 同速；FP32 含双发射",
+      "notes_en": "AMD spec @2970 MHz boost: FP16 195, FP8/INT8 389, INT4 779 dense (2x sparse); BF16 = FP16 rate per GPUOpen; FP32 dual-issue",
+      "sources": [
+        {
+          "label": "AMD Radeon RX 9070 XT product specifications",
+          "url": "https://www.amd.com/en/products/graphics/desktops/radeon/9000-series/amd-radeon-rx-9070xt.html"
+        },
+        {
+          "label": "AMD GPUOpen: Accelerating Generative AI on AMD Radeon GPUs (RDNA4 dense/sparse WMMA per-CU table)",
+          "url": "https://gpuopen.com/learn/accelerating_generative_ai_on_amd_radeon_gpus/"
+        },
+        {
+          "label": "AMD ROCm Matrix Instruction Calculator (WMMA cycles; gfx1150/1151 mapped to RDNA3)",
+          "url": "https://github.com/ROCm/amd_matrix_instruction_calculator"
+        },
+        {
+          "label": "AMD ROCm docs: Data types and precision support",
+          "url": "https://rocm.docs.amd.com/en/latest/reference/precision-support.html"
+        }
+      ]
+    },
+    {
+      "id": "radeon-ai-pro-r9700",
+      "name": "Radeon AI PRO R9700",
+      "short": "AI PRO R9700",
+      "line": "Radeon AI PRO",
+      "generation": "R9000 · RDNA4",
+      "arch": "rdna4",
+      "chip": "Navi 48",
+      "kind": "dGPU",
+      "year": 2025,
+      "units": {
+        "count": 64,
+        "label": "CU"
+      },
+      "clock_mhz": 2920,
+      "memory": {
+        "capacity_gb": [
+          32
+        ],
+        "type": "GDDR6",
+        "bus_bits": 256,
+        "bandwidth_gbs": 640,
+        "shared": false
+      },
+      "power_w": 300,
+      "peaks": {
+        "fp32": {
+          "v": 47.8,
+          "s": "vector"
+        },
+        "tf32": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "bf16": {
+          "v": 191.4,
+          "s": "native"
+        },
+        "fp16": {
+          "v": 191.4,
+          "s": "native"
+        },
+        "fp16_acc16": {
+          "v": 191.4,
+          "s": "native"
+        },
+        "fp8": {
+          "v": 382.7,
+          "s": "native"
+        },
+        "fp8_acc16": {
+          "v": 382.7,
+          "s": "native"
+        },
+        "int8": {
+          "v": 382.7,
+          "s": "native"
+        },
+        "fp6": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "fp4": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "int4": {
+          "v": 765.5,
+          "s": "native"
+        }
+      },
+      "sparsity_2x": [
+        "bf16",
+        "fp16",
+        "fp16_acc16",
+        "fp8",
+        "fp8_acc16",
+        "int8",
+        "int4"
+      ],
+      "confidence": "official",
+      "notes_zh": "AMD 规格页按 2920 MHz 加速频率：FP16 191、FP8/INT8 383、INT4 766（稠密，稀疏翻倍）；BF16 依 GPUOpen 与 FP16 同速；FP32 含双发射",
+      "notes_en": "AMD spec @2920 MHz boost: FP16 191, FP8/INT8 383, INT4 766 dense (2x sparse); BF16 = FP16 rate per GPUOpen; FP32 dual-issue",
+      "sources": [
+        {
+          "label": "AMD Radeon AI PRO R9700 product specifications",
+          "url": "https://www.amd.com/en/products/graphics/workstations/radeon-ai-pro/ai-9000-series/amd-radeon-ai-pro-r9700.html"
+        },
+        {
+          "label": "AMD GPUOpen: Accelerating Generative AI on AMD Radeon GPUs (RDNA4 dense/sparse WMMA per-CU table)",
+          "url": "https://gpuopen.com/learn/accelerating_generative_ai_on_amd_radeon_gpus/"
+        },
+        {
+          "label": "AMD ROCm Matrix Instruction Calculator (WMMA cycles; gfx1150/1151 mapped to RDNA3)",
+          "url": "https://github.com/ROCm/amd_matrix_instruction_calculator"
+        },
+        {
+          "label": "AMD ROCm docs: Data types and precision support",
+          "url": "https://rocm.docs.amd.com/en/latest/reference/precision-support.html"
+        }
+      ]
+    },
+    {
+      "id": "instinct-mi300x",
+      "name": "Instinct MI300X",
+      "short": "MI300X",
+      "line": "Instinct",
+      "generation": "CDNA3",
+      "arch": "cdna3",
+      "chip": "gfx942 (8 XCD)",
+      "kind": "Accelerator",
+      "year": 2023,
+      "units": {
+        "count": 304,
+        "label": "CU"
+      },
+      "clock_mhz": 2100,
+      "memory": {
+        "capacity_gb": [
+          192
+        ],
+        "type": "HBM3",
+        "bus_bits": 8192,
+        "bandwidth_gbs": 5300,
+        "shared": false
+      },
+      "power_w": 750,
+      "peaks": {
+        "fp32": {
+          "v": 163.4,
+          "s": "vector"
+        },
+        "tf32": {
+          "v": 653.7,
+          "s": "native"
+        },
+        "bf16": {
+          "v": 1307.4,
+          "s": "native"
+        },
+        "fp16": {
+          "v": 1307.4,
+          "s": "native"
+        },
+        "fp16_acc16": {
+          "v": 1307.4,
+          "s": "native"
+        },
+        "fp8": {
+          "v": 2614.9,
+          "s": "native"
+        },
+        "fp8_acc16": {
+          "v": 2614.9,
+          "s": "native"
+        },
+        "int8": {
+          "v": 2614.9,
+          "s": "native"
+        },
+        "fp6": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "fp4": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "int4": {
+          "v": null,
+          "s": "unsupported"
+        }
+      },
+      "sparsity_2x": [
+        "tf32",
+        "bf16",
+        "fp16",
+        "fp16_acc16",
+        "fp8",
+        "fp8_acc16",
+        "int8"
+      ],
+      "confidence": "official",
+      "notes_zh": "AMD 数据表峰值（2100 MHz）；FP8 为 FNUZ 格式；无 INT4 矩阵指令（仅向量 DOT，速率未公布）；FP32 矩阵亦为 163.4",
+      "notes_en": "AMD datasheet @2100 MHz. FP8 is FNUZ. No INT4 MFMA (vector DOT only, rate unpublished). FP32 matrix also 163.4",
+      "sources": [
+        {
+          "label": "AMD Instinct MI300X data sheet",
+          "url": "https://www.amd.com/content/dam/amd/en/documents/instinct-tech-docs/data-sheets/amd-instinct-mi300x-data-sheet.pdf"
+        },
+        {
+          "label": "AMD CDNA 3 architecture white paper (Table 1, FLOPS/clock/CU)",
+          "url": "https://www.amd.com/content/dam/amd/en/documents/instinct-tech-docs/white-papers/amd-cdna-3-white-paper.pdf"
+        },
+        {
+          "label": "AMD ROCm docs: MI300 microarchitecture (peak table)",
+          "url": "https://rocm.docs.amd.com/en/latest/reference/gpu-arch/mi300.html"
+        },
+        {
+          "label": "ROCm Compute Profiler: CDNA data-type support (INT4 via DOT only, no INT4 GEMM)",
+          "url": "https://rocm.docs.amd.com/projects/rocprofiler-compute/en/latest/conceptual/cdna/cdna-performance-model.html"
+        }
+      ]
+    },
+    {
+      "id": "instinct-mi325x",
+      "name": "Instinct MI325X",
+      "short": "MI325X",
+      "line": "Instinct",
+      "generation": "CDNA3",
+      "arch": "cdna3",
+      "chip": "gfx942 (8 XCD)",
+      "kind": "Accelerator",
+      "year": 2024,
+      "units": {
+        "count": 304,
+        "label": "CU"
+      },
+      "clock_mhz": 2100,
+      "memory": {
+        "capacity_gb": [
+          256
+        ],
+        "type": "HBM3E",
+        "bus_bits": 8192,
+        "bandwidth_gbs": 6000,
+        "shared": false
+      },
+      "power_w": 1000,
+      "peaks": {
+        "fp32": {
+          "v": 163.4,
+          "s": "vector"
+        },
+        "tf32": {
+          "v": 653.7,
+          "s": "native"
+        },
+        "bf16": {
+          "v": 1307.4,
+          "s": "native"
+        },
+        "fp16": {
+          "v": 1307.4,
+          "s": "native"
+        },
+        "fp16_acc16": {
+          "v": 1307.4,
+          "s": "native"
+        },
+        "fp8": {
+          "v": 2614.9,
+          "s": "native"
+        },
+        "fp8_acc16": {
+          "v": 2614.9,
+          "s": "native"
+        },
+        "int8": {
+          "v": 2614.9,
+          "s": "native"
+        },
+        "fp6": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "fp4": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "int4": {
+          "v": null,
+          "s": "unsupported"
+        }
+      },
+      "sparsity_2x": [
+        "tf32",
+        "bf16",
+        "fp16",
+        "fp16_acc16",
+        "fp8",
+        "fp8_acc16",
+        "int8"
+      ],
+      "confidence": "official",
+      "notes_zh": "算力与 MI300X 相同（同 304 CU、2100 MHz），仅升级为 256 GB HBM3E、6 TB/s 与 1000 W；FP8 为 FNUZ；无 INT4 矩阵指令",
+      "notes_en": "Same compute as MI300X (304 CU, 2100 MHz); 256 GB HBM3E, 6 TB/s, 1000 W. FP8 is FNUZ. No INT4 MFMA",
+      "sources": [
+        {
+          "label": "AMD Instinct MI325X data sheet",
+          "url": "https://www.amd.com/content/dam/amd/en/documents/instinct-tech-docs/product-briefs/instinct-mi325x-datasheet.pdf"
+        },
+        {
+          "label": "AMD CDNA 3 architecture white paper (Table 1, FLOPS/clock/CU)",
+          "url": "https://www.amd.com/content/dam/amd/en/documents/instinct-tech-docs/white-papers/amd-cdna-3-white-paper.pdf"
+        },
+        {
+          "label": "ROCm Compute Profiler: CDNA data-type support (INT4 via DOT only, no INT4 GEMM)",
+          "url": "https://rocm.docs.amd.com/projects/rocprofiler-compute/en/latest/conceptual/cdna/cdna-performance-model.html"
+        }
+      ]
+    },
+    {
+      "id": "instinct-mi355x",
+      "name": "Instinct MI355X",
+      "short": "MI355X",
+      "line": "Instinct",
+      "generation": "CDNA4",
+      "arch": "cdna4",
+      "chip": "gfx950 (8 XCD)",
+      "kind": "Accelerator",
+      "year": 2025,
+      "units": {
+        "count": 256,
+        "label": "CU"
+      },
+      "clock_mhz": 2400,
+      "memory": {
+        "capacity_gb": [
+          288
+        ],
+        "type": "HBM3E",
+        "bus_bits": 8192,
+        "bandwidth_gbs": 8000,
+        "shared": false
+      },
+      "power_w": 1400,
+      "peaks": {
+        "fp32": {
+          "v": 157.3,
+          "s": "vector"
+        },
+        "tf32": {
+          "v": 157.3,
+          "s": "native"
+        },
+        "bf16": {
+          "v": 2516.6,
+          "s": "native"
+        },
+        "fp16": {
+          "v": 2516.6,
+          "s": "native"
+        },
+        "fp16_acc16": {
+          "v": 2516.6,
+          "s": "native"
+        },
+        "fp8": {
+          "v": 5033.2,
+          "s": "native"
+        },
+        "fp8_acc16": {
+          "v": 5033.2,
+          "s": "native"
+        },
+        "int8": {
+          "v": 5033.2,
+          "s": "native"
+        },
+        "fp6": {
+          "v": 10066.3,
+          "s": "native"
+        },
+        "fp4": {
+          "v": 10066.3,
+          "s": "native"
+        },
+        "int4": {
+          "v": null,
+          "s": "unsupported"
+        }
+      },
+      "sparsity_2x": [
+        "bf16",
+        "fp16",
+        "fp16_acc16",
+        "fp8",
+        "fp8_acc16",
+        "int8"
+      ],
+      "confidence": "official",
+      "notes_zh": "AMD 数据表（2400 MHz）；tf32 栏为 FP32 矩阵（TF32 已移出硬件）；FP6 与 FP4 同速；FP6/FP4/MXFP8 无稀疏；无 INT4 矩阵",
+      "notes_en": "AMD datasheet @2.4 GHz. tf32 = FP32 matrix 157.3 (no HW TF32). FP6 = FP4 rate. No sparsity for MXFP8/FP6/FP4. No INT4 MFMA",
+      "sources": [
+        {
+          "label": "AMD Instinct MI355X GPU data sheet/brochure",
+          "url": "https://www.amd.com/content/dam/amd/en/documents/instinct-tech-docs/product-briefs/amd-instinct-mi355x-gpu-brochure.pdf"
+        },
+        {
+          "label": "AMD CDNA 4 architecture white paper (Table 1; TF32 moved to software)",
+          "url": "https://www.amd.com/content/dam/amd/en/documents/instinct-tech-docs/white-papers/amd-cdna-4-architecture-whitepaper.pdf"
+        },
+        {
+          "label": "ROCm Compute Profiler: CDNA data-type support (INT4 via DOT only, no INT4 GEMM)",
+          "url": "https://rocm.docs.amd.com/projects/rocprofiler-compute/en/latest/conceptual/cdna/cdna-performance-model.html"
+        },
+        {
+          "label": "AMD ROCm docs: Data types and precision support",
+          "url": "https://rocm.docs.amd.com/en/latest/reference/precision-support.html"
+        }
+      ]
+    }
+  ]
+}

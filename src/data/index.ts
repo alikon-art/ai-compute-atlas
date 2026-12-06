@@ -1,0 +1,143 @@
+import nvidia from '../../data/nvidia.json'
+import amd from '../../data/amd.json'
+import intel from '../../data/intel.json'
+import apple from '../../data/apple.json'
+import meta from '../../data/meta.json'
+import type {
+  AtlasProduct,
+  AxisPrecision,
+  Metric,
+  PrecisionKey,
+  Product,
+  VendorFile,
+  VendorId,
+} from './types'
+
+export const VENDORS: VendorId[] = ['NVIDIA', 'AMD', 'Intel', 'Apple']
+
+export const VENDOR_COLOR: Record<VendorId, string> = {
+  NVIDIA: '#76b900',
+  AMD: '#ff4141',
+  Intel: '#3d9cff',
+  Apple: '#cfd6e0',
+}
+
+export const DATA_AS_OF: string = meta.asOf
+
+const files: Record<VendorId, VendorFile> = {
+  NVIDIA: nvidia as unknown as VendorFile,
+  AMD: amd as unknown as VendorFile,
+  Intel: intel as unknown as VendorFile,
+  Apple: apple as unknown as VendorFile,
+}
+
+export const PRODUCTS: AtlasProduct[] = VENDORS.flatMap((vendor) => {
+  const file = files[vendor]
+  const arch = new Map(file.architectures.map((a) => [a.id, a]))
+  return file.products.map((p: Product) => ({ ...p, vendor, archInfo: arch.get(p.arch) }))
+})
+
+export const PRODUCT_BY_ID = new Map(PRODUCTS.map((p) => [p.id, p]))
+
+/* ---------- hierarchy: vendor → line → generation → products ---------- */
+
+export interface GenNode {
+  key: string
+  name: string
+  products: AtlasProduct[]
+}
+export interface LineNode {
+  key: string
+  name: string
+  generations: GenNode[]
+}
+export interface VendorNode {
+  vendor: VendorId
+  lines: LineNode[]
+}
+
+export const TREE: VendorNode[] = VENDORS.map((vendor) => {
+  const lines: LineNode[] = []
+  for (const p of PRODUCTS.filter((x) => x.vendor === vendor)) {
+    let line = lines.find((l) => l.name === p.line)
+    if (!line) {
+      line = { key: `${vendor}/${p.line}`, name: p.line, generations: [] }
+      lines.push(line)
+    }
+    let gen = line.generations.find((g) => g.name === p.generation)
+    if (!gen) {
+      gen = { key: `${line.key}/${p.generation}`, name: p.generation, products: [] }
+      line.generations.push(gen)
+    }
+    gen.products.push(p)
+  }
+  return { vendor, lines }
+})
+
+/* ---------- derived numbers ---------- */
+
+export const MARKETING_SOURCE: Partial<Record<AxisPrecision, PrecisionKey>> = {
+  fp16: 'fp16_acc16',
+  fp8: 'fp8_acc16',
+}
+
+/** Practical dense peak (TFLOPS/TOPS) or null when the format has no hardware path / is unknown. */
+export function peakOf(p: AtlasProduct, key: PrecisionKey): number | null {
+  const pk = p.peaks[key]
+  if (!pk || pk.v == null) return null
+  if (pk.s === 'unsupported' || pk.s === 'unknown') return null
+  return pk.v
+}
+
+/** The figure a spec sheet would print: FP16-accumulate rate where it differs, ×2 when 2:4 sparsity applies. */
+export function marketingOf(p: AtlasProduct, key: AxisPrecision): number | null {
+  const base = peakOf(p, key)
+  if (base == null) return null
+  const alt = MARKETING_SOURCE[key]
+  const altVal = alt ? peakOf(p, alt) : null
+  const head = Math.max(base, altVal ?? 0)
+  const sparse = p.sparsity_2x.includes(key) || (alt != null && p.sparsity_2x.includes(alt))
+  return head * (sparse ? 2 : 1)
+}
+
+/** 16-bit baseline used for "× speed-up" — FP16 with FP32 accumulate, falling back to BF16 then FP32. */
+export function baselineOf(p: AtlasProduct): number | null {
+  return peakOf(p, 'fp16') ?? peakOf(p, 'bf16') ?? peakOf(p, 'fp32')
+}
+
+export function metricValue(p: AtlasProduct, key: AxisPrecision, metric: Metric, marketing = false): number | null {
+  const v = marketing ? marketingOf(p, key) : peakOf(p, key)
+  if (v == null) return null
+  switch (metric) {
+    case 'peak':
+      return v
+    case 'ratio': {
+      const b = baselineOf(p)
+      return b ? v / b : null
+    }
+    case 'perWatt':
+      return p.power_w ? (v * 1000) / p.power_w : null
+    case 'ridge':
+      return p.memory.bandwidth_gbs ? (v * 1000) / p.memory.bandwidth_gbs : null
+  }
+}
+
+export const DEFAULT_SELECTION: string[] = meta.defaultSelection.filter((id: string) => PRODUCT_BY_ID.has(id))
+
+export const PRECISION_LABEL: Record<PrecisionKey, string> = {
+  fp32: 'FP32',
+  tf32: 'TF32',
+  bf16: 'BF16',
+  fp16: 'FP16',
+  fp16_acc16: 'FP16·acc16',
+  fp8: 'FP8',
+  fp8_acc16: 'FP8·acc16',
+  int8: 'INT8',
+  fp6: 'FP6',
+  fp4: 'FP4',
+  int4: 'INT4',
+}
+
+export function isIntPrecision(key: PrecisionKey) {
+  return key === 'int8' || key === 'int4'
+}

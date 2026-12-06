@@ -1,0 +1,1595 @@
+{
+  "vendor": "NVIDIA",
+  "architectures": [
+    {
+      "id": "ampere-ga10x",
+      "name": "Ampere (GA10x)",
+      "notes_zh": "GeForce 把 FP16/BF16/TF32 的 FP32 累加砍半；工作站卡 RTX A6000 全速。支持 INT8/INT4，无 FP8。",
+      "notes_en": "GeForce halves FP32-accumulate (FP16/BF16/TF32); pro RTX A6000 runs full rate. INT8/INT4, no FP8."
+    },
+    {
+      "id": "ampere-ga100",
+      "name": "Ampere (GA100)",
+      "notes_zh": "数据中心版：累加类型不影响速率；首发 TF32、BF16 与 2:4 稀疏；支持 INT4，无 FP8。",
+      "notes_en": "Data-center Ampere: no accumulate penalty; introduced TF32, BF16 and 2:4 sparsity. INT4 yes, no FP8."
+    },
+    {
+      "id": "ada",
+      "name": "Ada Lovelace",
+      "notes_zh": "新增 FP8；GeForce 把 FP8/FP16/BF16/TF32 的 FP32 累加砍半，RTX 6000 Ada 全速；保留 INT4。",
+      "notes_en": "Adds FP8. GeForce halves FP32-accumulate (FP8/FP16/BF16/TF32); RTX 6000 Ada is full rate. INT4 kept."
+    },
+    {
+      "id": "hopper",
+      "name": "Hopper",
+      "notes_zh": "异步 wgmma 线程束组矩阵指令，新增 FP8；累加类型不影响速率；取消 INT4。",
+      "notes_en": "Async warpgroup MMA (wgmma), adds FP8; accumulate type does not change rate; INT4 dropped."
+    },
+    {
+      "id": "blackwell-rtx",
+      "name": "Blackwell (RTX / GB10)",
+      "notes_zh": "新增FP4/FP6(FP6同FP8速率)；GeForce砍半FP8/FP16/TF32的FP32累加(FP4除外)，RTX PRO与GB10全速；无INT4",
+      "notes_en": "Adds FP4/FP6 (FP6 at FP8 rate). GeForce halves FP32-acc for FP8/FP16/TF32, not FP4; RTX PRO & GB10 full. No INT4."
+    },
+    {
+      "id": "blackwell-dc",
+      "name": "Blackwell (data center)",
+      "notes_zh": "tcgen05 指令＋张量内存(TMEM)；新增 FP4/FP6（FP6 与 FP8 同速）；累加类型不降速；双芯片封装；无 INT4。",
+      "notes_en": "tcgen05 MMA with tensor memory; adds FP4/FP6 (FP6 = FP8 rate); no accumulate penalty; dual-die; no INT4."
+    },
+    {
+      "id": "blackwell-ultra",
+      "name": "Blackwell Ultra",
+      "notes_zh": "稠密 NVFP4 提升到 B200 的 1.5 倍，但 INT8 与 FP64 砍到约 1/30；2:4 稀疏 FP4 仅比稠密高 1.33 倍。",
+      "notes_en": "Dense NVFP4 1.5x B200, but INT8 and FP64 cut ~30x; 2:4-sparse FP4 is only 1.33x dense."
+    }
+  ],
+  "products": [
+    {
+      "id": "rtx-3060-12gb",
+      "name": "GeForce RTX 3060 12GB",
+      "short": "RTX 3060",
+      "line": "GeForce",
+      "generation": "RTX 30",
+      "arch": "ampere-ga10x",
+      "chip": "GA106",
+      "kind": "dGPU",
+      "year": 2021,
+      "units": {
+        "count": 28,
+        "label": "SM"
+      },
+      "clock_mhz": 1777,
+      "memory": {
+        "capacity_gb": [
+          12
+        ],
+        "type": "GDDR6",
+        "bus_bits": 192,
+        "bandwidth_gbs": 360,
+        "shared": false
+      },
+      "power_w": 170,
+      "peaks": {
+        "fp32": {
+          "v": 12.7,
+          "s": "vector"
+        },
+        "tf32": {
+          "v": 12.7,
+          "s": "native"
+        },
+        "bf16": {
+          "v": 25.5,
+          "s": "native"
+        },
+        "fp16": {
+          "v": 25.5,
+          "s": "native"
+        },
+        "fp16_acc16": {
+          "v": 51.0,
+          "s": "native"
+        },
+        "fp8": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "fp8_acc16": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "int8": {
+          "v": 101.9,
+          "s": "native"
+        },
+        "fp6": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "fp4": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "int4": {
+          "v": 203.8,
+          "s": "native"
+        }
+      },
+      "sparsity_2x": [
+        "tf32",
+        "bf16",
+        "fp16",
+        "fp16_acc16",
+        "int8",
+        "int4"
+      ],
+      "confidence": "derived",
+      "notes_zh": "按 GA10x GeForce 每 SM 速率推算：FP16(FP16累加)=1024 FLOP/clk/SM×28×1.777GHz，FP32 累加减半；稀疏值合官方 101 TFLOPS。",
+      "notes_en": "Derived: GA10x GeForce per-SM rates; FP16-acc16 = 1024 FLOP/clk/SM x 28 SM x 1.777 GHz = 51.0; FP32-acc half of that.",
+      "sources": [
+        {
+          "label": "NVIDIA GeForce RTX 3060 family specs",
+          "url": "https://www.nvidia.com/en-us/geforce/graphics-cards/30-series/rtx-3060-3060ti/"
+        },
+        {
+          "label": "Wikipedia: GeForce 30 series (SM count, memory data rate)",
+          "url": "https://en.wikipedia.org/wiki/GeForce_30_series"
+        },
+        {
+          "label": "NVIDIA Ampere GA102 GPU Architecture whitepaper (Tables 3, 9)",
+          "url": "https://images.nvidia.com/aem-dam/en-zz/Solutions/geforce/ampere/pdf/NVIDIA-ampere-GA102-GPU-Architecture-Whitepaper-V1.pdf"
+        }
+      ]
+    },
+    {
+      "id": "rtx-3090",
+      "name": "GeForce RTX 3090",
+      "short": "RTX 3090",
+      "line": "GeForce",
+      "generation": "RTX 30",
+      "arch": "ampere-ga10x",
+      "chip": "GA102",
+      "kind": "dGPU",
+      "year": 2020,
+      "units": {
+        "count": 82,
+        "label": "SM"
+      },
+      "clock_mhz": 1695,
+      "memory": {
+        "capacity_gb": [
+          24
+        ],
+        "type": "GDDR6X",
+        "bus_bits": 384,
+        "bandwidth_gbs": 936,
+        "shared": false
+      },
+      "power_w": 350,
+      "peaks": {
+        "fp32": {
+          "v": 35.6,
+          "s": "vector"
+        },
+        "tf32": {
+          "v": 35.6,
+          "s": "native"
+        },
+        "bf16": {
+          "v": 71.2,
+          "s": "native"
+        },
+        "fp16": {
+          "v": 71.2,
+          "s": "native"
+        },
+        "fp16_acc16": {
+          "v": 142.3,
+          "s": "native"
+        },
+        "fp8": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "fp8_acc16": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "int8": {
+          "v": 284.7,
+          "s": "native"
+        },
+        "fp6": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "fp4": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "int4": {
+          "v": 568,
+          "s": "native"
+        }
+      },
+      "sparsity_2x": [
+        "tf32",
+        "bf16",
+        "fp16",
+        "fp16_acc16",
+        "int8",
+        "int4"
+      ],
+      "confidence": "official",
+      "notes_zh": "取自 RTX Blackwell 白皮书附录 A 的 3090 列；INT4 取自 GA102 白皮书表 9（568，取整）。",
+      "notes_en": "RTX Blackwell whitepaper App. A (3090 column); INT4 from GA102 whitepaper Table 9 (568, rounded).",
+      "sources": [
+        {
+          "label": "NVIDIA RTX Blackwell GPU Architecture whitepaper v1.1, Appendices A-C",
+          "url": "https://images.nvidia.com/aem-dam/Solutions/geforce/blackwell/nvidia-rtx-blackwell-gpu-architecture.pdf"
+        },
+        {
+          "label": "NVIDIA Ampere GA102 GPU Architecture whitepaper (Tables 3, 9)",
+          "url": "https://images.nvidia.com/aem-dam/en-zz/Solutions/geforce/ampere/pdf/NVIDIA-ampere-GA102-GPU-Architecture-Whitepaper-V1.pdf"
+        }
+      ]
+    },
+    {
+      "id": "rtx-4060-ti-16gb",
+      "name": "GeForce RTX 4060 Ti 16GB",
+      "short": "RTX 4060 Ti",
+      "line": "GeForce",
+      "generation": "RTX 40",
+      "arch": "ada",
+      "chip": "AD106",
+      "kind": "dGPU",
+      "year": 2023,
+      "units": {
+        "count": 34,
+        "label": "SM"
+      },
+      "clock_mhz": 2535,
+      "memory": {
+        "capacity_gb": [
+          16
+        ],
+        "type": "GDDR6",
+        "bus_bits": 128,
+        "bandwidth_gbs": 288,
+        "shared": false
+      },
+      "power_w": 165,
+      "peaks": {
+        "fp32": {
+          "v": 22.1,
+          "s": "vector"
+        },
+        "tf32": {
+          "v": 22.1,
+          "s": "native"
+        },
+        "bf16": {
+          "v": 44.1,
+          "s": "native"
+        },
+        "fp16": {
+          "v": 44.1,
+          "s": "native"
+        },
+        "fp16_acc16": {
+          "v": 88.3,
+          "s": "native"
+        },
+        "fp8": {
+          "v": 88.3,
+          "s": "native"
+        },
+        "fp8_acc16": {
+          "v": 176.5,
+          "s": "native"
+        },
+        "int8": {
+          "v": 176.5,
+          "s": "native"
+        },
+        "fp6": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "fp4": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "int4": {
+          "v": 353.0,
+          "s": "native"
+        }
+      },
+      "sparsity_2x": [
+        "tf32",
+        "bf16",
+        "fp16",
+        "fp16_acc16",
+        "fp8",
+        "fp8_acc16",
+        "int8",
+        "int4"
+      ],
+      "confidence": "derived",
+      "notes_zh": "按 Ada GeForce 每 SM 速率推算：FP8(FP16累加)=2048 FLOP/clk/SM×34×2.535 GHz；稀疏 353 与官方 AI TOPS 吻合。",
+      "notes_en": "Derived: Ada GeForce per-SM rates; FP8-acc16 = 2048 FLOP/clk/SM x 34 SM x 2.535 GHz; sparse 353 matches official AI TOPS.",
+      "sources": [
+        {
+          "label": "NVIDIA GeForce RTX 4060 family specs (353 AI TOPS)",
+          "url": "https://www.nvidia.com/en-us/geforce/graphics-cards/40-series/rtx-4060-4060ti/"
+        },
+        {
+          "label": "Wikipedia: GeForce 40 series (SM count, memory data rate)",
+          "url": "https://en.wikipedia.org/wiki/GeForce_40_series"
+        },
+        {
+          "label": "NVIDIA Ada GPU Architecture whitepaper, Appendix A",
+          "url": "https://images.nvidia.com/aem-dam/Solutions/geforce/ada/nvidia-ada-gpu-architecture.pdf"
+        }
+      ]
+    },
+    {
+      "id": "rtx-4090",
+      "name": "GeForce RTX 4090",
+      "short": "RTX 4090",
+      "line": "GeForce",
+      "generation": "RTX 40",
+      "arch": "ada",
+      "chip": "AD102",
+      "kind": "dGPU",
+      "year": 2022,
+      "units": {
+        "count": 128,
+        "label": "SM"
+      },
+      "clock_mhz": 2520,
+      "memory": {
+        "capacity_gb": [
+          24
+        ],
+        "type": "GDDR6X",
+        "bus_bits": 384,
+        "bandwidth_gbs": 1008,
+        "shared": false
+      },
+      "power_w": 450,
+      "peaks": {
+        "fp32": {
+          "v": 82.6,
+          "s": "vector"
+        },
+        "tf32": {
+          "v": 82.6,
+          "s": "native"
+        },
+        "bf16": {
+          "v": 165.2,
+          "s": "native"
+        },
+        "fp16": {
+          "v": 165.2,
+          "s": "native"
+        },
+        "fp16_acc16": {
+          "v": 330.3,
+          "s": "native"
+        },
+        "fp8": {
+          "v": 330.3,
+          "s": "native"
+        },
+        "fp8_acc16": {
+          "v": 660.6,
+          "s": "native"
+        },
+        "int8": {
+          "v": 660.6,
+          "s": "native"
+        },
+        "fp6": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "fp4": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "int4": {
+          "v": 1321.2,
+          "s": "native"
+        }
+      },
+      "sparsity_2x": [
+        "tf32",
+        "bf16",
+        "fp16",
+        "fp16_acc16",
+        "fp8",
+        "fp8_acc16",
+        "int8",
+        "int4"
+      ],
+      "confidence": "official",
+      "notes_zh": "取自 Ada 白皮书附录 A（v2.02 修正了 FP8 FP32 累加数值）。",
+      "notes_en": "Ada whitepaper Appendix A (v2.02 corrected the FP8 FP32-accumulate figure).",
+      "sources": [
+        {
+          "label": "NVIDIA Ada GPU Architecture whitepaper, Appendix A",
+          "url": "https://images.nvidia.com/aem-dam/Solutions/geforce/ada/nvidia-ada-gpu-architecture.pdf"
+        },
+        {
+          "label": "NVIDIA RTX Blackwell GPU Architecture whitepaper v1.1, Appendices A-C",
+          "url": "https://images.nvidia.com/aem-dam/Solutions/geforce/blackwell/nvidia-rtx-blackwell-gpu-architecture.pdf"
+        }
+      ]
+    },
+    {
+      "id": "rtx-5060-ti-16gb",
+      "name": "GeForce RTX 5060 Ti 16GB",
+      "short": "RTX 5060 Ti",
+      "line": "GeForce",
+      "generation": "RTX 50",
+      "arch": "blackwell-rtx",
+      "chip": "GB206",
+      "kind": "dGPU",
+      "year": 2025,
+      "units": {
+        "count": 36,
+        "label": "SM"
+      },
+      "clock_mhz": 2572,
+      "memory": {
+        "capacity_gb": [
+          16
+        ],
+        "type": "GDDR7",
+        "bus_bits": 128,
+        "bandwidth_gbs": 448,
+        "shared": false
+      },
+      "power_w": 180,
+      "peaks": {
+        "fp32": {
+          "v": 23.7,
+          "s": "vector"
+        },
+        "tf32": {
+          "v": 23.7,
+          "s": "native"
+        },
+        "bf16": {
+          "v": 47.4,
+          "s": "native"
+        },
+        "fp16": {
+          "v": 47.4,
+          "s": "native"
+        },
+        "fp16_acc16": {
+          "v": 94.8,
+          "s": "native"
+        },
+        "fp8": {
+          "v": 94.8,
+          "s": "native"
+        },
+        "fp8_acc16": {
+          "v": 189.6,
+          "s": "native"
+        },
+        "int8": {
+          "v": 189.6,
+          "s": "native"
+        },
+        "fp6": {
+          "v": null,
+          "s": "unknown"
+        },
+        "fp4": {
+          "v": 379.3,
+          "s": "native"
+        },
+        "int4": {
+          "v": null,
+          "s": "unsupported"
+        }
+      },
+      "sparsity_2x": [
+        "tf32",
+        "bf16",
+        "fp16",
+        "fp16_acc16",
+        "fp8",
+        "fp8_acc16",
+        "int8",
+        "fp4"
+      ],
+      "confidence": "derived",
+      "notes_zh": "按 5070 Ti 每 SM 速率推算：FP4=4096 FLOP/clk/SM×36 SM×2.572 GHz=379.3，稀疏 759 与官方 759 AI TOPS 吻合；FP6 速率未公布。",
+      "notes_en": "Derived: 5070 Ti per-SM rates; FP4 = 4096 FLOP/clk/SM x 36 SM x 2.572 GHz; sparse 759 = official AI TOPS. FP6 unpublished.",
+      "sources": [
+        {
+          "label": "NVIDIA GeForce RTX 5060 family specs (759 AI TOPS)",
+          "url": "https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/rtx-5060-family/"
+        },
+        {
+          "label": "Wikipedia: GeForce RTX 50 series (SM count, bandwidth)",
+          "url": "https://en.wikipedia.org/wiki/GeForce_RTX_50_series"
+        },
+        {
+          "label": "NVIDIA RTX Blackwell GPU Architecture whitepaper v1.1, Appendices A-C",
+          "url": "https://images.nvidia.com/aem-dam/Solutions/geforce/blackwell/nvidia-rtx-blackwell-gpu-architecture.pdf"
+        }
+      ]
+    },
+    {
+      "id": "rtx-5070-ti",
+      "name": "GeForce RTX 5070 Ti",
+      "short": "RTX 5070 Ti",
+      "line": "GeForce",
+      "generation": "RTX 50",
+      "arch": "blackwell-rtx",
+      "chip": "GB203",
+      "kind": "dGPU",
+      "year": 2025,
+      "units": {
+        "count": 70,
+        "label": "SM"
+      },
+      "clock_mhz": 2452,
+      "memory": {
+        "capacity_gb": [
+          16
+        ],
+        "type": "GDDR7",
+        "bus_bits": 256,
+        "bandwidth_gbs": 896,
+        "shared": false
+      },
+      "power_w": 300,
+      "peaks": {
+        "fp32": {
+          "v": 43.9,
+          "s": "vector"
+        },
+        "tf32": {
+          "v": 43.9,
+          "s": "native"
+        },
+        "bf16": {
+          "v": 87.9,
+          "s": "native"
+        },
+        "fp16": {
+          "v": 87.9,
+          "s": "native"
+        },
+        "fp16_acc16": {
+          "v": 175.8,
+          "s": "native"
+        },
+        "fp8": {
+          "v": 175.8,
+          "s": "native"
+        },
+        "fp8_acc16": {
+          "v": 351.5,
+          "s": "native"
+        },
+        "int8": {
+          "v": 351.5,
+          "s": "native"
+        },
+        "fp6": {
+          "v": null,
+          "s": "unknown"
+        },
+        "fp4": {
+          "v": 703,
+          "s": "native"
+        },
+        "int4": {
+          "v": null,
+          "s": "unsupported"
+        }
+      },
+      "sparsity_2x": [
+        "tf32",
+        "bf16",
+        "fp16",
+        "fp16_acc16",
+        "fp8",
+        "fp8_acc16",
+        "int8",
+        "fp4"
+      ],
+      "confidence": "official",
+      "notes_zh": "取自 RTX Blackwell 白皮书附录 B。FP6 支持但速率未公布（SM12x 上 FP6 走 FP8 通路，GeForce 的累加速率不明）；无公开 INT4 路径。",
+      "notes_en": "RTX Blackwell whitepaper App. B. FP6 supported but rate unpublished (FP8-rate path, GeForce acc rate unclear). No INT4.",
+      "sources": [
+        {
+          "label": "NVIDIA RTX Blackwell GPU Architecture whitepaper v1.1, Appendices A-C",
+          "url": "https://images.nvidia.com/aem-dam/Solutions/geforce/blackwell/nvidia-rtx-blackwell-gpu-architecture.pdf"
+        }
+      ]
+    },
+    {
+      "id": "rtx-5080",
+      "name": "GeForce RTX 5080",
+      "short": "RTX 5080",
+      "line": "GeForce",
+      "generation": "RTX 50",
+      "arch": "blackwell-rtx",
+      "chip": "GB203",
+      "kind": "dGPU",
+      "year": 2025,
+      "units": {
+        "count": 84,
+        "label": "SM"
+      },
+      "clock_mhz": 2617,
+      "memory": {
+        "capacity_gb": [
+          16
+        ],
+        "type": "GDDR7",
+        "bus_bits": 256,
+        "bandwidth_gbs": 960,
+        "shared": false
+      },
+      "power_w": 360,
+      "peaks": {
+        "fp32": {
+          "v": 56.3,
+          "s": "vector"
+        },
+        "tf32": {
+          "v": 56.3,
+          "s": "native"
+        },
+        "bf16": {
+          "v": 112.6,
+          "s": "native"
+        },
+        "fp16": {
+          "v": 112.6,
+          "s": "native"
+        },
+        "fp16_acc16": {
+          "v": 225.1,
+          "s": "native"
+        },
+        "fp8": {
+          "v": 225.1,
+          "s": "native"
+        },
+        "fp8_acc16": {
+          "v": 450.2,
+          "s": "native"
+        },
+        "int8": {
+          "v": 450.2,
+          "s": "native"
+        },
+        "fp6": {
+          "v": null,
+          "s": "unknown"
+        },
+        "fp4": {
+          "v": 900.4,
+          "s": "native"
+        },
+        "int4": {
+          "v": null,
+          "s": "unsupported"
+        }
+      },
+      "sparsity_2x": [
+        "tf32",
+        "bf16",
+        "fp16",
+        "fp16_acc16",
+        "fp8",
+        "fp8_acc16",
+        "int8",
+        "fp4"
+      ],
+      "confidence": "official",
+      "notes_zh": "取自 RTX Blackwell 白皮书附录 B。FP6 支持但速率未公布（SM12x 上 FP6 走 FP8 通路，GeForce 的累加速率不明）；无公开 INT4 路径。",
+      "notes_en": "RTX Blackwell whitepaper App. B. FP6 supported but rate unpublished (FP8-rate path, GeForce acc rate unclear). No INT4.",
+      "sources": [
+        {
+          "label": "NVIDIA RTX Blackwell GPU Architecture whitepaper v1.1, Appendices A-C",
+          "url": "https://images.nvidia.com/aem-dam/Solutions/geforce/blackwell/nvidia-rtx-blackwell-gpu-architecture.pdf"
+        }
+      ]
+    },
+    {
+      "id": "rtx-5090",
+      "name": "GeForce RTX 5090",
+      "short": "RTX 5090",
+      "line": "GeForce",
+      "generation": "RTX 50",
+      "arch": "blackwell-rtx",
+      "chip": "GB202",
+      "kind": "dGPU",
+      "year": 2025,
+      "units": {
+        "count": 170,
+        "label": "SM"
+      },
+      "clock_mhz": 2407,
+      "memory": {
+        "capacity_gb": [
+          32
+        ],
+        "type": "GDDR7",
+        "bus_bits": 512,
+        "bandwidth_gbs": 1792,
+        "shared": false
+      },
+      "power_w": 575,
+      "peaks": {
+        "fp32": {
+          "v": 104.8,
+          "s": "vector"
+        },
+        "tf32": {
+          "v": 104.8,
+          "s": "native"
+        },
+        "bf16": {
+          "v": 209.5,
+          "s": "native"
+        },
+        "fp16": {
+          "v": 209.5,
+          "s": "native"
+        },
+        "fp16_acc16": {
+          "v": 419,
+          "s": "native"
+        },
+        "fp8": {
+          "v": 419,
+          "s": "native"
+        },
+        "fp8_acc16": {
+          "v": 838,
+          "s": "native"
+        },
+        "int8": {
+          "v": 838,
+          "s": "native"
+        },
+        "fp6": {
+          "v": null,
+          "s": "unknown"
+        },
+        "fp4": {
+          "v": 1676,
+          "s": "native"
+        },
+        "int4": {
+          "v": null,
+          "s": "unsupported"
+        }
+      },
+      "sparsity_2x": [
+        "tf32",
+        "bf16",
+        "fp16",
+        "fp16_acc16",
+        "fp8",
+        "fp8_acc16",
+        "int8",
+        "fp4"
+      ],
+      "confidence": "official",
+      "notes_zh": "取自 RTX Blackwell 白皮书附录 A。FP6 支持但速率未公布（SM12x 上 FP6 走 FP8 通路，GeForce 的累加速率不明）；无公开 INT4 路径。",
+      "notes_en": "RTX Blackwell whitepaper App. A. FP6 supported but rate unpublished (FP8-rate path, GeForce acc rate unclear). No INT4.",
+      "sources": [
+        {
+          "label": "NVIDIA RTX Blackwell GPU Architecture whitepaper v1.1, Appendices A-C",
+          "url": "https://images.nvidia.com/aem-dam/Solutions/geforce/blackwell/nvidia-rtx-blackwell-gpu-architecture.pdf"
+        }
+      ]
+    },
+    {
+      "id": "rtx-6000-ada",
+      "name": "RTX 6000 Ada Generation",
+      "short": "RTX 6000 Ada",
+      "line": "RTX PRO",
+      "generation": "Ada Generation",
+      "arch": "ada",
+      "chip": "AD102",
+      "kind": "dGPU",
+      "year": 2022,
+      "units": {
+        "count": 142,
+        "label": "SM"
+      },
+      "clock_mhz": 2505,
+      "memory": {
+        "capacity_gb": [
+          48
+        ],
+        "type": "GDDR6",
+        "bus_bits": 384,
+        "bandwidth_gbs": 960,
+        "shared": false
+      },
+      "power_w": 300,
+      "peaks": {
+        "fp32": {
+          "v": 91.1,
+          "s": "vector"
+        },
+        "tf32": {
+          "v": 182.1,
+          "s": "native"
+        },
+        "bf16": {
+          "v": 364.2,
+          "s": "native"
+        },
+        "fp16": {
+          "v": 364.2,
+          "s": "native"
+        },
+        "fp16_acc16": {
+          "v": 364.2,
+          "s": "native"
+        },
+        "fp8": {
+          "v": 728.5,
+          "s": "native"
+        },
+        "fp8_acc16": {
+          "v": 728.5,
+          "s": "native"
+        },
+        "int8": {
+          "v": 728.5,
+          "s": "native"
+        },
+        "fp6": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "fp4": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "int4": {
+          "v": 1457,
+          "s": "native"
+        }
+      },
+      "sparsity_2x": [
+        "tf32",
+        "bf16",
+        "fp16",
+        "fp16_acc16",
+        "fp8",
+        "fp8_acc16",
+        "int8",
+        "int4"
+      ],
+      "confidence": "official",
+      "notes_zh": "Ada ProViz 白皮书附录 A：FP8/FP16/BF16 的 FP32 累加与 FP16 累加同速（全速），TF32 每 SM 为 GeForce 的 2 倍。",
+      "notes_en": "Ada ProViz whitepaper App. A: FP32-accumulate equals FP16-accumulate rate (full rate); TF32 per SM is 2x GeForce.",
+      "sources": [
+        {
+          "label": "NVIDIA Ada GPU ProViz Architecture whitepaper v1.1, Appendix A",
+          "url": "https://images.nvidia.com/aem-dam/en-zz/Solutions/technologies/NVIDIA-ADA-GPU-PROVIZ-Architecture-Whitepaper_1.1.pdf"
+        },
+        {
+          "label": "NVIDIA RTX Blackwell PRO GPU Architecture whitepaper v1.1, Appendix A",
+          "url": "https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/quadro-product-literature/pdf/NVIDIA-RTX-Blackwell-PRO-GPU-Architecture-v1_1.pdf"
+        }
+      ]
+    },
+    {
+      "id": "rtx-pro-6000-blackwell",
+      "name": "RTX PRO 6000 Blackwell Workstation Edition",
+      "short": "RTX PRO 6000",
+      "line": "RTX PRO",
+      "generation": "Blackwell",
+      "arch": "blackwell-rtx",
+      "chip": "GB202",
+      "kind": "dGPU",
+      "year": 2025,
+      "units": {
+        "count": 188,
+        "label": "SM"
+      },
+      "clock_mhz": 2617,
+      "memory": {
+        "capacity_gb": [
+          96
+        ],
+        "type": "GDDR7",
+        "bus_bits": 512,
+        "bandwidth_gbs": 1792,
+        "shared": false
+      },
+      "power_w": 600,
+      "peaks": {
+        "fp32": {
+          "v": 126.0,
+          "s": "vector"
+        },
+        "tf32": {
+          "v": 251.9,
+          "s": "native"
+        },
+        "bf16": {
+          "v": 503.8,
+          "s": "native"
+        },
+        "fp16": {
+          "v": 503.8,
+          "s": "native"
+        },
+        "fp16_acc16": {
+          "v": 503.8,
+          "s": "native"
+        },
+        "fp8": {
+          "v": 1007.6,
+          "s": "native"
+        },
+        "fp8_acc16": {
+          "v": 1007.6,
+          "s": "native"
+        },
+        "int8": {
+          "v": 1007.6,
+          "s": "native"
+        },
+        "fp6": {
+          "v": 1007.6,
+          "s": "native"
+        },
+        "fp4": {
+          "v": 2015.2,
+          "s": "native"
+        },
+        "int4": {
+          "v": null,
+          "s": "unsupported"
+        }
+      },
+      "sparsity_2x": [
+        "tf32",
+        "bf16",
+        "fp16",
+        "fp16_acc16",
+        "fp8",
+        "fp8_acc16",
+        "int8",
+        "fp4"
+      ],
+      "confidence": "official",
+      "notes_zh": "PRO 白皮书附录 A：FP32 累加全速（为同 SM GeForce 的 2 倍）。FP6 未列，按 FP8 速率推定。Max-Q 版 2280 MHz/300 W。",
+      "notes_en": "RTX Blackwell PRO whitepaper App. A: full-rate FP32 accumulate. FP6 not listed; set = FP8 rate (derived). Max-Q: 2280 MHz, 300 W.",
+      "sources": [
+        {
+          "label": "NVIDIA RTX Blackwell PRO GPU Architecture whitepaper v1.1, Appendix A",
+          "url": "https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/quadro-product-literature/pdf/NVIDIA-RTX-Blackwell-PRO-GPU-Architecture-v1_1.pdf"
+        },
+        {
+          "label": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition product page",
+          "url": "https://www.nvidia.com/en-us/products/workstations/professional-desktop-gpus/rtx-pro-6000/"
+        }
+      ]
+    },
+    {
+      "id": "a100-80gb-sxm",
+      "name": "A100 80GB SXM",
+      "short": "A100",
+      "line": "Data Center",
+      "generation": "Ampere",
+      "arch": "ampere-ga100",
+      "chip": "GA100",
+      "kind": "Accelerator",
+      "year": 2020,
+      "units": {
+        "count": 108,
+        "label": "SM"
+      },
+      "clock_mhz": 1410,
+      "memory": {
+        "capacity_gb": [
+          80
+        ],
+        "type": "HBM2e",
+        "bus_bits": 5120,
+        "bandwidth_gbs": 2039,
+        "shared": false
+      },
+      "power_w": 400,
+      "peaks": {
+        "fp32": {
+          "v": 19.5,
+          "s": "vector"
+        },
+        "tf32": {
+          "v": 156,
+          "s": "native"
+        },
+        "bf16": {
+          "v": 312,
+          "s": "native"
+        },
+        "fp16": {
+          "v": 312,
+          "s": "native"
+        },
+        "fp16_acc16": {
+          "v": 312,
+          "s": "native"
+        },
+        "fp8": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "fp8_acc16": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "int8": {
+          "v": 624,
+          "s": "native"
+        },
+        "fp6": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "fp4": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "int4": {
+          "v": 1248,
+          "s": "native"
+        }
+      },
+      "sparsity_2x": [
+        "tf32",
+        "bf16",
+        "fp16",
+        "fp16_acc16",
+        "int8",
+        "int4"
+      ],
+      "confidence": "official",
+      "notes_zh": "GA100 白皮书与数据手册（列稠密/稀疏）；FP16 的 FP16/FP32 累加同为 312。无 FP8/FP6/FP4。",
+      "notes_en": "GA100 whitepaper and datasheet (dense|sparse listed); FP16 with FP16 or FP32 accumulate both 312. No FP8/FP6/FP4.",
+      "sources": [
+        {
+          "label": "NVIDIA A100 Tensor Core GPU Architecture whitepaper",
+          "url": "https://images.nvidia.com/aem-dam/en-zz/Solutions/data-center/nvidia-ampere-architecture-whitepaper.pdf"
+        },
+        {
+          "label": "NVIDIA A100 datasheet (Jun 2021)",
+          "url": "https://www.nvidia.com/content/dam/en-zz/Solutions/Data-Center/a100/pdf/nvidia-a100-datasheet-us-nvidia-1758950-r4-web.pdf"
+        }
+      ]
+    },
+    {
+      "id": "h100-sxm",
+      "name": "H100 SXM",
+      "short": "H100",
+      "line": "Data Center",
+      "generation": "Hopper",
+      "arch": "hopper",
+      "chip": "GH100",
+      "kind": "Accelerator",
+      "year": 2022,
+      "units": {
+        "count": 132,
+        "label": "SM"
+      },
+      "clock_mhz": 1830,
+      "memory": {
+        "capacity_gb": [
+          80
+        ],
+        "type": "HBM3",
+        "bus_bits": 5120,
+        "bandwidth_gbs": 3350,
+        "shared": false
+      },
+      "power_w": 700,
+      "peaks": {
+        "fp32": {
+          "v": 67,
+          "s": "vector"
+        },
+        "tf32": {
+          "v": 494.5,
+          "s": "native"
+        },
+        "bf16": {
+          "v": 989.5,
+          "s": "native"
+        },
+        "fp16": {
+          "v": 989.5,
+          "s": "native"
+        },
+        "fp16_acc16": {
+          "v": 989.5,
+          "s": "native"
+        },
+        "fp8": {
+          "v": 1979,
+          "s": "native"
+        },
+        "fp8_acc16": {
+          "v": 1979,
+          "s": "native"
+        },
+        "int8": {
+          "v": 1979,
+          "s": "native"
+        },
+        "fp6": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "fp4": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "int4": {
+          "v": null,
+          "s": "unsupported"
+        }
+      },
+      "sparsity_2x": [
+        "tf32",
+        "bf16",
+        "fp16",
+        "fp16_acc16",
+        "fp8",
+        "fp8_acc16",
+        "int8"
+      ],
+      "confidence": "derived",
+      "notes_zh": "官网只列稀疏值，已减半；张量值对应约 1830 MHz（132 SM×4096 FLOP/clk），FP32 67 TF 对应约 1980 MHz。",
+      "notes_en": "Product page lists sparse only; halved. Tensor figures imply ~1830 MHz (132 SM x 4096 FLOP/clk); FP32 67 TF implies ~1980 MHz.",
+      "sources": [
+        {
+          "label": "NVIDIA H100 product page, specifications (sparse)",
+          "url": "https://www.nvidia.com/en-us/data-center/h100/"
+        }
+      ]
+    },
+    {
+      "id": "h200-sxm",
+      "name": "H200 SXM",
+      "short": "H200",
+      "line": "Data Center",
+      "generation": "Hopper",
+      "arch": "hopper",
+      "chip": "GH100",
+      "kind": "Accelerator",
+      "year": 2024,
+      "units": {
+        "count": 132,
+        "label": "SM"
+      },
+      "clock_mhz": 1830,
+      "memory": {
+        "capacity_gb": [
+          141
+        ],
+        "type": "HBM3e",
+        "bus_bits": 6144,
+        "bandwidth_gbs": 4800,
+        "shared": false
+      },
+      "power_w": 700,
+      "peaks": {
+        "fp32": {
+          "v": 67,
+          "s": "vector"
+        },
+        "tf32": {
+          "v": 494.5,
+          "s": "native"
+        },
+        "bf16": {
+          "v": 989.5,
+          "s": "native"
+        },
+        "fp16": {
+          "v": 989.5,
+          "s": "native"
+        },
+        "fp16_acc16": {
+          "v": 989.5,
+          "s": "native"
+        },
+        "fp8": {
+          "v": 1979,
+          "s": "native"
+        },
+        "fp8_acc16": {
+          "v": 1979,
+          "s": "native"
+        },
+        "int8": {
+          "v": 1979,
+          "s": "native"
+        },
+        "fp6": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "fp4": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "int4": {
+          "v": null,
+          "s": "unsupported"
+        }
+      },
+      "sparsity_2x": [
+        "tf32",
+        "bf16",
+        "fp16",
+        "fp16_acc16",
+        "fp8",
+        "fp8_acc16",
+        "int8"
+      ],
+      "confidence": "derived",
+      "notes_zh": "算力与 H100 SXM 相同（官网稀疏值减半），仅显存升级为 141 GB HBM3e、4.8 TB/s；时钟为按张量值反推。",
+      "notes_en": "Same compute as H100 SXM (sparse figures halved); only memory differs: 141 GB HBM3e, 4.8 TB/s. Clock inferred.",
+      "sources": [
+        {
+          "label": "NVIDIA H200 product page, specifications (sparse)",
+          "url": "https://www.nvidia.com/en-us/data-center/h200/"
+        },
+        {
+          "label": "NVIDIA HGX AI Factory reference architecture, per-GPU memory table",
+          "url": "https://docs.nvidia.com/enterprise-reference-architectures/hgx-ai-factory/latest/components.html"
+        }
+      ]
+    },
+    {
+      "id": "b200",
+      "name": "B200 SXM (HGX B200)",
+      "short": "B200",
+      "line": "Data Center",
+      "generation": "Blackwell",
+      "arch": "blackwell-dc",
+      "chip": null,
+      "kind": "Accelerator",
+      "year": 2024,
+      "units": {
+        "count": 148,
+        "label": "SM"
+      },
+      "clock_mhz": null,
+      "memory": {
+        "capacity_gb": [
+          180
+        ],
+        "type": "HBM3e",
+        "bus_bits": 8192,
+        "bandwidth_gbs": 8000,
+        "shared": false
+      },
+      "power_w": 1000,
+      "peaks": {
+        "fp32": {
+          "v": 75,
+          "s": "vector"
+        },
+        "tf32": {
+          "v": 1125,
+          "s": "native"
+        },
+        "bf16": {
+          "v": 2250,
+          "s": "native"
+        },
+        "fp16": {
+          "v": 2250,
+          "s": "native"
+        },
+        "fp16_acc16": {
+          "v": 2250,
+          "s": "native"
+        },
+        "fp8": {
+          "v": 4500,
+          "s": "native"
+        },
+        "fp8_acc16": {
+          "v": 4500,
+          "s": "native"
+        },
+        "int8": {
+          "v": 4500,
+          "s": "native"
+        },
+        "fp6": {
+          "v": 4500,
+          "s": "native"
+        },
+        "fp4": {
+          "v": 9000,
+          "s": "native"
+        },
+        "int4": {
+          "v": null,
+          "s": "unsupported"
+        }
+      },
+      "sparsity_2x": [
+        "tf32",
+        "bf16",
+        "fp16",
+        "fp16_acc16",
+        "fp8",
+        "fp8_acc16",
+        "int8",
+        "fp6",
+        "fp4"
+      ],
+      "confidence": "derived",
+      "notes_zh": "HGX B200 八卡官方值÷8，张量值为稀疏减半（FP4 官方直接给稠密 72 PF/8 卡）；GB200 版功耗更高，FP4 稠密 10 PF；时钟未公布。",
+      "notes_en": "HGX B200 8-GPU figures / 8, sparse halved (FP4 dense given). GB200 variant runs higher (10 PF dense FP4). Clock unpublished.",
+      "sources": [
+        {
+          "label": "NVIDIA HGX platform page, HGX B300 / HGX B200 specifications",
+          "url": "https://www.nvidia.com/en-us/data-center/hgx/"
+        },
+        {
+          "label": "NVIDIA HGX AI Factory reference architecture, per-GPU memory table",
+          "url": "https://docs.nvidia.com/enterprise-reference-architectures/hgx-ai-factory/latest/components.html"
+        },
+        {
+          "label": "NVIDIA Technical Blog: Inside NVIDIA Blackwell Ultra",
+          "url": "https://developer.nvidia.com/blog/inside-nvidia-blackwell-ultra-the-chip-powering-the-ai-factory-era"
+        },
+        {
+          "label": "Glenn K. Lockwood, B200 notes (SM count)",
+          "url": "https://glennklockwood.com/garden/processors/b200"
+        }
+      ]
+    },
+    {
+      "id": "b300",
+      "name": "B300 SXM (HGX B300, Blackwell Ultra)",
+      "short": "B300",
+      "line": "Data Center",
+      "generation": "Blackwell Ultra",
+      "arch": "blackwell-ultra",
+      "chip": null,
+      "kind": "Accelerator",
+      "year": 2025,
+      "units": {
+        "count": 160,
+        "label": "SM"
+      },
+      "clock_mhz": null,
+      "memory": {
+        "capacity_gb": [
+          288
+        ],
+        "type": "HBM3e",
+        "bus_bits": 8192,
+        "bandwidth_gbs": 8000,
+        "shared": false
+      },
+      "power_w": 1100,
+      "peaks": {
+        "fp32": {
+          "v": 75,
+          "s": "vector"
+        },
+        "tf32": {
+          "v": 1125,
+          "s": "native"
+        },
+        "bf16": {
+          "v": 2250,
+          "s": "native"
+        },
+        "fp16": {
+          "v": 2250,
+          "s": "native"
+        },
+        "fp16_acc16": {
+          "v": 2250,
+          "s": "native"
+        },
+        "fp8": {
+          "v": 4500,
+          "s": "native"
+        },
+        "fp8_acc16": {
+          "v": 4500,
+          "s": "native"
+        },
+        "int8": {
+          "v": 153.5,
+          "s": "native"
+        },
+        "fp6": {
+          "v": 4500,
+          "s": "native"
+        },
+        "fp4": {
+          "v": 13500,
+          "s": "native"
+        },
+        "int4": {
+          "v": null,
+          "s": "unsupported"
+        }
+      },
+      "sparsity_2x": [
+        "tf32",
+        "bf16",
+        "fp16",
+        "fp16_acc16",
+        "fp8",
+        "fp8_acc16",
+        "int8",
+        "fp6"
+      ],
+      "confidence": "derived",
+      "notes_zh": "HGX B300 官方值÷8（FP4 稠密 108PF/8卡）；INT8 取 BU 数据手册 307 TOPS 稀疏÷2（HGX 页写 3 POPS/8卡）；FP64 约 1.25TF。",
+      "notes_en": "HGX B300 / 8 (FP4 dense 108 PF/8). INT8 = BU datasheet 307 sparse / 2 (HGX page: 3 POPS/8). FP64 ~1.25 TF. GB300: 15 PF FP4.",
+      "sources": [
+        {
+          "label": "NVIDIA HGX platform page, HGX B300 / HGX B200 specifications",
+          "url": "https://www.nvidia.com/en-us/data-center/hgx/"
+        },
+        {
+          "label": "NVIDIA GB300 NVL72 specifications",
+          "url": "https://www.nvidia.com/en-us/data-center/gb300-nvl72/"
+        },
+        {
+          "label": "NVIDIA Technical Blog: Inside NVIDIA Blackwell Ultra",
+          "url": "https://developer.nvidia.com/blog/inside-nvidia-blackwell-ultra-the-chip-powering-the-ai-factory-era"
+        },
+        {
+          "label": "Glenn K. Lockwood, B300 notes (Blackwell Ultra datasheet figures)",
+          "url": "https://glennklockwood.com/garden/processors/b300"
+        },
+        {
+          "label": "NVIDIA HGX AI Factory reference architecture, per-GPU memory table",
+          "url": "https://docs.nvidia.com/enterprise-reference-architectures/hgx-ai-factory/latest/components.html"
+        }
+      ]
+    },
+    {
+      "id": "gb10",
+      "name": "NVIDIA GB10 Superchip (DGX Spark)",
+      "short": "GB10 Spark",
+      "line": "Spark",
+      "generation": "GB10",
+      "arch": "blackwell-rtx",
+      "chip": "GB10",
+      "kind": "SoC",
+      "year": 2025,
+      "units": {
+        "count": 48,
+        "label": "SM"
+      },
+      "clock_mhz": 2540,
+      "memory": {
+        "capacity_gb": [
+          64,
+          128
+        ],
+        "type": "LPDDR5X",
+        "bus_bits": 256,
+        "bandwidth_gbs": 273,
+        "shared": true
+      },
+      "power_w": 140,
+      "peaks": {
+        "fp32": {
+          "v": 31,
+          "s": "vector"
+        },
+        "tf32": {
+          "v": 62.5,
+          "s": "native"
+        },
+        "bf16": {
+          "v": 125,
+          "s": "native"
+        },
+        "fp16": {
+          "v": 125,
+          "s": "native"
+        },
+        "fp16_acc16": {
+          "v": 125,
+          "s": "native"
+        },
+        "fp8": {
+          "v": 250,
+          "s": "native"
+        },
+        "fp8_acc16": {
+          "v": 250,
+          "s": "native"
+        },
+        "int8": {
+          "v": 250,
+          "s": "native"
+        },
+        "fp6": {
+          "v": 250,
+          "s": "native"
+        },
+        "fp4": {
+          "v": 500,
+          "s": "native"
+        },
+        "int4": {
+          "v": null,
+          "s": "unsupported"
+        }
+      },
+      "sparsity_2x": [
+        "tf32",
+        "bf16",
+        "fp16",
+        "fp16_acc16",
+        "fp8",
+        "fp8_acc16",
+        "int8",
+        "fp4"
+      ],
+      "confidence": "derived",
+      "notes_zh": "FP4=官方 1 PFLOP 稀疏÷2；其余按 RTX PRO 每 SM 比例推算（社区微基准显示 FP32 累加不减半）。时钟为反推值，白皮书写 2.4 GHz。",
+      "notes_en": "FP4 = 1 PF sparse / 2; rest scaled by RTX PRO per-SM ratios (benchmarks: FP32-acc not halved). WP boost 2.4 GHz. RTX Spark: 300 GB/s.",
+      "sources": [
+        {
+          "label": "NVIDIA GB10 Superchip whitepaper WP-12718-001_v02 (Apr 2026), Tables 1-4",
+          "url": "https://www.nvidia.com/content/dam/en-zz/Solutions/dgx-spark/nvidia-gb10-superchip-whitepaper.pdf"
+        },
+        {
+          "label": "NVIDIA DGX Spark product page (1 PFLOP FP4 sparse, 273 GB/s)",
+          "url": "https://www.nvidia.com/en-us/products/workstations/dgx-spark/"
+        },
+        {
+          "label": "ServeTheHome: GB10 at Hot Chips 2025 (31 TFLOPS FP32)",
+          "url": "https://www.servethehome.com/nvidia-outlines-gb10-soc-architecture-at-hot-chips-2025/"
+        },
+        {
+          "label": "NVIDIA forum: GB10 mmapeak results (FP16/FP8 FP32-acc = FP16-acc rate)",
+          "url": "https://forums.developer.nvidia.com/t/detailed-compute-performance-metrics-for-dgx-spark/351993"
+        },
+        {
+          "label": "NVIDIA forum: GB10 nvfp4bench (~500 dense / ~1000 sparse NVFP4 measured)",
+          "url": "https://forums.developer.nvidia.com/t/gb10-really-does-hit-1-pflop-nvfp4-2-4-sparse-measured-with-an-open-source-tool-to-reproduce-it/373618"
+        },
+        {
+          "label": "NVIDIA RTX Spark porting guide, system overview (256-bit, 300 GB/s)",
+          "url": "https://docs.nvidia.com/rtx-spark/rtx-spark-porting-guide/0.1.0/overview.html"
+        }
+      ]
+    }
+  ]
+}
