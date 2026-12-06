@@ -2,6 +2,7 @@ import { create } from 'zustand'
 import { AXIS_PRECISIONS, type AxisPrecision, type Metric, type Scale } from './data/types'
 import { DEFAULT_SELECTION, PRODUCT_BY_ID } from './data'
 import type { Lang } from './i18n'
+import { DEFAULT_WORKLOAD, decodeWorkload, encodeWorkload, type WorkloadInput } from './workload'
 
 export type ViewPreset = 'iso' | 'front' | 'top'
 export type SortKey = 'brand' | AxisPrecision
@@ -28,6 +29,7 @@ interface AtlasState {
   focusId: string | null
   view: { preset: ViewPreset; nonce: number }
   railOpen: boolean
+  workload: WorkloadInput
   setLang: (l: Lang) => void
   toggleProduct: (id: string) => void
   setProducts: (ids: string[], on: boolean) => void
@@ -41,6 +43,7 @@ interface AtlasState {
   setFocus: (id: string | null) => void
   setView: (v: ViewPreset) => void
   setRailOpen: (v: boolean) => void
+  setWorkload: (w: Partial<WorkloadInput>) => void
 }
 
 /* ---------- URL hash <-> state ---------- */
@@ -69,6 +72,9 @@ function readHash() {
   const f = h.get('f')
   if (f && PRODUCT_BY_ID.has(f)) out.focusId = f
   if (h.get('t') === '1') out.mode = 'table'
+  const w = h.get('w')
+  const wl = w ? decodeWorkload(w) : null
+  if (wl) out.workload = wl
   return out
 }
 
@@ -83,6 +89,7 @@ function writeHash(s: AtlasState) {
   h.set('l', s.lang)
   if (s.focusId) h.set('f', s.focusId)
   if (s.mode === 'table') h.set('t', '1')
+  if (s.metric === 'ridge') h.set('w', encodeWorkload(s.workload))
   const next = '#' + h.toString().replace(/%2C/g, ',')
   if (location.hash !== next) history.replaceState(null, '', next)
 }
@@ -101,6 +108,7 @@ export const useAtlas = create<AtlasState>((set) => ({
   focusId: null,
   view: { preset: 'iso', nonce: 0 },
   railOpen: false,
+  workload: DEFAULT_WORKLOAD,
   ...readHash(),
   setLang: (lang) => set({ lang }),
   toggleProduct: (id) =>
@@ -138,6 +146,7 @@ export const useAtlas = create<AtlasState>((set) => ({
   setFocus: (focusId) => set({ focusId }),
   setView: (preset) => set((s) => ({ view: { preset, nonce: s.view.nonce + 1 } })),
   setRailOpen: (railOpen) => set({ railOpen }),
+  setWorkload: (w) => set((s) => ({ workload: { ...s.workload, ...w } })),
 }))
 
 useAtlas.subscribe((s) => writeHash(s))

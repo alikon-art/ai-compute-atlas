@@ -101,6 +101,19 @@ const zh = {
   sortBy: '排序',
   precisions: '精度',
   products: '款',
+  wl: {
+    title: '负载强度',
+    model: '模型',
+    weights: '权重',
+    phase: { decode: '生成', prefill: '预填充' },
+    n: { decode: '同时生成的序列', prefill: '一次前向的 token' },
+    ctx: '上下文 token',
+    state: 'GDN 状态',
+    flops: '运算',
+    bytes: '读写',
+    key: '对照 BF16 行：柱子高过平面卡带宽，低于平面卡算力。',
+    plane: '负载',
+  },
 }
 
 type Dict = typeof zh
@@ -204,6 +217,19 @@ const en: Dict = {
   sortBy: 'Sort',
   precisions: 'Precisions',
   products: 'models',
+  wl: {
+    title: 'Workload intensity',
+    model: 'Model',
+    weights: 'Weights',
+    phase: { decode: 'Decode', prefill: 'Prefill' },
+    n: { decode: 'Sequences in flight', prefill: 'Tokens per forward' },
+    ctx: 'Context tokens',
+    state: 'GDN state',
+    flops: 'Compute',
+    bytes: 'Traffic',
+    key: 'Read the BF16 row: a bar above the plane is bandwidth-bound, below it compute-bound.',
+    plane: 'Load',
+  },
 }
 
 export const DICT: Record<Lang, Dict> = { zh, en }

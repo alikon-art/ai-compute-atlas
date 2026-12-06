@@ -68,6 +68,8 @@ export function computeLayout(
   scale: Scale,
   marketing: boolean,
   sortKey: SortKey,
+  /** a reference value (the workload plane) kept inside the log domain */
+  extra: number | null = null,
 ): Layout {
   let products = ids.map((id) => PRODUCT_BY_ID.get(id)).filter((p): p is AtlasProduct => !!p)
 
@@ -117,6 +119,7 @@ export function computeLayout(
       raw.push({ col, lane, v, g })
     }
   }
+  if (extra != null && extra > 0 && scale === 'log' && vals.length) vals.push(extra)
   const vmax = vals.length ? Math.max(...vals) : 1
   const vmin = vals.length ? Math.min(...vals) : 0.1
 

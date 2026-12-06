@@ -6,7 +6,9 @@ import { ToneMappingMode } from 'postprocessing'
 import * as THREE from 'three'
 import { useAtlas, useHover, type ViewPreset } from '../state'
 import { BarField } from './BarField'
-import { Axes, HoverLayer } from './Axes'
+import { Axes, HoverLayer, WorkloadPlane } from './Axes'
+import { workloadIntensity } from '../workload'
+import { useT } from '../ui/useT'
 import { computeLayout, LANE_D, MAX_H, type Layout } from './layout'
 
 const BG = '#05070a'
@@ -39,6 +41,8 @@ function measureSafe(w: number, h: number): Safe {
   } else {
     const rail = q('.rail')
     if (rail) s.l = rail.offsetLeft + rail.offsetWidth
+    const wl = q('.workload')
+    if (wl) s.l = Math.max(s.l, wl.offsetLeft + wl.offsetWidth)
     if (detail) s.r = detail.offsetLeft
   }
   if (s.r - s.l < 160) s.r = Math.min(w, s.l + 160)
@@ -106,6 +110,7 @@ function Rig({ layout }: { layout: Layout }) {
   const ref = useRef<CameraControls>(null!)
   const view = useAtlas((s) => s.view)
   const focusId = useAtlas((s) => s.focusId)
+  const metric = useAtlas((s) => s.metric)
   const size = useThree((s) => s.size)
   const camera = useThree((s) => s.camera) as THREE.PerspectiveCamera
   const first = useRef(true)
@@ -143,7 +148,7 @@ function Rig({ layout }: { layout: Layout }) {
   useEffect(() => {
     const id = requestAnimationFrame(() => (target.current = measureSafe(size.width, size.height)))
     return () => cancelAnimationFrame(id)
-  }, [focusId, size.width, size.height])
+  }, [focusId, metric, size.width, size.height])
 
   useFrame((_, dt) => {
     const s = safe.current
@@ -250,9 +255,12 @@ function Field() {
   const scale = useAtlas((s) => s.scale)
   const marketing = useAtlas((s) => s.marketing)
   const sortKey = useAtlas((s) => s.sortKey)
+  const workload = useAtlas((s) => s.workload)
+  const intensity = useMemo(() => workloadIntensity(workload).intensity, [workload])
+  const t = useT()
   const layout = useMemo(
-    () => computeLayout(selected, precisions, metric, scale, marketing, sortKey),
-    [selected, precisions, metric, scale, marketing, sortKey],
+    () => computeLayout(selected, precisions, metric, scale, marketing, sortKey, metric === 'ridge' ? intensity : null),
+    [selected, precisions, metric, scale, marketing, sortKey, intensity],
   )
   return (
     <>
@@ -262,6 +270,7 @@ function Field() {
       <Suspense fallback={null}>
         <Axes layout={layout} metric={metric} />
         <HoverLayer layout={layout} metric={metric} marketing={marketing} />
+        {metric === 'ridge' && <WorkloadPlane layout={layout} value={intensity} label={t.wl.plane} />}
       </Suspense>
     </>
   )

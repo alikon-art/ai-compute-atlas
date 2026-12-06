@@ -206,3 +206,44 @@ export function HoverLayer({ layout, metric, marketing }: { layout: Layout; metr
     </group>
   )
 }
+
+const LOAD = '#f5b14c'
+
+/** The chosen workload's intensity as a plane over the 16-bit lanes, so bars above it are bandwidth-bound. */
+export function WorkloadPlane({ layout, value, label }: { layout: Layout; value: number; label: string }) {
+  const ref = useRef<THREE.Group>(null!)
+  const top = layout.ticks.length ? Math.max(...layout.ticks.map((t) => t.y)) : MAX_H
+  const raw = layout.toY(value)
+  const clipped = raw > top
+  const y = Math.min(raw, top)
+  const lanes = layout.lanes.filter((l) => l.prec === 'bf16' || l.prec === 'fp16')
+  const zs = lanes.length ? lanes.map((l) => l.z) : [layout.z0, layout.z1]
+  const zA = Math.min(...zs) - LANE_D * 0.46
+  const zB = Math.max(...zs) + LANE_D * 0.46
+  const xA = layout.x0 - 0.7
+  const xB = layout.x1 + 0.7
+  useFrame((_, dt) => {
+    const g = ref.current
+    if (g) g.position.y = damp(g.position.y, y, 6, Math.min(dt, 0.05))
+  })
+  return (
+    <group ref={ref} position={[0, y, 0]}>
+      <mesh position={[(xA + xB) / 2, 0, (zA + zB) / 2]} rotation={[-Math.PI / 2, 0, 0]} renderOrder={2}>
+        <planeGeometry args={[xB - xA, zB - zA]} />
+        <meshBasicMaterial color={LOAD} transparent opacity={0.13} depthWrite={false} side={THREE.DoubleSide} toneMapped={false} />
+      </mesh>
+      <Line
+        points={[new THREE.Vector3(xA, 0, zA), new THREE.Vector3(xB, 0, zA), new THREE.Vector3(xB, 0, zB), new THREE.Vector3(xA, 0, zB), new THREE.Vector3(xA, 0, zA)]}
+        color={LOAD}
+        lineWidth={1.4}
+        transparent
+        opacity={0.85}
+      />
+      <Billboard position={[xA - 0.15, 0, zB]}>
+        <Text font={FONT_BOLD} fontSize={0.3} anchorX="right" anchorY="middle" color={LOAD} outlineWidth={0.02} outlineColor="#05070a">
+          {`${label} ${clipped ? '↑ ' : ''}${fmtMetric(value, 'ridge')}`}
+        </Text>
+      </Billboard>
+    </group>
+  )
+}

@@ -7,6 +7,7 @@ import { DetailPanel } from './ui/DetailPanel'
 import { Tooltip } from './ui/Tooltip'
 import { Legend } from './ui/Legend'
 import { TableView } from './ui/TableView'
+import { WorkloadPanel } from './ui/WorkloadPanel'
 import { useT } from './ui/useT'
 
 const Stage = lazy(() => import('./scene/Stage').then((m) => ({ default: m.Stage })))
@@ -27,6 +28,7 @@ export function App() {
   const lang = useAtlas((s) => s.lang)
   const focusId = useAtlas((s) => s.focusId)
   const selected = useAtlas((s) => s.selected)
+  const metric = useAtlas((s) => s.metric)
   const t = useT()
 
   useEffect(() => {
@@ -51,6 +53,7 @@ export function App() {
       <Rail />
       {!showTable && <PrecisionDock />}
       {!showTable && <Legend />}
+      {!showTable && metric === 'ridge' && <WorkloadPanel />}
       <DetailPanel />
       {!showTable && <Tooltip />}
     </div>

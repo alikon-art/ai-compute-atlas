@@ -971,6 +971,76 @@ a:hover {
   display: none;
 }
 
+
+/* ---------------- workload calculator ---------------- */
+.workload {
+  position: absolute;
+  top: calc(12px + var(--top-h) + 8px);
+  left: calc(12px + var(--rail-w) + 12px);
+  width: 252px;
+  padding: 10px 12px;
+  font-size: 12px;
+  z-index: 7;
+}
+.workload summary {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  cursor: pointer;
+  list-style: none;
+  color: var(--ink-2);
+}
+.workload summary::-webkit-details-marker {
+  display: none;
+}
+.workload summary strong {
+  margin-left: auto;
+  font-size: 18px;
+  font-weight: 600;
+  color: #f5b14c;
+}
+.wl-body {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 10px;
+}
+.wl-body label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--ink-3);
+}
+.wl-body select,
+.wl-body input {
+  width: 128px;
+  height: 26px;
+  padding: 0 6px;
+  font: inherit;
+  color: var(--ink);
+  background: var(--panel-solid);
+  border: 1px solid var(--line-2);
+  border-radius: 6px;
+}
+.wl-phase {
+  align-self: stretch;
+}
+.wl-phase button {
+  flex: 1;
+}
+.wl-sum {
+  margin: 4px 0 0;
+  color: var(--ink-2);
+  font-size: 11px;
+}
+.wl-key {
+  margin: 0;
+  color: var(--ink-3);
+  font-size: 11px;
+  line-height: 1.45;
+}
+
 /* ---------------- responsive ---------------- */
 @media (max-width: 1180px) {
   .unit {
@@ -1057,6 +1127,11 @@ a:hover {
   }
   .legend {
     display: none;
+  }
+  .workload {
+    top: 104px;
+    left: 8px;
+    width: min(252px, calc(100vw - 16px));
   }
   .detail {
     top: auto;
