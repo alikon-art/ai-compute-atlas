@@ -1,6 +1,10 @@
 # 算力图谱 · AI Compute Atlas
 
+English | [简体中文](README.zh-CN.md)
+
 **Live:** https://alikon-art.github.io/ai-compute-atlas/
+
+![AI Compute Atlas: a 3D bar field of peak throughput by precision, with the Radeon RX 9070 XT detail panel open](docs/screenshot-en.webp)
 
 An interactive 3D map of the theoretical AI throughput of GPUs, iGPUs and SoCs from NVIDIA, AMD, Intel and Apple, at every precision: FP32, TF32, BF16, FP16, FP8, INT8, FP6, FP4 and INT4.
 

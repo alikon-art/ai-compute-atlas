@@ -1,0 +1,83 @@
+# 算力图谱 · AI Compute Atlas
+
+[English](README.md) | 简体中文
+
+**在线访问：** https://alikon-art.github.io/ai-compute-atlas/
+
+![算力图谱：按精度排列的 3D 峰值算力柱状图，右侧打开了 Radeon RX 9070 XT 的详情面板](docs/screenshot-zh.webp)
+
+可拖拽的 3D 图谱，对比 NVIDIA、AMD、Intel、Apple 各代独显、核显和 SoC 在每种精度下的理论 AI 算力，覆盖 FP32、TF32、BF16、FP16、FP8、INT8、FP6、FP4 和 INT4。
+
+勾选品牌、产品线和代际，再拖动场景对比四个指标：
+
+- **峰值算力**：稠密 TFLOPS / TOPS。
+- **加速倍数**：各精度相对同一芯片 FP16 速率的倍数。
+- **能效**：每标称瓦特的 GFLOPS。
+- **屋脊点**：峰值 ÷ 内存带宽。负载的计算密度低于它时，瓶颈在带宽。
+
+柱子的样式表示这个精度怎么跑：
+
+- **实心**：矩阵单元。
+- **斜纹**：只有向量单元。
+- **地面打 ✕**：不支持这个精度。
+- **地面虚线框**：厂商没有公开速率。
+
+打开**宣传口径**，会在稠密值上方叠一层半透明柱，显示厂商宣传值（FP16 累加、2:4 稀疏）。
+
+每个视图都对应一个链接，复制链接就能分享同样的对比。
+
+## 口径
+
+| | |
+|---|---|
+| 稀疏 | 一律按稠密峰值。2:4 稀疏数字只在宣传口径叠加层里出现。 |
+| 累加 | FP16、BF16、FP8 按 FP32 累加计，INT8、INT4 按 INT32 累加计。GeForce 的 FP32 累加只有半速，所以它宣传的 FP16 数字是这里稠密值的 4 倍：FP16 累加 2 倍，稀疏再 2 倍。 |
+| 加速倍数 | 峰值 ÷ 同一芯片 FP16（FP32 累加）峰值。 |
+| 功耗 | 标称 TGP / TBP / TDP，不是实测。 |
+| 核显 / SoC 带宽 | 取典型内存配置，实际随整机而变。 |
+
+理论峰值不等于推理速度。真正的上限通常由软件栈、内核实现和内存带宽决定。
+
+## 数据
+
+每个厂商一个文件：`data/nvidia.json`、`data/amd.json`、`data/intel.json`、`data/apple.json`。
+
+每款产品都带有：
+
+- 来源链接；
+- 可信度：
+  - `official`：直接取自厂商自己的规格表；
+  - `derived`：按单元速率 × 单元数 × 频率推算，并与公开数字核对过；
+  - `measured`：实测；
+  - `estimate`：估算。
+- 一句说明特殊情况的备注。
+
+厂商没公开的速率标成 `unknown`，不去猜。
+
+`npm run data` 会校验这些文件，构建时也会自动运行。
+
+数据反映 `data/meta.json` 里 `asOf` 日期之前的公开信息。欢迎附上来源提交更正。
+
+## 开发
+
+```bash
+npm install
+```
+
+```bash
+npm run dev
+```
+
+```bash
+npm run build
+```
+
+构建产物是 `dist/` 里的静态站点。它使用相对路径，可以部署在任意子路径下。
+
+技术栈：Vite、React 19、TypeScript、three.js（@react-three/fiber 与 drei）、postprocessing、zustand。
+
+整片柱子是一个实例化网格加自定义着色器。切换产品、指标或精度时，柱子会在原位过渡动画。
+
+## 许可证
+
+代码和数据都采用 MIT 许可证，见 [LICENSE](LICENSE)。贡献方式见 [CONTRIBUTING.md](CONTRIBUTING.md)。
