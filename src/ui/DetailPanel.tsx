@@ -98,7 +98,7 @@ export function DetailPanel() {
         </tbody>
       </table>
       <p className="ladder-note muted small">
-        TFLOPS · TOPS · {t.baseline}
+        TFLOPS · TOPS · {t.accNote}
       </p>
 
       {archNote && (

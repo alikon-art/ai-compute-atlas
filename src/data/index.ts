@@ -138,6 +138,19 @@ export const PRECISION_LABEL: Record<PrecisionKey, string> = {
   int4: 'INT4',
 }
 
+/** What each row multiplies and what it accumulates in. FP32 runs on vector ALUs; every other row is a matrix-unit rate. */
+export const PRECISION_MATH: Record<AxisPrecision, { mul: string; acc: 'FP32' | 'INT32' }> = {
+  fp32: { mul: 'FP32', acc: 'FP32' },
+  tf32: { mul: 'TF32', acc: 'FP32' },
+  bf16: { mul: 'BF16', acc: 'FP32' },
+  fp16: { mul: 'FP16', acc: 'FP32' },
+  fp8: { mul: 'FP8', acc: 'FP32' },
+  int8: { mul: 'INT8', acc: 'INT32' },
+  fp6: { mul: 'FP6', acc: 'FP32' },
+  fp4: { mul: 'FP4', acc: 'FP32' },
+  int4: { mul: 'INT4', acc: 'INT32' },
+}
+
 export function isIntPrecision(key: PrecisionKey) {
   return key === 'int8' || key === 'int4'
 }

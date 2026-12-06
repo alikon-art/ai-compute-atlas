@@ -1,4 +1,4 @@
-import type { Confidence, Kind, Metric, Status } from './data/types'
+import type { AxisPrecision, Confidence, Kind, Metric, Status } from './data/types'
 
 export type Lang = 'zh' | 'en'
 
@@ -61,10 +61,30 @@ const zh = {
   sources: '来源',
   archNote: '架构',
   baseline: '基准 = FP16（FP32 累加）',
+  accNote: 'FP32 行是向量单元上的 FP32 × FP32；其余行浮点用 FP32 累加，整数用 INT32 累加。1× = FP16（FP32 累加）。',
+  math: {
+    precision: '精度',
+    multiply: '乘法',
+    accumulate: '累加',
+    note: '说明',
+    line: (mul: string, acc: string) => `${mul} × ${mul} → ${acc} 累加`,
+    notes: {
+      fp32: '向量单元',
+      tf32: 'FP32 截为 10 位尾数',
+      bf16: '',
+      fp16: '1× 基准',
+      fp8: 'E4M3 / E5M2',
+      int8: '',
+      fp6: 'E2M3 / E3M2',
+      fp4: 'E2M1 · NVFP4 / MXFP4',
+      int4: '',
+    } satisfies Record<AxisPrecision, string>,
+    matrixRule: '除 FP32 外都是矩阵单元的速率。柱子显示斜纹，表示这颗芯片只能在向量单元上跑该精度。',
+  },
   conventionsTitle: '口径',
   conventions: [
     '稠密峰值，不含 2:4 稀疏。',
-    'FP16、BF16、FP8 按 FP32 累加计；INT8、INT4 按 INT32 累加。',
+    '宣传口径叠加的是厂商宣传值：FP16、FP8 用 FP16 累加速率，支持 2:4 稀疏的精度再 ×2。',
     '加速倍数 = 该精度峰值 ÷ 同一硬件 FP16（FP32 累加）峰值。',
     '屋脊点 = 峰值 ÷ 内存带宽：负载的计算密度低于它时，瓶颈在带宽。',
     '能效按标称功耗（TGP / TBP / TDP）计，不是实测。',
@@ -144,10 +164,30 @@ const en: Dict = {
   sources: 'Sources',
   archNote: 'Architecture',
   baseline: 'Baseline = FP16 (FP32 accumulate)',
+  accNote: 'The FP32 row is FP32 × FP32 on vector ALUs. Other rows accumulate floats in FP32 and integers in INT32. 1× = FP16 (FP32 accumulate).',
+  math: {
+    precision: 'Precision',
+    multiply: 'Multiply',
+    accumulate: 'Accumulate',
+    note: 'Note',
+    line: (mul: string, acc: string) => `${mul} × ${mul} → ${acc} accumulate`,
+    notes: {
+      fp32: 'Vector ALUs',
+      tf32: 'FP32 cut to a 10-bit mantissa',
+      bf16: '',
+      fp16: '1× baseline',
+      fp8: 'E4M3 / E5M2',
+      int8: '',
+      fp6: 'E2M3 / E3M2',
+      fp4: 'E2M1 · NVFP4 / MXFP4',
+      int4: '',
+    },
+    matrixRule: 'Every row except FP32 is a matrix-unit rate. A hatched bar means that chip runs the precision on vector ALUs instead.',
+  },
   conventionsTitle: 'Conventions',
   conventions: [
     'Dense peaks, no 2:4 sparsity.',
-    'FP16, BF16 and FP8 use FP32 accumulate; INT8 and INT4 use INT32.',
+    'The spec-sheet overlay shows the vendor’s figure: FP16 and FP8 at FP16 accumulate, and ×2 wherever 2:4 sparsity is supported.',
     'Speed-up = peak at that precision ÷ the same chip’s FP16 (FP32-accumulate) peak.',
     'Ridge point = peak ÷ memory bandwidth: below it, a workload is bandwidth-bound.',
     'Efficiency uses rated board/package power (TGP / TBP / TDP), not measurements.',

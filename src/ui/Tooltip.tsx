@@ -1,4 +1,4 @@
-import { PRECISION_LABEL, PRODUCT_BY_ID, VENDOR_COLOR, baselineOf, isIntPrecision, metricValue, peakOf } from '../data'
+import { PRECISION_LABEL, PRECISION_MATH, PRODUCT_BY_ID, VENDOR_COLOR, baselineOf, isIntPrecision, metricValue, peakOf } from '../data'
 import { fmtMetric, fmtNum } from '../format'
 import { useAtlas, useHover } from '../state'
 import { useT } from './useT'
@@ -37,6 +37,7 @@ export function Tooltip() {
       ) : (
         <div className="tt-value muted">{t.status[status === 'unsupported' ? 'unsupported' : 'unknown']}</div>
       )}
+      <div className="tt-math mono">{t.math.line(PRECISION_MATH[k].mul, PRECISION_MATH[k].acc)}</div>
       <div className="tt-meta">
         {peak != null && metric !== 'peak' && (
           <span className="mono">

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
-import type { Metric } from '../data/types'
-import { DATA_AS_OF } from '../data'
+import { AXIS_PRECISIONS, type Metric } from '../data/types'
+import { DATA_AS_OF, PRECISION_LABEL, PRECISION_MATH } from '../data'
 import { useAtlas, type ViewPreset } from '../state'
 import { useT } from './useT'
 import { IconCube, IconFront, IconInfo, IconIso, IconLink, IconMenu, IconTable, IconTop, Logo } from './icons'
@@ -54,6 +54,31 @@ function Conventions({ onClose }: { onClose: () => void }) {
   return (
     <div className="popover" ref={ref} role="dialog" aria-label={t.conventionsTitle}>
       <h3>{t.conventionsTitle}</h3>
+      <table className="math">
+        <thead>
+          <tr>
+            <th scope="col">{t.math.precision}</th>
+            <th scope="col">{t.math.multiply}</th>
+            <th scope="col">{t.math.accumulate}</th>
+            <th scope="col">{t.math.note}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {AXIS_PRECISIONS.map((k) => (
+            <tr key={k}>
+              <th scope="row" className="mono">
+                {PRECISION_LABEL[k]}
+              </th>
+              <td className="mono">
+                {PRECISION_MATH[k].mul} × {PRECISION_MATH[k].mul}
+              </td>
+              <td className="mono">{PRECISION_MATH[k].acc}</td>
+              <td>{t.math.notes[k]}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p className="math-rule">{t.math.matrixRule}</p>
       <ul>
         {t.conventions.map((c) => (
           <li key={c}>{c}</li>

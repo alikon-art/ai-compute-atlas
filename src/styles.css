@@ -289,7 +289,10 @@ a:hover {
   position: absolute;
   right: 0;
   top: 42px;
-  width: 360px;
+  width: 400px;
+  max-width: calc(100vw - 24px);
+  max-height: calc(100vh - 80px);
+  overflow: auto;
   padding: 14px 16px;
   background: var(--panel-solid);
   border: 1px solid var(--line-2);
@@ -309,6 +312,39 @@ a:hover {
 }
 .popover li {
   margin: 4px 0;
+}
+.popover table.math {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+  margin: 0 0 6px;
+}
+.popover .math th,
+.popover .math td {
+  text-align: left;
+  padding: 3px 8px 3px 0;
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+}
+.popover .math thead th {
+  color: var(--ink-3);
+  font-weight: 500;
+}
+.popover .math tbody th {
+  color: var(--ink);
+  font-weight: 500;
+}
+.popover .math td {
+  color: var(--ink-2);
+}
+.popover .math td:last-child {
+  white-space: normal;
+  color: var(--ink-3);
+}
+.popover .math-rule {
+  margin: 0 0 10px;
+  font-size: 12px;
+  color: var(--ink-3);
 }
 
 /* ---------------- rail ---------------- */
@@ -820,6 +856,11 @@ a:hover {
   font-size: 13px;
   color: var(--ink-3);
 }
+.tt-math {
+  font-size: 11px;
+  color: var(--ink-2);
+  margin-bottom: 4px;
+}
 .tt-meta {
   display: flex;
   gap: 10px;
@@ -967,6 +1008,17 @@ a:hover {
   }
   .tools {
     margin-left: auto;
+  }
+  .pop-anchor {
+    position: static;
+  }
+  .popover {
+    left: 0;
+    right: 0;
+    top: calc(100% + 8px);
+    width: auto;
+    max-width: none;
+    max-height: 70vh;
   }
   .rail {
     top: 8px;
