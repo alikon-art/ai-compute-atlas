@@ -4,8 +4,8 @@
     {
       "id": "ampere-ga10x",
       "name": "Ampere (GA10x)",
-      "notes_zh": "GeForce 把 FP16/BF16/TF32 的 FP32 累加砍半；工作站卡 RTX A6000 全速。支持 INT8/INT4，无 FP8。",
-      "notes_en": "GeForce halves FP32-accumulate (FP16/BF16/TF32); pro RTX A6000 runs full rate. INT8/INT4, no FP8."
+      "notes_zh": "GeForce 把 TF32/BF16/FP16 的 FP32 累加砍半，INT8/INT4 不锁；工作站卡 RTX A6000 全速。无 FP8。",
+      "notes_en": "GeForce halves FP32-accumulate for TF32/BF16/FP16; INT8 and INT4 are not halved. Pro RTX A6000 runs full rate. No FP8."
     },
     {
       "id": "ampere-ga100",
@@ -16,8 +16,8 @@
     {
       "id": "ada",
       "name": "Ada Lovelace",
-      "notes_zh": "新增 FP8；GeForce 把 FP8/FP16/BF16/TF32 的 FP32 累加砍半，RTX 6000 Ada 全速；保留 INT4。",
-      "notes_en": "Adds FP8. GeForce halves FP32-accumulate (FP8/FP16/BF16/TF32); RTX 6000 Ada is full rate. INT4 kept."
+      "notes_zh": "新增 FP8；GeForce 把 TF32/BF16/FP16/FP8 的 FP32 累加砍半，INT8/INT4 不锁；RTX 6000 Ada 全速。",
+      "notes_en": "Adds FP8. GeForce halves FP32-accumulate for TF32/BF16/FP16/FP8; INT8 and INT4 are not halved. RTX 6000 Ada runs full rate."
     },
     {
       "id": "hopper",
@@ -28,8 +28,8 @@
     {
       "id": "blackwell-rtx",
       "name": "Blackwell (RTX / GB10)",
-      "notes_zh": "新增FP4/FP6(FP6同FP8速率)；GeForce砍半FP8/FP16/TF32的FP32累加(FP4除外)，RTX PRO与GB10全速；无INT4",
-      "notes_en": "Adds FP4/FP6 (FP6 at FP8 rate). GeForce halves FP32-acc for FP8/FP16/TF32, not FP4; RTX PRO & GB10 full. No INT4."
+      "notes_zh": "新增 FP4/FP6（FP6 与 FP8 同速）；GeForce 把 TF32/BF16/FP16/FP8 的 FP32 累加砍半，INT8 与 FP4 不锁；RTX PRO 与 GB10 全速；无 INT4。",
+      "notes_en": "Adds FP4/FP6 (FP6 at FP8 rate). GeForce halves FP32-accumulate for TF32/BF16/FP16/FP8; INT8 and FP4 are not halved. RTX PRO and GB10 run full rate. No INT4."
     },
     {
       "id": "blackwell-dc",
