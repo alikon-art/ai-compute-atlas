@@ -49,7 +49,8 @@ Every row except FP32 is a matrix-unit rate. When a chip has no matrix unit for 
 | | |
 |---|---|
 | Sparsity | Dense peaks. 2:4 sparse figures appear only in the spec-sheet overlay. |
-| Spec sheet | The overlay shows the vendor's figure: FP16 and FP8 at FP16 accumulate, and ×2 wherever 2:4 sparsity is supported. GeForce runs FP32 accumulate at half rate, so its spec-sheet FP16 figure is 4× the dense value here: 2× for FP16 accumulate and 2× for sparsity. |
+| FP16 accumulate | An opt-in speed-up, not the default. Mainstream inference libraries accumulate in FP32; a kernel has to turn FP16 accumulate on, trading precision for speed. GeForce runs twice as fast with it, which is why vendor figures use it. |
+| Spec sheet | The overlay shows the vendor's figure: FP16 and FP8 at FP16 accumulate, and ×2 wherever 2:4 sparsity is supported. So GeForce's spec-sheet FP16 figure is 4× the dense value here: 2× for FP16 accumulate and 2× for sparsity. |
 | Speed-up | Peak ÷ the same chip's FP16 (FP32-accumulate) peak. GeForce's baseline runs at half rate, so its FP32 reads 0.5×; chips with full-rate FP32 accumulate, such as the RX 9070 XT and RTX PRO 6000, read 0.25×. |
 | Power | Rated TGP / TBP / TDP, not measured. |
 | iGPU / SoC bandwidth | A typical memory configuration; real systems vary. |
