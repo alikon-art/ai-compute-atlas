@@ -6,7 +6,7 @@ English | [简体中文](README.zh-CN.md)
 
 ![AI Compute Atlas: a 3D bar field of peak throughput by precision, with the Radeon RX 9070 XT detail panel open](docs/screenshot-en.webp)
 
-An interactive 3D map of the theoretical AI throughput of GPUs, iGPUs and SoCs from NVIDIA, AMD, Intel and Apple, at every precision: FP32, TF32, BF16, FP16, FP8, INT8, FP6, FP4 and INT4.
+An interactive 3D map of the theoretical AI throughput of GPUs, iGPUs and SoCs from NVIDIA, AMD, Intel and Apple, plus Chinese GPUs and accelerator cards from other vendors, at every precision: FP32, TF32, BF16, FP16, FP8, INT8, FP6, FP4 and INT4.
 
 Select brands, product lines and generations, then drag the scene to compare:
 
@@ -65,13 +65,14 @@ Every row except FP32 is a matrix-unit rate. When a chip has no matrix unit for 
 | Speed-up | Peak ÷ the same chip's FP16 (FP32-accumulate) peak. GeForce's baseline runs at half rate, so its FP32 reads 0.5×; chips with full-rate FP32 accumulate, such as the RX 9070 XT and RTX PRO 6000, read 0.25×. |
 | Power | Rated TGP / TBP / TDP, not measured. |
 | iGPU / SoC bandwidth | A typical memory configuration; real systems vary. |
+| China / Others | Most of these vendors publish only a few precisions; the rest show as a dotted outline. Ascend counts the Cube units only, like every other vendor's matrix-unit rate; Huawei's headline figures add the Vector units and are quoted in the notes. A marketing figure that may be sparse is kept as published and marked `estimate`. Products with no official figures and conflicting third-party ones are left out for now. |
 | Workload intensity | Shapes come from each model's config on Hugging Face. Weights are read once per step, whatever the batch. Every matrix multiply reads its BF16 input and writes its BF16 output once; attention reads Q, K and V and writes its output once (flash attention). Image and video models count one denoising step of the diffusion transformer, without the text encoder or VAE; models that use CFG run both passes as one batch. |
 
 Theoretical peak is not inference speed. The software stack, kernels and memory bandwidth usually set the real ceiling.
 
 ## Data
 
-Each vendor's hardware is in its own file: `data/nvidia.json`, `data/amd.json`, `data/intel.json` and `data/apple.json`.
+Each vendor's hardware is in its own file: `data/nvidia.json`, `data/amd.json`, `data/intel.json` and `data/apple.json`. Chinese vendors share `data/china.json` and other vendors share `data/others.json`; in both, the company is the product line.
 
 Every product carries:
 

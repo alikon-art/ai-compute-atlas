@@ -6,7 +6,7 @@
 
 ![算力图谱：按精度排列的 3D 峰值算力柱状图，右侧打开了 Radeon RX 9070 XT 的详情面板](docs/screenshot-zh.webp)
 
-可拖拽的 3D 图谱，对比 NVIDIA、AMD、Intel、Apple 各代独显、核显和 SoC 在每种精度下的理论 AI 算力，覆盖 FP32、TF32、BF16、FP16、FP8、INT8、FP6、FP4 和 INT4。
+可拖拽的 3D 图谱，对比 NVIDIA、AMD、Intel、Apple 各代独显、核显和 SoC，以及国产 GPU 和其他厂商的 AI 加速卡在每种精度下的理论 AI 算力，覆盖 FP32、TF32、BF16、FP16、FP8、INT8、FP6、FP4 和 INT4。
 
 勾选品牌、产品线和代际，再拖动场景对比四个指标：
 
@@ -65,13 +65,14 @@
 | 加速倍数 | 峰值 ÷ 同一芯片 FP16（FP32 累加）峰值。GeForce 的分母是半速，所以它的 FP32 显示 0.5×；RX 9070 XT、RTX PRO 6000 这类 FP32 累加全速的芯片显示 0.25×。 |
 | 功耗 | 标称 TGP / TBP / TDP，不是实测。 |
 | 核显 / SoC 带宽 | 取典型内存配置，实际随整机而变。 |
+| 国产 / 其他厂商 | 多数厂商只公布少数几种精度，没公布的画地面虚线框。昇腾按 Cube 单元的速率记，与其他厂商只算矩阵单元的口径一致；华为的标称值另含 Vector 单元，写在备注里。分不清是稠密还是稀疏的宣传数字按原值记录，可信度标为 `estimate`。没有官方算力、第三方说法又互相矛盾的型号暂不收录。 |
 | 负载强度 | 结构取自各模型 Hugging Face 上的 config。权重每步读一次，与批量无关；每个矩阵乘法读入、写出 BF16 激活各一次；注意力按 flash attention 读 Q、K、V、写输出各一次。图片、视频模型只算扩散 Transformer 的一步去噪，文本编码器和 VAE 不计；用 CFG 的模型把正、负两路合成一批。 |
 
 理论峰值不等于推理速度。真正的上限通常由软件栈、内核实现和内存带宽决定。
 
 ## 数据
 
-每个厂商一个文件：`data/nvidia.json`、`data/amd.json`、`data/intel.json`、`data/apple.json`。
+每个厂商一个文件：`data/nvidia.json`、`data/amd.json`、`data/intel.json`、`data/apple.json`。国产厂商合在 `data/china.json`，其他厂商合在 `data/others.json`，两个文件都以公司作为产品线。
 
 每款产品都带有：
 

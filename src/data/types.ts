@@ -76,7 +76,8 @@ export interface VendorFile {
   products: Product[]
 }
 
-export type VendorId = 'NVIDIA' | 'AMD' | 'Intel' | 'Apple'
+/** China and Others group several companies each; the company is the product line */
+export type VendorId = 'NVIDIA' | 'AMD' | 'Intel' | 'Apple' | 'China' | 'Others'
 
 export interface AtlasProduct extends Product {
   vendor: VendorId

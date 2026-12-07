@@ -1,0 +1,1773 @@
+{
+  "vendor": "China",
+  "architectures": [
+    {
+      "id": "musa-chunxiao",
+      "name": "MUSA 春晓 Chunxiao (gen 2)",
+      "notes_zh": "摩尔线程第二代 MUSA 架构（春晓芯片）；官方仅公布 FP32 算力，FP16/INT8 张量速率未公布；无 FP8",
+      "notes_en": "Moore Threads 2nd-gen MUSA (Chunxiao die). Only FP32 is published; FP16/INT8 tensor rates unpublished; no FP8"
+    },
+    {
+      "id": "musa-quyuan",
+      "name": "MUSA 曲院 Quyuan (gen 3)",
+      "notes_zh": "第三代 MUSA；S4000 含 128 个 Tensor Core，支持 TF32/FP16/BF16/INT8 张量（TF32:FP16:INT8 = 1:2:4）；无 FP8；未宣传稀疏",
+      "notes_en": "3rd-gen MUSA; S4000 has 128 Tensor Cores for TF32/FP16/BF16/INT8 (TF32:FP16:INT8 = 1:2:4); no FP8; no sparsity advertised"
+    },
+    {
+      "id": "musa-pinghu",
+      "name": "MUSA 平湖 Pinghu (gen 4)",
+      "notes_zh": "第四代 MUSA；张量计算引擎 TCE 首次原生支持 FP8（E4M3/E5M2，累加尾数 24 bit），硬件 W4A16/W8A16 反量化；精度范围 FP8–FP64，无 FP4",
+      "notes_en": "4th-gen MUSA; Tensor Compute Engine adds native FP8 (E4M3/E5M2, 24-bit-mantissa accumulation) and hardware W4A16/W8A16 dequant; formats FP8–FP64, no FP4 compute"
+    },
+    {
+      "id": "davinci-310p",
+      "name": "Da Vinci (Ascend 310P)",
+      "notes_zh": "昇腾 310P 推理芯片，Cube 矩阵单元支持 FP16/INT8；推理系列不支持 BF16；无 FP8",
+      "notes_en": "Ascend 310P inference die; Cube matrix unit does FP16/INT8; the inference series has no BF16; no FP8"
+    },
+    {
+      "id": "davinci-910",
+      "name": "Da Vinci (Ascend 910B/910C)",
+      "notes_zh": "Cube 矩阵单元支持 FP16/BF16/INT8 及 HF32（华为的类 TF32 格式），INT8 为 FP16 的 2 倍；无 FP8/FP4（950 起才新增）；华为只公布整机/超节点总算力",
+      "notes_en": "Cube matrix unit does FP16/BF16/INT8 and HF32 (Huawei's TF32-like format); INT8 = 2x FP16; no FP8/FP4 (added in Ascend 950); Huawei publishes server/SuperPoD totals only"
+    },
+    {
+      "id": "davinci-950",
+      "name": "Da Vinci Cube gen 3 (Ascend 950)",
+      "notes_zh": "第三代 Cube：新增 FP8/MXFP8/HiF8（FP16 的 2 倍）与 MXFP4（4 倍），TF32 为 FP16 一半；Vector 支持 SIMD/SIMT；华为标称值为 Cube+Vector 之和，本数据取白皮书中的 Cube 单独值",
+      "notes_en": "3rd-gen Cube adds FP8/MXFP8/HiF8 (2x FP16) and MXFP4 (4x); TF32 = half FP16; Vector core does SIMD/SIMT. Huawei headline = Cube+Vector sum; this dataset uses the whitepaper's Cube-only rates"
+    },
+    {
+      "id": "mluarch03",
+      "name": "Cambricon MLUarch03",
+      "notes_zh": "思元370（chiplet，7nm）；支持 FP32/FP16/BF16/INT16/INT8/INT4，FP16=BF16，INT8 约为 FP16 的 2.7 倍；无 TF32/FP8；INT4 速率未公布",
+      "notes_en": "MLU370 (chiplet, 7 nm); FP32/FP16/BF16/INT16/INT8/INT4, FP16 = BF16, INT8 ~2.7x FP16; no TF32/FP8; INT4 rate unpublished"
+    },
+    {
+      "id": "biren-blr",
+      "name": "Biren 壁立仞 (BR10x)",
+      "notes_zh": "壁立仞架构，2.5D GEMM 张量单元；自定义 TF32+ 格式（比 TF32 尾数更多），BF16=2×TF32+，INT8=2×BF16；支持 FP16 但速率未单独公布；无 FP8；未宣传稀疏",
+      "notes_en": "Biren BR10x architecture with 2.5D GEMM tensor units; vendor TF32+ format (wider mantissa than TF32), BF16 = 2x TF32+, INT8 = 2x BF16; FP16 supported but rate unpublished; no FP8; no sparsity advertised"
+    },
+    {
+      "id": "iluvatar-gen1",
+      "name": "Iluvatar CoreX GPGPU gen 1 (天垓)",
+      "notes_zh": "天数智芯第一代自研通用 GPU 架构（7nm），支持标量/矢量/张量运算，精度 FP32/FP16/BF16/INT32/16/8；无 FP8",
+      "notes_en": "Iluvatar's 1st-gen in-house GPGPU (7 nm) with scalar/vector/tensor ops; FP32/FP16/BF16/INT32/16/8; no FP8"
+    },
+    {
+      "id": "iluvatar-gen2",
+      "name": "Iluvatar CoreX GPGPU gen 2 (智铠)",
+      "notes_zh": "天数智芯第二代通用 GPU 架构（推理向），支持 FP32/FP16/INT8，INT8 为 FP16 的 4 倍",
+      "notes_en": "Iluvatar's 2nd-gen GPGPU (inference-oriented); FP32/FP16/INT8, INT8 = 4x FP16"
+    },
+    {
+      "id": "gcu-cara",
+      "name": "Enflame GCU-CARA (邃思2.0)",
+      "notes_zh": "燧原 GCU-CARA 架构（12nm）；支持 FP32/TF32/FP16/BF16/INT8，国内首个支持 TF32；TF32=FP16=BF16，INT8 为其 2 倍；无 FP8",
+      "notes_en": "Enflame GCU-CARA (12 nm); FP32/TF32/FP16/BF16/INT8, first Chinese chip with TF32; TF32 = FP16 = BF16, INT8 = 2x; no FP8"
+    },
+    {
+      "id": "kunlunxin-xpu-r",
+      "name": "Kunlunxin XPU-R (昆仑芯2代)",
+      "notes_zh": "昆仑芯第二代 XPU-R（7nm），精度 INT8/INT16/FP16/FP32，INT8 为 FP16 的 2 倍；BF16 未列出；GDDR6",
+      "notes_en": "Kunlunxin 2nd-gen XPU-R (7 nm); INT8/INT16/FP16/FP32, INT8 = 2x FP16; BF16 not listed; GDDR6"
+    },
+    {
+      "id": "kunlunxin-xpu-gen3",
+      "name": "Kunlunxin XPU (昆仑芯3代)",
+      "notes_zh": "昆仑芯第三代自研 XPU；据报道支持 FP8/FP16/FP32，官方未发布规格表",
+      "notes_en": "Kunlunxin 3rd-gen in-house XPU; press reports FP8/FP16/FP32 support; no official datasheet"
+    },
+    {
+      "id": "truegpu-tiantu",
+      "name": "Lisuan TrueGPU 天图 Tiantu",
+      "notes_zh": "砺算自研 TrueGPU 天图架构（台积电 N6），FP32 SIMD 引擎并支持 INT8；仅公布 FP32 峰值，未见张量/矩阵单元的公开速率",
+      "notes_en": "Lisuan in-house TrueGPU Tiantu (TSMC N6); FP32 SIMD engines with INT8 support; only FP32 peak published, no tensor/matrix rates"
+    }
+  ],
+  "products": [
+    {
+      "id": "mtt-s80",
+      "name": "MTT S80",
+      "short": "MTT S80",
+      "line": "摩尔线程 Moore Threads",
+      "generation": "MTT S · 春晓",
+      "arch": "musa-chunxiao",
+      "chip": "春晓 Chunxiao (full die)",
+      "kind": "dGPU",
+      "year": 2022,
+      "units": {
+        "count": 4096,
+        "label": "MUSA cores"
+      },
+      "clock_mhz": 1800,
+      "memory": {
+        "capacity_gb": [
+          16
+        ],
+        "type": "GDDR6",
+        "bus_bits": 256,
+        "bandwidth_gbs": 448,
+        "shared": false
+      },
+      "power_w": 255,
+      "peaks": {
+        "fp32": {
+          "v": 14.7,
+          "s": "vector"
+        },
+        "tf32": {
+          "v": null,
+          "s": "unknown"
+        },
+        "bf16": {
+          "v": null,
+          "s": "unknown"
+        },
+        "fp16": {
+          "v": null,
+          "s": "unknown"
+        },
+        "fp16_acc16": {
+          "v": null,
+          "s": "unknown"
+        },
+        "fp8": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "fp8_acc16": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "int8": {
+          "v": null,
+          "s": "unknown"
+        },
+        "fp6": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "fp4": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "int4": {
+          "v": null,
+          "s": "unknown"
+        }
+      },
+      "sparsity_2x": [],
+      "confidence": "official",
+      "notes_zh": "官网仅公布 FP32 14.7 TFLOPS（2022 年规格书为 14.4）；FP16/INT8 未公布",
+      "notes_en": "Vendor publishes only FP32: 14.7 TFLOPS on the current page (14.4 on the 2022 spec sheet). FP16/INT8 unpublished",
+      "sources": [
+        {
+          "label": "Moore Threads MTT S80 product page",
+          "url": "https://www.mthreads.com/product/S80"
+        },
+        {
+          "label": "MTT S80 spec sheet PDF (archived)",
+          "url": "https://web.archive.org/web/2023/https://www.mthreads.com/uploaded/product/specification/S80.pdf"
+        }
+      ]
+    },
+    {
+      "id": "mtt-s4000",
+      "name": "MTT S4000",
+      "short": "MTT S4000",
+      "line": "摩尔线程 Moore Threads",
+      "generation": "MTT S · 曲院",
+      "arch": "musa-quyuan",
+      "chip": "曲院 Quyuan (MUSA gen 3)",
+      "kind": "dGPU",
+      "year": 2023,
+      "units": {
+        "count": 8192,
+        "label": "MUSA cores"
+      },
+      "clock_mhz": null,
+      "memory": {
+        "capacity_gb": [
+          48
+        ],
+        "type": "GDDR6",
+        "bus_bits": null,
+        "bandwidth_gbs": 768,
+        "shared": false
+      },
+      "power_w": 450,
+      "peaks": {
+        "fp32": {
+          "v": 25,
+          "s": "vector"
+        },
+        "tf32": {
+          "v": 50,
+          "s": "native"
+        },
+        "bf16": {
+          "v": null,
+          "s": "unknown"
+        },
+        "fp16": {
+          "v": 100,
+          "s": "native"
+        },
+        "fp16_acc16": {
+          "v": 100,
+          "s": "native"
+        },
+        "fp8": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "fp8_acc16": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "int8": {
+          "v": 200,
+          "s": "native"
+        },
+        "fp6": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "fp4": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "int4": {
+          "v": null,
+          "s": "unknown"
+        }
+      },
+      "sparsity_2x": [],
+      "confidence": "official",
+      "notes_zh": "数值取自官网 2024 年规格表（现页面只写“支持”）；128 个 Tensor Core；BF16 支持但未单列速率；带 4×DP 输出",
+      "notes_en": "Figures from the vendor spec table as archived in 2024 (current page only says 'supported'). 128 Tensor Cores. BF16 supported, rate not listed separately. Has 4x DP outputs",
+      "sources": [
+        {
+          "label": "Moore Threads MTT S4000 product page",
+          "url": "https://www.mthreads.com/product/S4000"
+        },
+        {
+          "label": "MTT S4000 product page with spec figures (Wayback 2024)",
+          "url": "https://web.archive.org/web/2024/https://www.mthreads.com/product/S4000"
+        }
+      ]
+    },
+    {
+      "id": "mtt-s5000",
+      "name": "MTT S5000",
+      "short": "MTT S5000",
+      "line": "摩尔线程 Moore Threads",
+      "generation": "MTT S · 平湖",
+      "arch": "musa-pinghu",
+      "chip": "PH100 (平湖 Pinghu)",
+      "kind": "Accelerator",
+      "year": 2024,
+      "units": null,
+      "clock_mhz": null,
+      "memory": {
+        "capacity_gb": [
+          80
+        ],
+        "type": "HBM",
+        "bus_bits": null,
+        "bandwidth_gbs": 1600,
+        "shared": false
+      },
+      "power_w": null,
+      "peaks": {
+        "fp32": {
+          "v": null,
+          "s": "unknown"
+        },
+        "tf32": {
+          "v": null,
+          "s": "unknown"
+        },
+        "bf16": {
+          "v": null,
+          "s": "unknown"
+        },
+        "fp16": {
+          "v": null,
+          "s": "unknown"
+        },
+        "fp16_acc16": {
+          "v": null,
+          "s": "unknown"
+        },
+        "fp8": {
+          "v": 1000,
+          "s": "native"
+        },
+        "fp8_acc16": {
+          "v": 1000,
+          "s": "native"
+        },
+        "int8": {
+          "v": null,
+          "s": "unknown"
+        },
+        "fp6": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "fp4": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "int4": {
+          "v": null,
+          "s": "unknown"
+        }
+      },
+      "sparsity_2x": [],
+      "confidence": "estimate",
+      "notes_zh": "FP8 稠密 1000 TFLOPS、80GB、1.6TB/s 为摩尔线程 2026 年 3 月对外表述（经媒体转载），产品页无数值；FP16/BF16/INT8 与功耗未公布；显存类型未明说",
+      "notes_en": "FP8 1000 TFLOPS dense, 80 GB and 1.6 TB/s were stated by Moore Threads in Mar 2026 and relayed by press; the product page has no numbers. FP16/BF16/INT8 and power unpublished; memory type not stated (HBM implied)",
+      "sources": [
+        {
+          "label": "Moore Threads MTT S5000 product page",
+          "url": "https://www.mthreads.com/product/S5000"
+        },
+        {
+          "label": "Moore Threads 平湖 architecture page",
+          "url": "https://www.mthreads.com/architecture/pinghu"
+        },
+        {
+          "label": "ITHome: Moore Threads statement on S5000 (1000 TFLOPS dense, 80GB, 1.6TB/s)",
+          "url": "https://www.ithome.com/0/928/871.htm"
+        },
+        {
+          "label": "MyDrivers: S5000 parameters disclosed",
+          "url": "https://news.mydrivers.com/1/1103/1103881.htm"
+        }
+      ]
+    },
+    {
+      "id": "atlas-300i-duo",
+      "name": "Atlas 300I Duo",
+      "short": "Atlas 300I Duo",
+      "line": "华为昇腾 Huawei Ascend",
+      "generation": "Ascend 310",
+      "arch": "davinci-310p",
+      "chip": "2x Ascend 310P",
+      "kind": "Accelerator",
+      "year": 2022,
+      "units": null,
+      "clock_mhz": null,
+      "memory": {
+        "capacity_gb": [
+          48,
+          96
+        ],
+        "type": "LPDDR4X",
+        "bus_bits": null,
+        "bandwidth_gbs": 408,
+        "shared": false
+      },
+      "power_w": 150,
+      "peaks": {
+        "fp32": {
+          "v": null,
+          "s": "unknown"
+        },
+        "tf32": {
+          "v": null,
+          "s": "unknown"
+        },
+        "bf16": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "fp16": {
+          "v": 140,
+          "s": "native"
+        },
+        "fp16_acc16": {
+          "v": 140,
+          "s": "native"
+        },
+        "fp8": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "fp8_acc16": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "int8": {
+          "v": 280,
+          "s": "native"
+        },
+        "fp6": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "fp4": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "int4": {
+          "v": null,
+          "s": "unknown"
+        }
+      },
+      "sparsity_2x": [],
+      "confidence": "official",
+      "notes_zh": "双芯 310P 整卡值；48/96GB 共 408GB/s；推理系列不支持 BF16",
+      "notes_en": "Whole-card figures for two Ascend 310P dies; 48 or 96 GB at 408 GB/s total. The inference series has no BF16",
+      "sources": [
+        {
+          "label": "Ascend community: Atlas 300I Duo specifications",
+          "url": "https://www.hiascend.com/hardware/accelerator-card?tag=300I-duo"
+        }
+      ]
+    },
+    {
+      "id": "atlas-300i-a2",
+      "name": "Atlas 300I A2",
+      "short": "Atlas 300I A2",
+      "line": "华为昇腾 Huawei Ascend",
+      "generation": "Ascend 910",
+      "arch": "davinci-910",
+      "chip": "Ascend 910-series NPU",
+      "kind": "Accelerator",
+      "year": 2024,
+      "units": null,
+      "clock_mhz": null,
+      "memory": {
+        "capacity_gb": [
+          64
+        ],
+        "type": "HBM",
+        "bus_bits": null,
+        "bandwidth_gbs": 1600,
+        "shared": false
+      },
+      "power_w": 350,
+      "peaks": {
+        "fp32": {
+          "v": null,
+          "s": "unknown"
+        },
+        "tf32": {
+          "v": null,
+          "s": "unknown"
+        },
+        "bf16": {
+          "v": null,
+          "s": "unknown"
+        },
+        "fp16": {
+          "v": 280,
+          "s": "native"
+        },
+        "fp16_acc16": {
+          "v": 280,
+          "s": "native"
+        },
+        "fp8": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "fp8_acc16": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "int8": {
+          "v": 560,
+          "s": "native"
+        },
+        "fp6": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "fp4": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "int4": {
+          "v": null,
+          "s": "unknown"
+        }
+      },
+      "sparsity_2x": [],
+      "confidence": "official",
+      "notes_zh": "64GB/1.6TB/s 版（另有 32GB/0.8TB/s 版）；华为页面未写芯片型号，业界多称 910B4；BF16 未列出",
+      "notes_en": "64 GB / 1.6 TB/s config (a 32 GB / 0.8 TB/s config also exists). Huawei's page does not name the chip; commonly identified as 910B4. BF16 not listed",
+      "sources": [
+        {
+          "label": "Ascend community: Atlas 300I A2 specifications",
+          "url": "https://www.hiascend.com/hardware/accelerator-card?tag=300I-A2"
+        }
+      ]
+    },
+    {
+      "id": "ascend-910b",
+      "name": "Ascend 910B (Atlas 800T A2 NPU)",
+      "short": "Ascend 910B",
+      "line": "华为昇腾 Huawei Ascend",
+      "generation": "Ascend 910",
+      "arch": "davinci-910",
+      "chip": "Ascend 910B (higher Atlas 800T A2 config)",
+      "kind": "Accelerator",
+      "year": 2023,
+      "units": null,
+      "clock_mhz": null,
+      "memory": {
+        "capacity_gb": [
+          64
+        ],
+        "type": "HBM2e",
+        "bus_bits": null,
+        "bandwidth_gbs": 1600,
+        "shared": false
+      },
+      "power_w": null,
+      "peaks": {
+        "fp32": {
+          "v": 98.8,
+          "s": "native"
+        },
+        "tf32": {
+          "v": null,
+          "s": "unknown"
+        },
+        "bf16": {
+          "v": null,
+          "s": "unknown"
+        },
+        "fp16": {
+          "v": 375,
+          "s": "native"
+        },
+        "fp16_acc16": {
+          "v": 375,
+          "s": "native"
+        },
+        "fp8": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "fp8_acc16": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "int8": {
+          "v": 750,
+          "s": "native"
+        },
+        "fp6": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "fp4": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "int4": {
+          "v": null,
+          "s": "unknown"
+        }
+      },
+      "sparsity_2x": [],
+      "confidence": "official",
+      "notes_zh": "取 Atlas 800T A2 高配（8 卡 3.0P FP16/6.0P INT8/0.79P FP32）÷8，即常引的 ~376T 档；低配为 2.5P→313T。FP32 约为 FP16 的 1/4，应为 Cube 速率；BF16 支持但华为未列速率；单卡功耗未公布",
+      "notes_en": "Atlas 800T A2 higher config (8 NPUs: 3.0 PF FP16, 6.0 POPS INT8, 0.79 PF FP32) divided by 8, i.e. the commonly cited ~376 TFLOPS SKU; the lower config is 2.5 PF = 313 TFLOPS/NPU. FP32 is ~1/4 FP16, so a Cube rate. BF16 supported but not listed; per-NPU power unpublished",
+      "sources": [
+        {
+          "label": "Ascend community: Atlas 800T A2 server specifications",
+          "url": "https://www.hiascend.com/hardware/ai-server?tag=800A2"
+        },
+        {
+          "label": "Huawei HC2025 keynote (910B/910C, no FP8 before 950)",
+          "url": "https://www.huawei.com/cn/news/2025/9/hc-xu-keynote-speech"
+        }
+      ]
+    },
+    {
+      "id": "ascend-910c",
+      "name": "Ascend 910C",
+      "short": "Ascend 910C",
+      "line": "华为昇腾 Huawei Ascend",
+      "generation": "Ascend 910",
+      "arch": "davinci-910",
+      "chip": "Ascend 910C",
+      "kind": "Accelerator",
+      "year": 2025,
+      "units": null,
+      "clock_mhz": null,
+      "memory": {
+        "capacity_gb": [
+          128
+        ],
+        "type": "HBM",
+        "bus_bits": null,
+        "bandwidth_gbs": 3200,
+        "shared": false
+      },
+      "power_w": null,
+      "peaks": {
+        "fp32": {
+          "v": null,
+          "s": "unknown"
+        },
+        "tf32": {
+          "v": null,
+          "s": "unknown"
+        },
+        "bf16": {
+          "v": null,
+          "s": "unknown"
+        },
+        "fp16": {
+          "v": 800,
+          "s": "native"
+        },
+        "fp16_acc16": {
+          "v": 800,
+          "s": "native"
+        },
+        "fp8": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "fp8_acc16": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "int8": {
+          "v": null,
+          "s": "unknown"
+        },
+        "fp6": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "fp4": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "int4": {
+          "v": null,
+          "s": "unknown"
+        }
+      },
+      "sparsity_2x": [],
+      "confidence": "official",
+      "notes_zh": "Atlas 900 A3 SuperPoD 最高配 307.2P FP16÷384；其他档 752/626T，800I A3 为 560T；INT8/BF16 未公布；卡间 784GB/s",
+      "notes_en": "Top Atlas 900 A3 SuperPoD config, 307.2 PF FP16 / 384 NPUs; other SKUs are 752 and 626 TFLOPS, and 560 in the Atlas 800I A3. INT8/BF16 unpublished. 784 GB/s inter-NPU links",
+      "sources": [
+        {
+          "label": "Ascend community: Atlas 900 A3 SuperPoD specifications",
+          "url": "https://www.hiascend.com/hardware/cluster?tag=900a3"
+        },
+        {
+          "label": "Ascend community: Atlas 800I A3 server specifications",
+          "url": "https://www.hiascend.com/hardware/ai-server?tag=800ia3"
+        },
+        {
+          "label": "Huawei HC2025 keynote",
+          "url": "https://www.huawei.com/cn/news/2025/9/hc-xu-keynote-speech"
+        }
+      ]
+    },
+    {
+      "id": "atlas-350",
+      "name": "Atlas 350 (Ascend 950PR)",
+      "short": "Atlas 350",
+      "line": "华为昇腾 Huawei Ascend",
+      "generation": "Ascend 950",
+      "arch": "davinci-950",
+      "chip": "Ascend 950PR (28 Cube cores)",
+      "kind": "Accelerator",
+      "year": 2026,
+      "units": {
+        "count": 28,
+        "label": "Cube cores"
+      },
+      "clock_mhz": null,
+      "memory": {
+        "capacity_gb": [
+          112
+        ],
+        "type": "HBM (HiBL 1.0)",
+        "bus_bits": null,
+        "bandwidth_gbs": 1400,
+        "shared": false
+      },
+      "power_w": 600,
+      "peaks": {
+        "fp32": {
+          "v": 23,
+          "s": "vector"
+        },
+        "tf32": {
+          "v": 189,
+          "s": "native"
+        },
+        "bf16": {
+          "v": 378,
+          "s": "native"
+        },
+        "fp16": {
+          "v": 378,
+          "s": "native"
+        },
+        "fp16_acc16": {
+          "v": 378,
+          "s": "native"
+        },
+        "fp8": {
+          "v": 756,
+          "s": "native"
+        },
+        "fp8_acc16": {
+          "v": 756,
+          "s": "native"
+        },
+        "int8": {
+          "v": 756,
+          "s": "native"
+        },
+        "fp6": {
+          "v": 756,
+          "s": "native"
+        },
+        "fp4": {
+          "v": 1513,
+          "s": "native"
+        },
+        "int4": {
+          "v": null,
+          "s": "unknown"
+        }
+      },
+      "sparsity_2x": [],
+      "confidence": "official",
+      "notes_zh": "取白皮书 28 核档的 Cube 单独值；华为卡页标称（Cube+Vector）为 MXFP4 1561、FP8/INT8/MXFP6 804、FP16 425 TFLOPS。FP8 指 HiF8/MXFP8/FP8，FP4 为 MXFP4；FP6 按卡页与 FP8 同档",
+      "notes_en": "Cube-only rates from the whitepaper's 28-core column; Huawei's card headline (Cube+Vector) is MXFP4 1561, FP8/INT8/MXFP6 804, FP16 425 TFLOPS. FP8 = HiF8/MXFP8/FP8, FP4 = MXFP4; FP6 is listed at the FP8 rate",
+      "sources": [
+        {
+          "label": "Ascend community: Atlas 350 specifications",
+          "url": "https://www.hiascend.com/hardware/accelerator-card"
+        },
+        {
+          "label": "Ascend 950 NPU architecture whitepaper (Table 3-1, Cube vs Vector)",
+          "url": "https://public-download.obs.cn-east-2.myhuaweicloud.com/ascend/%E6%98%87%E8%85%BE950%20NPU%E6%9E%B6%E6%9E%84%E7%99%BD%E7%9A%AE%E4%B9%A6.pdf"
+        },
+        {
+          "label": "Ascend community: Ascend 950PR processor",
+          "url": "https://www.hiascend.com/hardware/processor"
+        }
+      ]
+    },
+    {
+      "id": "ascend-950dt",
+      "name": "Ascend 950DT (Atlas 650E NPU)",
+      "short": "Ascend 950DT",
+      "line": "华为昇腾 Huawei Ascend",
+      "generation": "Ascend 950",
+      "arch": "davinci-950",
+      "chip": "Ascend 950DT (28 Cube cores, 96 GB)",
+      "kind": "Accelerator",
+      "year": 2026,
+      "units": {
+        "count": 28,
+        "label": "Cube cores"
+      },
+      "clock_mhz": null,
+      "memory": {
+        "capacity_gb": [
+          96
+        ],
+        "type": "HBM (HiZQ 2.0)",
+        "bus_bits": null,
+        "bandwidth_gbs": 4000,
+        "shared": false
+      },
+      "power_w": null,
+      "peaks": {
+        "fp32": {
+          "v": 23,
+          "s": "vector"
+        },
+        "tf32": {
+          "v": 189,
+          "s": "native"
+        },
+        "bf16": {
+          "v": 378,
+          "s": "native"
+        },
+        "fp16": {
+          "v": 378,
+          "s": "native"
+        },
+        "fp16_acc16": {
+          "v": 378,
+          "s": "native"
+        },
+        "fp8": {
+          "v": 756,
+          "s": "native"
+        },
+        "fp8_acc16": {
+          "v": 756,
+          "s": "native"
+        },
+        "int8": {
+          "v": 756,
+          "s": "native"
+        },
+        "fp6": {
+          "v": 756,
+          "s": "native"
+        },
+        "fp4": {
+          "v": 1513,
+          "s": "native"
+        },
+        "int4": {
+          "v": null,
+          "s": "unknown"
+        }
+      },
+      "sparsity_2x": [],
+      "confidence": "official",
+      "notes_zh": "按 Atlas 650E（8×950DT，12.48P MXFP4/6.43P FP8/3.40P FP16，每颗 96GB、4TB/s）对应白皮书 28 核档取 Cube 值；满配 950DT 为 36 核/144GB（Cube BF16 486、FP8 973）；单芯功耗未公布；FP6 按同 die 的 Atlas 350",
+      "notes_en": "Matches the Atlas 650E NPU (8x 950DT: 12.48 PF MXFP4, 6.43 PF FP8, 3.40 PF FP16; 96 GB, 4 TB/s each) = whitepaper 28-core column, Cube-only. Full 950DT is 36 cores/144 GB (Cube BF16 486, FP8 973). Per-NPU power unpublished; FP6 follows the same die's Atlas 350 listing",
+      "sources": [
+        {
+          "label": "Ascend community: Atlas 650E server (8x 950DT) specifications",
+          "url": "https://www.hiascend.com/hardware/ai-server"
+        },
+        {
+          "label": "Ascend 950 NPU architecture whitepaper (Table 3-1)",
+          "url": "https://public-download.obs.cn-east-2.myhuaweicloud.com/ascend/%E6%98%87%E8%85%BE950%20NPU%E6%9E%B6%E6%9E%84%E7%99%BD%E7%9A%AE%E4%B9%A6.pdf"
+        },
+        {
+          "label": "Ascend community: Ascend 950PR/950DT processors",
+          "url": "https://www.hiascend.com/hardware/processor"
+        }
+      ]
+    },
+    {
+      "id": "mlu370-x4",
+      "name": "MLU370-X4",
+      "short": "MLU370-X4",
+      "line": "寒武纪 Cambricon",
+      "generation": "MLU370 · 思元370",
+      "arch": "mluarch03",
+      "chip": "思元370 MLU370",
+      "kind": "Accelerator",
+      "year": 2021,
+      "units": null,
+      "clock_mhz": null,
+      "memory": {
+        "capacity_gb": [
+          24
+        ],
+        "type": "LPDDR5",
+        "bus_bits": null,
+        "bandwidth_gbs": 307.2,
+        "shared": false
+      },
+      "power_w": 150,
+      "peaks": {
+        "fp32": {
+          "v": 24,
+          "s": "vector"
+        },
+        "tf32": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "bf16": {
+          "v": 96,
+          "s": "native"
+        },
+        "fp16": {
+          "v": 96,
+          "s": "native"
+        },
+        "fp16_acc16": {
+          "v": 96,
+          "s": "native"
+        },
+        "fp8": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "fp8_acc16": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "int8": {
+          "v": 256,
+          "s": "native"
+        },
+        "fp6": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "fp4": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "int4": {
+          "v": null,
+          "s": "unknown"
+        }
+      },
+      "sparsity_2x": [],
+      "confidence": "official",
+      "notes_zh": "寒武纪官网规格；INT16 128 TOPS；INT4 支持但速率未公布；FP32 未说明是否走矩阵单元，按惯例记为 vector",
+      "notes_en": "Cambricon spec page. INT16 128 TOPS. INT4 supported, rate unpublished. FP32 path not stated; recorded as vector by convention",
+      "sources": [
+        {
+          "label": "Cambricon MLU370-X4 product page",
+          "url": "https://www.cambricon.com/index.php?m=content&c=index&a=lists&catid=371"
+        }
+      ]
+    },
+    {
+      "id": "mlu370-x8",
+      "name": "MLU370-X8",
+      "short": "MLU370-X8",
+      "line": "寒武纪 Cambricon",
+      "generation": "MLU370 · 思元370",
+      "arch": "mluarch03",
+      "chip": "2x 思元370 MLU370",
+      "kind": "Accelerator",
+      "year": 2022,
+      "units": null,
+      "clock_mhz": null,
+      "memory": {
+        "capacity_gb": [
+          48
+        ],
+        "type": "LPDDR5",
+        "bus_bits": null,
+        "bandwidth_gbs": 614.4,
+        "shared": false
+      },
+      "power_w": 250,
+      "peaks": {
+        "fp32": {
+          "v": 24,
+          "s": "vector"
+        },
+        "tf32": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "bf16": {
+          "v": 96,
+          "s": "native"
+        },
+        "fp16": {
+          "v": 96,
+          "s": "native"
+        },
+        "fp16_acc16": {
+          "v": 96,
+          "s": "native"
+        },
+        "fp8": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "fp8_acc16": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "int8": {
+          "v": 256,
+          "s": "native"
+        },
+        "fp6": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "fp4": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "int4": {
+          "v": null,
+          "s": "unknown"
+        }
+      },
+      "sparsity_2x": [],
+      "confidence": "official",
+      "notes_zh": "双芯卡，但官方整卡算力与单芯 X4 相同（256 TOPS INT8），内存与编解码翻倍；MLU-Link 200GB/s",
+      "notes_en": "Dual-chip card, yet Cambricon rates the whole card at the same compute as the single-chip X4 (256 TOPS INT8); memory and codecs doubled; MLU-Link 200 GB/s",
+      "sources": [
+        {
+          "label": "Cambricon MLU370-X8 product page",
+          "url": "https://www.cambricon.com/index.php?m=content&c=index&a=lists&catid=406"
+        }
+      ]
+    },
+    {
+      "id": "biren-br100",
+      "name": "壁砺100 (BR100)",
+      "short": "Biren BR100",
+      "line": "壁仞 Biren",
+      "generation": "壁砺 BR10x",
+      "arch": "biren-blr",
+      "chip": "BR100 (2 compute tiles, 7nm)",
+      "kind": "Accelerator",
+      "year": 2022,
+      "units": null,
+      "clock_mhz": null,
+      "memory": {
+        "capacity_gb": [
+          64
+        ],
+        "type": "HBM2e",
+        "bus_bits": 4096,
+        "bandwidth_gbs": 1640,
+        "shared": false
+      },
+      "power_w": 550,
+      "peaks": {
+        "fp32": {
+          "v": 256,
+          "s": "native"
+        },
+        "tf32": {
+          "v": 512,
+          "s": "native"
+        },
+        "bf16": {
+          "v": 1024,
+          "s": "native"
+        },
+        "fp16": {
+          "v": null,
+          "s": "unknown"
+        },
+        "fp16_acc16": {
+          "v": null,
+          "s": "unknown"
+        },
+        "fp8": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "fp8_acc16": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "int8": {
+          "v": 2048,
+          "s": "native"
+        },
+        "fp6": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "fp4": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "int4": {
+          "v": null,
+          "s": "unknown"
+        }
+      },
+      "sparsity_2x": [],
+      "confidence": "official",
+      "notes_zh": "Hot Chips 34 官方规格（OAM 550W）；TF32 行为壁仞 TF32+；FP16 支持但速率未公布；未标稠密/稀疏，壁仞以“A100 的 3 倍以上”对比 A100 稠密值，按稠密处理；带宽取自发布会报道",
+      "notes_en": "Biren Hot Chips 34 spec (OAM, 550 W). The TF32 row is Biren's TF32+. FP16 supported, rate unpublished. Not labelled dense/sparse; Biren's '3x A100' claim matches A100 dense, so treated as dense. Bandwidth from launch coverage",
+      "sources": [
+        {
+          "label": "Biren Hot Chips 34 presentation (BR100 spec slide)",
+          "url": "https://hc34.hotchips.org/assets/program/conference/day1/GPU%20HPC/HC2022.BirenTech.MikeHong.LingjieXu.v01.pdf"
+        },
+        {
+          "label": "Tom's Hardware: Biren BR100/BR104 launch specs",
+          "url": "https://www.tomshardware.com/news/chinese-biren-rolls-out-new-gpus-with-77-billion-transistors-2-pflops-of-ai-performance"
+        },
+        {
+          "label": "Xinhua: Biren launch (Aug 2022)",
+          "url": "https://www.xinhuanet.com/tech/20220809/da2dda7580054d96acffea6f18bf326d/c.html"
+        }
+      ]
+    },
+    {
+      "id": "biren-br104",
+      "name": "壁砺104 (BR104)",
+      "short": "Biren BR104",
+      "line": "壁仞 Biren",
+      "generation": "壁砺 BR10x",
+      "arch": "biren-blr",
+      "chip": "BR104 (1 compute tile, 7nm)",
+      "kind": "Accelerator",
+      "year": 2022,
+      "units": null,
+      "clock_mhz": null,
+      "memory": {
+        "capacity_gb": [
+          32
+        ],
+        "type": "HBM2e",
+        "bus_bits": 2048,
+        "bandwidth_gbs": 819,
+        "shared": false
+      },
+      "power_w": 300,
+      "peaks": {
+        "fp32": {
+          "v": 128,
+          "s": "native"
+        },
+        "tf32": {
+          "v": 256,
+          "s": "native"
+        },
+        "bf16": {
+          "v": 512,
+          "s": "native"
+        },
+        "fp16": {
+          "v": null,
+          "s": "unknown"
+        },
+        "fp16_acc16": {
+          "v": null,
+          "s": "unknown"
+        },
+        "fp8": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "fp8_acc16": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "int8": {
+          "v": 1024,
+          "s": "native"
+        },
+        "fp6": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "fp4": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "int4": {
+          "v": null,
+          "s": "unknown"
+        }
+      },
+      "sparsity_2x": [],
+      "confidence": "estimate",
+      "notes_zh": "2022 年发布会公布的规格（经媒体转载）；后续出货的壁砺106 系列算力大幅下调（见 Biren 106B）",
+      "notes_en": "Launch specs from Aug 2022 as reported by press; the later shipping 106-series cards are rated much lower (see Biren 106B)",
+      "sources": [
+        {
+          "label": "Tom's Hardware: Biren BR100/BR104 launch specs",
+          "url": "https://www.tomshardware.com/news/chinese-biren-rolls-out-new-gpus-with-77-billion-transistors-2-pflops-of-ai-performance"
+        },
+        {
+          "label": "Xinhua: Biren launch, 壁砺104 PCIe ≤300W",
+          "url": "https://www.xinhuanet.com/tech/20220809/da2dda7580054d96acffea6f18bf326d/c.html"
+        }
+      ]
+    },
+    {
+      "id": "biren-106b",
+      "name": "壁砺106B (BR106)",
+      "short": "Biren 106B",
+      "line": "壁仞 Biren",
+      "generation": "壁砺 BR10x",
+      "arch": "biren-blr",
+      "chip": "BR106",
+      "kind": "Accelerator",
+      "year": 2023,
+      "units": null,
+      "clock_mhz": null,
+      "memory": {
+        "capacity_gb": [
+          32
+        ],
+        "type": "HBM2e",
+        "bus_bits": null,
+        "bandwidth_gbs": 819,
+        "shared": false
+      },
+      "power_w": 300,
+      "peaks": {
+        "fp32": {
+          "v": null,
+          "s": "unknown"
+        },
+        "tf32": {
+          "v": 85,
+          "s": "native"
+        },
+        "bf16": {
+          "v": 170,
+          "s": "native"
+        },
+        "fp16": {
+          "v": null,
+          "s": "unknown"
+        },
+        "fp16_acc16": {
+          "v": null,
+          "s": "unknown"
+        },
+        "fp8": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "fp8_acc16": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "int8": {
+          "v": 340,
+          "s": "native"
+        },
+        "fp6": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "fp4": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "int4": {
+          "v": null,
+          "s": "unknown"
+        }
+      },
+      "sparsity_2x": [],
+      "confidence": "official",
+      "notes_zh": "壁仞官网 2023 年规格（现页面已删去算力）；OAM 版 106M（400W）算力相同；TF32 行为 TF32+；FP32/FP16 未列",
+      "notes_en": "Biren product page as archived in 2023 (current page no longer lists compute). The 106M OAM (400 W) has the same rates. TF32 row is TF32+; FP32/FP16 not listed",
+      "sources": [
+        {
+          "label": "Biren 壁砺106B/106C product page (Wayback 2023)",
+          "url": "https://web.archive.org/web/2023/https://www.birentech.com/product_details/1005557844745474048.html"
+        },
+        {
+          "label": "Biren 壁砺106B product page (current)",
+          "url": "https://www.birentech.com/product/hardware/106b/"
+        }
+      ]
+    },
+    {
+      "id": "iluvatar-tiangai-100",
+      "name": "天垓100 (BI-V100)",
+      "short": "Tiangai 100",
+      "line": "天数智芯 Iluvatar CoreX",
+      "generation": "天垓 Tiangai",
+      "arch": "iluvatar-gen1",
+      "chip": "天垓100 (7nm)",
+      "kind": "Accelerator",
+      "year": 2021,
+      "units": null,
+      "clock_mhz": null,
+      "memory": {
+        "capacity_gb": [
+          32
+        ],
+        "type": "HBM2",
+        "bus_bits": null,
+        "bandwidth_gbs": 1200,
+        "shared": false
+      },
+      "power_w": 250,
+      "peaks": {
+        "fp32": {
+          "v": 37,
+          "s": "vector"
+        },
+        "tf32": {
+          "v": null,
+          "s": "unknown"
+        },
+        "bf16": {
+          "v": 147,
+          "s": "native"
+        },
+        "fp16": {
+          "v": 147,
+          "s": "native"
+        },
+        "fp16_acc16": {
+          "v": 147,
+          "s": "native"
+        },
+        "fp8": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "fp8_acc16": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "int8": {
+          "v": 295,
+          "s": "native"
+        },
+        "fp6": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "fp4": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "int4": {
+          "v": null,
+          "s": "unknown"
+        }
+      },
+      "sparsity_2x": [],
+      "confidence": "estimate",
+      "notes_zh": "算力为发布时公布值（经媒体转载），官网仅列 32GB HBM2 与 250W；INT16 147 TOPS",
+      "notes_en": "Compute figures are launch claims relayed by press; the vendor page lists only 32 GB HBM2 and 250 W. INT16 147 TOPS",
+      "sources": [
+        {
+          "label": "Iluvatar CoreX 天垓100 product page",
+          "url": "https://www.iluvatar.com/productDetails?fullCode=cpjs-yj-xlxl-tg100"
+        },
+        {
+          "label": "MyDrivers: 天垓100 specs (FP32 37 / FP16 147 / INT8 295)",
+          "url": "https://news.mydrivers.com/1/824/824429.htm"
+        }
+      ]
+    },
+    {
+      "id": "iluvatar-zhikai-100",
+      "name": "智铠100 (MR-V100)",
+      "short": "Zhikai 100",
+      "line": "天数智芯 Iluvatar CoreX",
+      "generation": "智铠 Zhikai",
+      "arch": "iluvatar-gen2",
+      "chip": "智铠100",
+      "kind": "Accelerator",
+      "year": 2022,
+      "units": null,
+      "clock_mhz": null,
+      "memory": {
+        "capacity_gb": [
+          32
+        ],
+        "type": "HBM2e",
+        "bus_bits": null,
+        "bandwidth_gbs": 800,
+        "shared": false
+      },
+      "power_w": 150,
+      "peaks": {
+        "fp32": {
+          "v": 24,
+          "s": "vector"
+        },
+        "tf32": {
+          "v": null,
+          "s": "unknown"
+        },
+        "bf16": {
+          "v": null,
+          "s": "unknown"
+        },
+        "fp16": {
+          "v": 96,
+          "s": "native"
+        },
+        "fp16_acc16": {
+          "v": 96,
+          "s": "native"
+        },
+        "fp8": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "fp8_acc16": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "int8": {
+          "v": 384,
+          "s": "native"
+        },
+        "fp6": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "fp4": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "int4": {
+          "v": null,
+          "s": "unknown"
+        }
+      },
+      "sparsity_2x": [],
+      "confidence": "estimate",
+      "notes_zh": "150W 全高卡（另有 75W/16GB 的智铠50）；算力与带宽为 2022 年 12 月发布会数值（经媒体转载），官网只列内存与功耗；BF16 未列",
+      "notes_en": "150 W full-height card (a 75 W/16 GB Zhikai 50 also exists). Compute and bandwidth are Dec 2022 launch figures relayed by press; the vendor page lists only memory and power. BF16 not listed",
+      "sources": [
+        {
+          "label": "Iluvatar CoreX 智铠100 product page",
+          "url": "https://www.iluvatar.com/productDetails?fullCode=cpjs-yj-tlxltt-zk100"
+        },
+        {
+          "label": "BAAI Hub: 智铠100 launch (384 TOPS INT8 / 96 TFLOPS FP16)",
+          "url": "https://hub.baai.ac.cn/view/22684"
+        }
+      ]
+    },
+    {
+      "id": "enflame-t20",
+      "name": "云燧T20 (CloudBlazer T20)",
+      "short": "Enflame T20",
+      "line": "燧原 Enflame",
+      "generation": "云燧 T2x · 邃思2.0",
+      "arch": "gcu-cara",
+      "chip": "邃思2.0 (DTU 2.0, 12nm)",
+      "kind": "Accelerator",
+      "year": 2021,
+      "units": null,
+      "clock_mhz": null,
+      "memory": {
+        "capacity_gb": [
+          32
+        ],
+        "type": "HBM2e",
+        "bus_bits": null,
+        "bandwidth_gbs": 1600,
+        "shared": false
+      },
+      "power_w": 300,
+      "peaks": {
+        "fp32": {
+          "v": 32,
+          "s": "vector"
+        },
+        "tf32": {
+          "v": 128,
+          "s": "native"
+        },
+        "bf16": {
+          "v": 128,
+          "s": "native"
+        },
+        "fp16": {
+          "v": 128,
+          "s": "native"
+        },
+        "fp16_acc16": {
+          "v": 128,
+          "s": "native"
+        },
+        "fp8": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "fp8_acc16": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "int8": {
+          "v": 256,
+          "s": "native"
+        },
+        "fp6": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "fp4": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "int4": {
+          "v": null,
+          "s": "unknown"
+        }
+      },
+      "sparsity_2x": [],
+      "confidence": "official",
+      "notes_zh": "燧原官网规格（存档）；OAM 版 T21 数值相同；芯片级宣传值为 FP32 40/TF32 160/INT8 320，卡上更低",
+      "notes_en": "Enflame spec page (archived); the T21 OAM lists the same figures. Chip-level launch claims (FP32 40 / TF32 160 / INT8 320) are higher than the card ratings",
+      "sources": [
+        {
+          "label": "Enflame 云燧T20 product page (Wayback)",
+          "url": "https://web.archive.org/web/2022/https://www.enflame-tech.com/product-technologies/T20"
+        },
+        {
+          "label": "TMTPost: 邃思2.0 launch (chip-level figures)",
+          "url": "https://www.tmtpost.com/5461004.html"
+        }
+      ]
+    },
+    {
+      "id": "kunlunxin-r200",
+      "name": "昆仑芯 R200",
+      "short": "Kunlunxin R200",
+      "line": "昆仑芯 Kunlunxin",
+      "generation": "昆仑芯2代 · R",
+      "arch": "kunlunxin-xpu-r",
+      "chip": "昆仑芯2代 (XPU-R, 7nm)",
+      "kind": "Accelerator",
+      "year": 2021,
+      "units": null,
+      "clock_mhz": null,
+      "memory": {
+        "capacity_gb": [
+          16,
+          32
+        ],
+        "type": "GDDR6",
+        "bus_bits": null,
+        "bandwidth_gbs": 512,
+        "shared": false
+      },
+      "power_w": 150,
+      "peaks": {
+        "fp32": {
+          "v": 32,
+          "s": "vector"
+        },
+        "tf32": {
+          "v": null,
+          "s": "unknown"
+        },
+        "bf16": {
+          "v": null,
+          "s": "unknown"
+        },
+        "fp16": {
+          "v": 128,
+          "s": "native"
+        },
+        "fp16_acc16": {
+          "v": 128,
+          "s": "native"
+        },
+        "fp8": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "fp8_acc16": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "int8": {
+          "v": 256,
+          "s": "native"
+        },
+        "fp6": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "fp4": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "int4": {
+          "v": null,
+          "s": "unknown"
+        }
+      },
+      "sparsity_2x": [],
+      "confidence": "official",
+      "notes_zh": "昆仑芯官网规格；16GB 版 150W，R200-8F 为 32GB/160W；INT16 128 TOPS；BF16 未列",
+      "notes_en": "Kunlunxin spec page; 16 GB R200 at 150 W, R200-8F is 32 GB / 160 W. INT16 128 TOPS. BF16 not listed",
+      "sources": [
+        {
+          "label": "Kunlunxin R200 series product page",
+          "url": "https://www.kunlunxin.com/product/274.html"
+        }
+      ]
+    },
+    {
+      "id": "kunlunxin-p800",
+      "name": "昆仑芯 P800",
+      "short": "Kunlunxin P800",
+      "line": "昆仑芯 Kunlunxin",
+      "generation": "昆仑芯3代 · P",
+      "arch": "kunlunxin-xpu-gen3",
+      "chip": "昆仑芯3代 P800",
+      "kind": "Accelerator",
+      "year": 2024,
+      "units": null,
+      "clock_mhz": null,
+      "memory": {
+        "capacity_gb": [
+          96
+        ],
+        "type": "HBM",
+        "bus_bits": null,
+        "bandwidth_gbs": null,
+        "shared": false
+      },
+      "power_w": null,
+      "peaks": {
+        "fp32": {
+          "v": null,
+          "s": "unknown"
+        },
+        "tf32": {
+          "v": null,
+          "s": "unknown"
+        },
+        "bf16": {
+          "v": null,
+          "s": "unknown"
+        },
+        "fp16": {
+          "v": 345,
+          "s": "native"
+        },
+        "fp16_acc16": {
+          "v": 345,
+          "s": "native"
+        },
+        "fp8": {
+          "v": null,
+          "s": "unknown"
+        },
+        "fp8_acc16": {
+          "v": null,
+          "s": "unknown"
+        },
+        "int8": {
+          "v": null,
+          "s": "unknown"
+        },
+        "fp6": {
+          "v": null,
+          "s": "unknown"
+        },
+        "fp4": {
+          "v": null,
+          "s": "unknown"
+        },
+        "int4": {
+          "v": null,
+          "s": "unknown"
+        }
+      },
+      "sparsity_2x": [],
+      "confidence": "estimate",
+      "notes_zh": "官方未发布规格表；FP16 345 TFLOPS 与 96GB HBM 来自媒体报道，未说明稠密或稀疏；带宽、功耗未公布；据报道支持 FP8",
+      "notes_en": "No official datasheet. FP16 345 TFLOPS and 96 GB HBM are press figures, not stated as dense or sparse. Bandwidth and power unpublished; FP8 support reported",
+      "sources": [
+        {
+          "label": "iFeng (Jul 2026): P800 96GB HBM, FP8/FP16/FP32, FP16 345 TFLOPS",
+          "url": "https://finance.ifeng.com/c/8uuX66dkVlI"
+        },
+        {
+          "label": "Yicai: P800 is Kunlunxin's 3rd-gen chip, in Baidu production",
+          "url": "https://www.yicai.com/news/102910111.html"
+        }
+      ]
+    },
+    {
+      "id": "lisuan-7g106",
+      "name": "Lisuan LX 7G106 (LX 7G100)",
+      "short": "Lisuan 7G106",
+      "line": "砺算 Lisuan Tech",
+      "generation": "G100 · TrueGPU 天图",
+      "arch": "truegpu-tiantu",
+      "chip": "7G106 (G100, TSMC N6)",
+      "kind": "dGPU",
+      "year": 2025,
+      "units": null,
+      "clock_mhz": null,
+      "memory": {
+        "capacity_gb": [
+          12
+        ],
+        "type": "GDDR6",
+        "bus_bits": 192,
+        "bandwidth_gbs": null,
+        "shared": false
+      },
+      "power_w": null,
+      "peaks": {
+        "fp32": {
+          "v": 24,
+          "s": "vector"
+        },
+        "tf32": {
+          "v": null,
+          "s": "unknown"
+        },
+        "bf16": {
+          "v": null,
+          "s": "unknown"
+        },
+        "fp16": {
+          "v": null,
+          "s": "unknown"
+        },
+        "fp16_acc16": {
+          "v": null,
+          "s": "unknown"
+        },
+        "fp8": {
+          "v": null,
+          "s": "unknown"
+        },
+        "fp8_acc16": {
+          "v": null,
+          "s": "unknown"
+        },
+        "int8": {
+          "v": null,
+          "s": "unknown"
+        },
+        "fp6": {
+          "v": null,
+          "s": "unknown"
+        },
+        "fp4": {
+          "v": null,
+          "s": "unknown"
+        },
+        "int4": {
+          "v": null,
+          "s": "unknown"
+        }
+      },
+      "sparsity_2x": [],
+      "confidence": "estimate",
+      "notes_zh": "消费卡零售名 LX 7G100；FP32 最高 24 TFLOPS（官网 LX ULTRA 同芯片标注，7G106 为媒体转述）；192-bit 来自报道，带宽与整卡功耗未公布（单 8pin）；仅有 INT8 支持说明，无速率",
+      "notes_en": "Retail name LX 7G100. FP32 up to 24 TFLOPS (stated on the vendor's same-chip LX ULTRA page; press for 7G106). 192-bit bus per press; bandwidth and board power unpublished (single 8-pin). INT8 supported, no rate",
+      "sources": [
+        {
+          "label": "Lisuan LX 7G100 product page",
+          "url": "https://www.lisuantech.com/product/gaming-graphics/lx-7g100"
+        },
+        {
+          "label": "Lisuan LX ULTRA product page (same G100 chip, FP32 24 TFLOPS)",
+          "url": "https://www.lisuantech.com/product/professional-graphics/lx-ultra"
+        },
+        {
+          "label": "Tom's Hardware: Lisuan 7G106/7G105 specs",
+          "url": "https://www.tomshardware.com/pc-components/gpus/china-advances-toward-tech-independence-with-new-homegrown-6nm-gaming-and-ai-gpus-lisuan-7g106-runs-chinese-aaa-titles-at-4k-over-70-fps-and-matches-rtx-4060-in-synthetic-benchmarks"
+        }
+      ]
+    }
+  ]
+}

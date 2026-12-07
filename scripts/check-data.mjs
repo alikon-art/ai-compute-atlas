@@ -5,7 +5,7 @@ const KEYS = ['fp32', 'tf32', 'bf16', 'fp16', 'fp16_acc16', 'fp8', 'fp8_acc16', 
 const STATUS = ['native', 'vector', 'unsupported', 'unknown']
 const CONF = ['official', 'derived', 'measured', 'estimate']
 const KIND = ['dGPU', 'iGPU', 'SoC', 'Accelerator']
-const VENDORS = ['nvidia', 'amd', 'intel', 'apple']
+const VENDORS = ['nvidia', 'amd', 'intel', 'apple', 'china', 'others']
 const HALVABLE = ['tf32', 'bf16', 'fp16', 'fp8', 'fp6']
 
 const errors = []
@@ -24,6 +24,8 @@ for (const v of VENDORS) {
     ids.add(p.id)
     if (!arch.has(p.arch)) errors.push(`${where}: unknown arch ${p.arch}`)
     if (typeof p.short !== 'string' || !p.short || p.short.length > 16) errors.push(`${where}: short name missing or longer than 16`)
+    // the 3D floor font covers Latin-1 only, so no CJK in short names
+    else if (!/^[\x20-\x7e\xa0-\xff]+$/.test(p.short)) errors.push(`${where}: short name must be Latin-1 (the 3D font has no CJK)`)
     if (!KIND.includes(p.kind)) errors.push(`${where}: bad kind ${p.kind}`)
     if (!CONF.includes(p.confidence)) errors.push(`${where}: bad confidence ${p.confidence}`)
     if (!Array.isArray(p.sources) || p.sources.length === 0) errors.push(`${where}: no sources`)

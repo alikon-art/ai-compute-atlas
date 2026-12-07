@@ -1,4 +1,4 @@
-import type { AxisPrecision, Confidence, Kind, Metric, Status } from './data/types'
+import type { AxisPrecision, Confidence, Kind, Metric, Status, VendorId } from './data/types'
 
 export type Lang = 'zh' | 'en'
 
@@ -32,6 +32,7 @@ const zh = {
   table: '表格',
   scene: '3D',
   hardware: '硬件',
+  vendorName: { China: '国产', Others: '其他厂商' } as Partial<Record<VendorId, string>>,
   selectAll: '全选',
   clear: '清空',
   reset: '默认',
@@ -161,6 +162,7 @@ const en: Dict = {
   table: 'Table',
   scene: '3D',
   hardware: 'Hardware',
+  vendorName: { China: 'China', Others: 'Others' } as Partial<Record<VendorId, string>>,
   selectAll: 'All',
   clear: 'Clear',
   reset: 'Default',

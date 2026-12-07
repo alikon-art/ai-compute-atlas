@@ -64,7 +64,8 @@ export function Rail() {
 
   const query = q.trim().toLowerCase()
   const match = (p: AtlasProduct) =>
-    !query || `${p.vendor} ${p.name} ${p.line} ${p.generation} ${p.chip ?? ''}`.toLowerCase().includes(query)
+    !query ||
+    `${p.vendor} ${t.vendorName[p.vendor] ?? ''} ${p.name} ${p.line} ${p.generation} ${p.chip ?? ''}`.toLowerCase().includes(query)
 
   const tree = useMemo(
     () =>
@@ -122,9 +123,9 @@ export function Rail() {
             return (
               <section key={v.vendor} className="vendor" style={{ '--c': color } as React.CSSProperties}>
                 <div className="row vendor-row">
-                  <TriCheck ids={vIds} label={v.vendor} color={color} />
+                  <TriCheck ids={vIds} label={t.vendorName[v.vendor] ?? v.vendor} color={color} />
                   <button className="disclose" aria-expanded={vOpen} onClick={() => toggle(v.vendor)}>
-                    <span className="vname">{v.vendor}</span>
+                    <span className="vname">{t.vendorName[v.vendor] ?? v.vendor}</span>
                     <IconChevron open={vOpen} />
                   </button>
                 </div>

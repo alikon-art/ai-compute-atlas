@@ -1,0 +1,1758 @@
+{
+  "vendor": "Others",
+  "architectures": [
+    {
+      "id": "tt-wormhole",
+      "name": "Tenstorrent Wormhole",
+      "notes_zh": "Tensix 核（5 个小 RISC-V + 矩阵 FPU + SFPU 向量单元，每核 1.5 MB SRAM）；矩阵引擎每周期 8×16×16，吞吐随数学保真度遍数（LoFi→HiFi4）递减；支持 FP8/FP16/BF16/BFP2-8/INT8/TF32；GF 12nm",
+      "notes_en": "Tensix cores (5 small RISC-V + matrix FPU + SFPU vector, 1.5 MB SRAM each); matrix engine 8x16x16 per clk, throughput divided by math-fidelity passes (LoFi to HiFi4); FP8/FP16/BF16/BFP2-8/INT8/TF32; GF 12nm"
+    },
+    {
+      "id": "tt-blackhole",
+      "name": "Tenstorrent Blackhole",
+      "notes_zh": "与 Wormhole 相同的 Tensix 矩阵引擎，另加 16 个大 RISC-V（SiFive X280）核；8 通道 GDDR6；TSMC 6nm",
+      "notes_en": "Same Tensix matrix engine as Wormhole plus 16 big RISC-V (SiFive X280) cores; 8 GDDR6 channels; TSMC 6nm"
+    },
+    {
+      "id": "qc-cloud-ai-100",
+      "name": "Qualcomm Cloud AI 100",
+      "notes_zh": "每 SoC 最多 16 个 AI 核（标量+向量+张量单元，约 9 MB SRAM/核），外挂 LPDDR4x；原生 INT8/FP16，FP8/MXFP6/INT4 仅作权重格式；TSMC 7nm",
+      "notes_en": "Up to 16 AI cores per SoC (scalar + vector + tensor units, ~9 MB SRAM each) with LPDDR4x; native INT8/FP16, FP8/MXFP6/INT4 used as weight formats; TSMC 7nm"
+    },
+    {
+      "id": "groq-tsp",
+      "name": "GroqChip TSP",
+      "notes_zh": "张量流处理器：编译器静态调度、确定性执行；片上 SRAM 230 MB，无 DRAM；MXM 矩阵单元（INT8/FP16）+ VXM 向量单元；GF 14nm",
+      "notes_en": "Tensor Streaming Processor: compiler-scheduled, deterministic; 230 MB on-die SRAM, no DRAM; MXM matrix units (INT8/FP16) + VXM vector units; GF 14nm"
+    },
+    {
+      "id": "furiosa-tcp",
+      "name": "FuriosaAI TCP (RNGD)",
+      "notes_zh": "张量收缩处理器（TCP）：8 个处理单元，256 MB SRAM，两颗 HBM3；BF16/FP8/INT8/INT4；TSMC 5nm，1.0 GHz",
+      "notes_en": "Tensor Contraction Processor: 8 processing elements, 256 MB SRAM, two HBM3 stacks; BF16/FP8/INT8/INT4; TSMC 5nm, 1.0 GHz"
+    },
+    {
+      "id": "furiosa-warboy",
+      "name": "FuriosaAI Warboy",
+      "notes_zh": "第一代视觉 NPU：2 个可融合 PE，32 MB SRAM，LPDDR4X；INT8 推理，2.0 GHz",
+      "notes_en": "First-gen vision NPU: 2 fusable PEs, 32 MB SRAM, LPDDR4X; INT8 inference at 2.0 GHz"
+    },
+    {
+      "id": "rbln-atom",
+      "name": "Rebellions ATOM",
+      "notes_zh": "Rebellions ATOM 推理 SoC：FP16/INT8/INT4 神经引擎，外挂 GDDR6；Samsung 5nm",
+      "notes_en": "Rebellions ATOM inference SoC: FP16/INT8/INT4 neural engines with GDDR6; Samsung 5nm"
+    },
+    {
+      "id": "rbln-rebel",
+      "name": "Rebellions REBEL",
+      "notes_zh": "Rebel100（原 REBEL-Quad）：4 颗相同计算芯粒经 UCIe-Advanced 互连，FP16/FP8 统一流水线，HBM3E；Samsung SF4X",
+      "notes_en": "Rebel100 (ex-REBEL-Quad): four identical compute chiplets over UCIe-Advanced, unified FP16/FP8 pipeline, HBM3E; Samsung SF4X"
+    },
+    {
+      "id": "gc-ipu-mk2",
+      "name": "Graphcore Mk2 IPU",
+      "notes_zh": "1,472 个 tile，各带 SRAM；AMP 每 tile 每周期 FP32.32 16 / FP16.32 32 / FP16.16 64 MAC；C600 版加入 FP8；无 DRAM；TSMC 7nm",
+      "notes_en": "1,472 tiles each with local SRAM; AMP per tile/clk FP32.32 16, FP16.32 32, FP16.16 64 MAC; C600 variant adds FP8; no DRAM; TSMC 7nm"
+    },
+    {
+      "id": "axelera-metis",
+      "name": "Axelera Metis",
+      "notes_zh": "Metis AIPU：4 个数字存内计算（D-IMC）AI 核，RISC-V 控制数据流；INT8",
+      "notes_en": "Metis AIPU: 4 digital in-memory-compute (D-IMC) AI cores with RISC-V dataflow control; INT8"
+    },
+    {
+      "id": "axelera-europa",
+      "name": "Axelera Europa",
+      "notes_zh": "Europa AIPU：8 个第二代 D-IMC 核 + 16 个 RISC-V 向量核，128 MB L2 SRAM，LPDDR5；INT4/INT8/INT16；Samsung 5nm",
+      "notes_en": "Europa AIPU: 8 second-gen D-IMC cores + 16 RISC-V vector cores, 128 MB L2 SRAM, LPDDR5; INT4/INT8/INT16; Samsung 5nm"
+    },
+    {
+      "id": "hailo-8",
+      "name": "Hailo-8",
+      "notes_zh": "结构定义的数据流神经网络核；无需外部 DRAM；26 TOPS",
+      "notes_en": "Structure-defined dataflow NN core; no external DRAM; 26 TOPS"
+    },
+    {
+      "id": "hailo-10",
+      "name": "Hailo-10",
+      "notes_zh": "第二代 Hailo 数据流核，新增 LPDDR4/4X 接口以运行生成式模型；40 TOPS INT4",
+      "notes_en": "Second-gen Hailo dataflow core with an LPDDR4/4X interface for generative models; 40 TOPS INT4"
+    },
+    {
+      "id": "dmx-corsair",
+      "name": "d-Matrix Corsair (DIMC)",
+      "notes_zh": "数字存内计算（DIMC）芯粒，每封装 4 颗、每卡 2 封装；MX 块整数格式 MXINT16/8/4；2 GB SRAM + LPDDR5",
+      "notes_en": "Digital in-memory compute (DIMC) chiplets, 4 per package and 2 packages per card; MX block-integer MXINT16/8/4; 2 GB SRAM + LPDDR5"
+    }
+  ],
+  "products": [
+    {
+      "id": "tenstorrent-wormhole-n150s",
+      "name": "Wormhole n150s",
+      "short": "Wormhole n150s",
+      "line": "Tenstorrent",
+      "generation": "Wormhole",
+      "arch": "tt-wormhole",
+      "chip": "Wormhole x1 (72 Tensix enabled)",
+      "kind": "Accelerator",
+      "year": 2024,
+      "units": {
+        "count": 72,
+        "label": "Tensix core"
+      },
+      "clock_mhz": 1000,
+      "memory": {
+        "capacity_gb": [
+          12
+        ],
+        "type": "GDDR6",
+        "bus_bits": 192,
+        "bandwidth_gbs": 288,
+        "shared": false
+      },
+      "power_w": 160,
+      "peaks": {
+        "fp32": {
+          "v": null,
+          "s": "unknown"
+        },
+        "tf32": {
+          "v": null,
+          "s": "unknown"
+        },
+        "bf16": {
+          "v": 74,
+          "s": "native"
+        },
+        "fp16": {
+          "v": 74,
+          "s": "native"
+        },
+        "fp16_acc16": {
+          "v": 74,
+          "s": "native"
+        },
+        "fp8": {
+          "v": 262,
+          "s": "native"
+        },
+        "fp8_acc16": {
+          "v": 262,
+          "s": "native"
+        },
+        "int8": {
+          "v": null,
+          "s": "unknown"
+        },
+        "fp6": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "fp4": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "int4": {
+          "v": null,
+          "s": "unsupported"
+        }
+      },
+      "sparsity_2x": [],
+      "confidence": "official",
+      "notes_zh": "Tenstorrent 规格表：FP8 262 / FP16 74 / BLOCKFP8 148 TFLOPS；各格式速率取决于数学保真度遍数，故 BLOCKFP8 低于 FP8。BF16 取官方单一 FP16 值；INT8/TF32 支持但未公布速率。",
+      "notes_en": "Tenstorrent table: FP8 262, FP16 74, BLOCKFP8 148 TFLOPS; rates follow math-fidelity passes, so BLOCKFP8 sits below FP8. BF16 set to the single FP16 figure; INT8/TF32 supported, rate unpublished.",
+      "sources": [
+        {
+          "label": "Tenstorrent docs: Wormhole PCIe cards, specifications",
+          "url": "https://docs.tenstorrent.com/aibs/wormhole/specifications.html"
+        },
+        {
+          "label": "Tenstorrent Wormhole product page",
+          "url": "https://tenstorrent.com/hardware/wormhole"
+        },
+        {
+          "label": "tt-metal tech report: matrix engine and math fidelity (per-clock rates)",
+          "url": "https://github.com/tenstorrent/tt-metal/blob/main/tech_reports/matrix_engine/matrix_engine.md"
+        }
+      ]
+    },
+    {
+      "id": "tenstorrent-wormhole-n300s",
+      "name": "Wormhole n300s",
+      "short": "Wormhole n300s",
+      "line": "Tenstorrent",
+      "generation": "Wormhole",
+      "arch": "tt-wormhole",
+      "chip": "Wormhole x2 (64 Tensix enabled each)",
+      "kind": "Accelerator",
+      "year": 2024,
+      "units": {
+        "count": 128,
+        "label": "Tensix core"
+      },
+      "clock_mhz": 1000,
+      "memory": {
+        "capacity_gb": [
+          24
+        ],
+        "type": "GDDR6",
+        "bus_bits": 384,
+        "bandwidth_gbs": 576,
+        "shared": false
+      },
+      "power_w": 300,
+      "peaks": {
+        "fp32": {
+          "v": null,
+          "s": "unknown"
+        },
+        "tf32": {
+          "v": null,
+          "s": "unknown"
+        },
+        "bf16": {
+          "v": 131,
+          "s": "native"
+        },
+        "fp16": {
+          "v": 131,
+          "s": "native"
+        },
+        "fp16_acc16": {
+          "v": 131,
+          "s": "native"
+        },
+        "fp8": {
+          "v": 466,
+          "s": "native"
+        },
+        "fp8_acc16": {
+          "v": 466,
+          "s": "native"
+        },
+        "int8": {
+          "v": null,
+          "s": "unknown"
+        },
+        "fp6": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "fp4": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "int4": {
+          "v": null,
+          "s": "unsupported"
+        }
+      },
+      "sparsity_2x": [],
+      "confidence": "official",
+      "notes_zh": "双芯片卡（每芯片 12 GB / 192-bit，合计 384-bit）。规格表：FP8 466 / FP16 131 / BLOCKFP8 262 TFLOPS；BF16 取 FP16 值。",
+      "notes_en": "Two ASICs (12 GB / 192-bit each, 384-bit total). Table: FP8 466, FP16 131, BLOCKFP8 262 TFLOPS; BF16 set to the FP16 figure.",
+      "sources": [
+        {
+          "label": "Tenstorrent docs: Wormhole PCIe cards, specifications",
+          "url": "https://docs.tenstorrent.com/aibs/wormhole/specifications.html"
+        },
+        {
+          "label": "Tenstorrent Wormhole product page",
+          "url": "https://tenstorrent.com/hardware/wormhole"
+        },
+        {
+          "label": "tt-metal tech report: matrix engine and math fidelity (per-clock rates)",
+          "url": "https://github.com/tenstorrent/tt-metal/blob/main/tech_reports/matrix_engine/matrix_engine.md"
+        }
+      ]
+    },
+    {
+      "id": "tenstorrent-blackhole-p100a",
+      "name": "Blackhole p100a",
+      "short": "Blackhole p100a",
+      "line": "Tenstorrent",
+      "generation": "Blackhole",
+      "arch": "tt-blackhole",
+      "chip": "Blackhole x1 (120 Tensix)",
+      "kind": "Accelerator",
+      "year": 2025,
+      "units": {
+        "count": 120,
+        "label": "Tensix core"
+      },
+      "clock_mhz": 1350,
+      "memory": {
+        "capacity_gb": [
+          28
+        ],
+        "type": "GDDR6",
+        "bus_bits": 224,
+        "bandwidth_gbs": 448,
+        "shared": false
+      },
+      "power_w": 300,
+      "peaks": {
+        "fp32": {
+          "v": null,
+          "s": "unknown"
+        },
+        "tf32": {
+          "v": null,
+          "s": "unknown"
+        },
+        "bf16": {
+          "v": 166,
+          "s": "native"
+        },
+        "fp16": {
+          "v": 166,
+          "s": "native"
+        },
+        "fp16_acc16": {
+          "v": 166,
+          "s": "native"
+        },
+        "fp8": {
+          "v": 664,
+          "s": "native"
+        },
+        "fp8_acc16": {
+          "v": 664,
+          "s": "native"
+        },
+        "int8": {
+          "v": null,
+          "s": "unknown"
+        },
+        "fp6": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "fp4": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "int4": {
+          "v": null,
+          "s": "unsupported"
+        }
+      },
+      "sparsity_2x": [],
+      "confidence": "official",
+      "notes_zh": "现行规格表只列 BLOCKFP8 664 TFLOPS；2025 年 7 月版把同一 664 标为 FP8 并给出 FP16 166，此处采用。BF16 取 FP16 值；位宽由 448 GB/s ÷ 16 GT/s 得出。",
+      "notes_en": "Current table lists only BLOCKFP8 664 TFLOPS; the July 2025 table labelled the same 664 as FP8 and gave FP16 166, used here. BF16 set to FP16; bus width from 448 GB/s at 16 GT/s.",
+      "sources": [
+        {
+          "label": "Tenstorrent docs: Blackhole PCIe cards, specifications (current)",
+          "url": "https://docs.tenstorrent.com/aibs/blackhole/specifications.html"
+        },
+        {
+          "label": "Tenstorrent docs: Blackhole specifications, July 2025 snapshot (FP8/FP16/BLOCKFP8 rows)",
+          "url": "https://web.archive.org/web/20250703002355/https://docs.tenstorrent.com/aibs/blackhole/specifications.html"
+        },
+        {
+          "label": "Tenstorrent Blackhole product page",
+          "url": "https://tenstorrent.com/hardware/blackhole"
+        },
+        {
+          "label": "tt-metal tech report: matrix engine and math fidelity (per-clock rates)",
+          "url": "https://github.com/tenstorrent/tt-metal/blob/main/tech_reports/matrix_engine/matrix_engine.md"
+        }
+      ]
+    },
+    {
+      "id": "tenstorrent-blackhole-p150a",
+      "name": "Blackhole p150a",
+      "short": "Blackhole p150a",
+      "line": "Tenstorrent",
+      "generation": "Blackhole",
+      "arch": "tt-blackhole",
+      "chip": "Blackhole x1 (120 Tensix)",
+      "kind": "Accelerator",
+      "year": 2025,
+      "units": {
+        "count": 120,
+        "label": "Tensix core"
+      },
+      "clock_mhz": 1350,
+      "memory": {
+        "capacity_gb": [
+          32
+        ],
+        "type": "GDDR6",
+        "bus_bits": 256,
+        "bandwidth_gbs": 512,
+        "shared": false
+      },
+      "power_w": 300,
+      "peaks": {
+        "fp32": {
+          "v": null,
+          "s": "unknown"
+        },
+        "tf32": {
+          "v": null,
+          "s": "unknown"
+        },
+        "bf16": {
+          "v": 165.9,
+          "s": "native"
+        },
+        "fp16": {
+          "v": 165.9,
+          "s": "native"
+        },
+        "fp16_acc16": {
+          "v": 165.9,
+          "s": "native"
+        },
+        "fp8": {
+          "v": 664,
+          "s": "native"
+        },
+        "fp8_acc16": {
+          "v": 664,
+          "s": "native"
+        },
+        "int8": {
+          "v": null,
+          "s": "unknown"
+        },
+        "fp6": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "fp4": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "int4": {
+          "v": null,
+          "s": "unsupported"
+        }
+      },
+      "sparsity_2x": [],
+      "confidence": "derived",
+      "notes_zh": "早期为 140 个 Tensix（2025 规格表 FP8 774 / FP16 194）；2026 年 1 月起固件将 p150 统一为 120 个 Tensix，对应现行 BLOCKFP8 664。FP16 按 120 × 1024 FLOP/clk × 1.35 GHz 推算（与 p100a 官方值一致）。",
+      "notes_en": "Launched with 140 Tensix (2025 table: FP8 774, FP16 194); since Jan 2026 firmware fixes p150 cards at 120 Tensix, matching the current BLOCKFP8 664. FP16 derived as 120 x 1024 FLOP/clk x 1.35 GHz (same as the p100a figure).",
+      "sources": [
+        {
+          "label": "Tenstorrent docs: Blackhole PCIe cards, specifications (current)",
+          "url": "https://docs.tenstorrent.com/aibs/blackhole/specifications.html"
+        },
+        {
+          "label": "Tenstorrent docs: Blackhole specifications, July 2025 snapshot (FP8/FP16/BLOCKFP8 rows)",
+          "url": "https://web.archive.org/web/20250703002355/https://docs.tenstorrent.com/aibs/blackhole/specifications.html"
+        },
+        {
+          "label": "Tom's Hardware: p150 cards move from 140 to 120 Tensix cores (Jan 2026)",
+          "url": "https://www.tomshardware.com/tech-industry/semiconductors/jim-kellers-tenstorrent-is-downgrading-blackhole-p150-cards-from-140-to-120-tensor-cores-via-firmware-update-will-ship-cards-with-120-tensor-cores-going-forward-company-claims-existing-users-should-expect-1-2-percent-performance-drop"
+        },
+        {
+          "label": "Tenstorrent Blackhole product page",
+          "url": "https://tenstorrent.com/hardware/blackhole"
+        },
+        {
+          "label": "tt-metal tech report: matrix engine and math fidelity (per-clock rates)",
+          "url": "https://github.com/tenstorrent/tt-metal/blob/main/tech_reports/matrix_engine/matrix_engine.md"
+        }
+      ]
+    },
+    {
+      "id": "qualcomm-cloud-ai-100-standard",
+      "name": "Cloud AI 100 Standard",
+      "short": "AI 100 Std",
+      "line": "Qualcomm",
+      "generation": "Cloud AI 100",
+      "arch": "qc-cloud-ai-100",
+      "chip": "Cloud AI 100 SoC x1 (14 AI cores)",
+      "kind": "Accelerator",
+      "year": 2020,
+      "units": {
+        "count": 14,
+        "label": "AI core"
+      },
+      "clock_mhz": null,
+      "memory": {
+        "capacity_gb": [
+          16
+        ],
+        "type": "LPDDR4x",
+        "bus_bits": 256,
+        "bandwidth_gbs": 137,
+        "shared": false
+      },
+      "power_w": 75,
+      "peaks": {
+        "fp32": {
+          "v": null,
+          "s": "unknown"
+        },
+        "tf32": {
+          "v": null,
+          "s": "unknown"
+        },
+        "bf16": {
+          "v": null,
+          "s": "unknown"
+        },
+        "fp16": {
+          "v": 175,
+          "s": "native"
+        },
+        "fp16_acc16": {
+          "v": 175,
+          "s": "native"
+        },
+        "fp8": {
+          "v": null,
+          "s": "unknown"
+        },
+        "fp8_acc16": {
+          "v": null,
+          "s": "unknown"
+        },
+        "int8": {
+          "v": 350,
+          "s": "native"
+        },
+        "fp6": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "fp4": {
+          "v": null,
+          "s": "unknown"
+        },
+        "int4": {
+          "v": null,
+          "s": "unknown"
+        }
+      },
+      "sparsity_2x": [],
+      "confidence": "official",
+      "notes_zh": "取产品页“最高”峰值；Qualcomm Cloud AI SDK 硬件表对该型号给出更低值（INT8 325 TOPS / FP16 110 TFLOPS）。片上 SRAM 126 MB；MXFP6 仅为权重压缩格式，运算仍为 FP16。",
+      "notes_en": "Product-page 'up to' peaks; Qualcomm's Cloud AI SDK table lists lower figures for this SKU (INT8 325 TOPS, FP16 110 TFLOPS). 126 MB on-die SRAM; MXFP6 is weight storage only, math runs in FP16.",
+      "sources": [
+        {
+          "label": "Qualcomm Cloud AI 100 product page (SKU spec table)",
+          "url": "https://www.qualcomm.com/data-center/products/cloud-ai-100-ultra"
+        },
+        {
+          "label": "Qualcomm Cloud AI SDK docs: Architecture (SKU table)",
+          "url": "https://docs.qualcomm.com/doc/80-99100-3/topic/index_Architecture.html"
+        },
+        {
+          "label": "Qualcomm Cloud AI SDK docs: operator and datatype support",
+          "url": "https://docs.qualcomm.com/doc/80-99100-3/topic/index_Operator-and-Datatype-support.html"
+        },
+        {
+          "label": "Lenovo Press: ThinkSystem Qualcomm Cloud AI 100 (LPDDR4x 2133 MHz, 136.5 GB/s)",
+          "url": "https://lenovopress.lenovo.com/lp1772-thinksystem-qualcomm-cloud-ai-100"
+        }
+      ]
+    },
+    {
+      "id": "qualcomm-cloud-ai-100-pro",
+      "name": "Cloud AI 100 Pro",
+      "short": "AI 100 Pro",
+      "line": "Qualcomm",
+      "generation": "Cloud AI 100",
+      "arch": "qc-cloud-ai-100",
+      "chip": "Cloud AI 100 SoC x1 (16 AI cores)",
+      "kind": "Accelerator",
+      "year": 2020,
+      "units": {
+        "count": 16,
+        "label": "AI core"
+      },
+      "clock_mhz": null,
+      "memory": {
+        "capacity_gb": [
+          32
+        ],
+        "type": "LPDDR4x",
+        "bus_bits": 256,
+        "bandwidth_gbs": 137,
+        "shared": false
+      },
+      "power_w": 75,
+      "peaks": {
+        "fp32": {
+          "v": null,
+          "s": "unknown"
+        },
+        "tf32": {
+          "v": null,
+          "s": "unknown"
+        },
+        "bf16": {
+          "v": null,
+          "s": "unknown"
+        },
+        "fp16": {
+          "v": 200,
+          "s": "native"
+        },
+        "fp16_acc16": {
+          "v": 200,
+          "s": "native"
+        },
+        "fp8": {
+          "v": null,
+          "s": "unknown"
+        },
+        "fp8_acc16": {
+          "v": null,
+          "s": "unknown"
+        },
+        "int8": {
+          "v": 400,
+          "s": "native"
+        },
+        "fp6": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "fp4": {
+          "v": null,
+          "s": "unknown"
+        },
+        "int4": {
+          "v": null,
+          "s": "unknown"
+        }
+      },
+      "sparsity_2x": [],
+      "confidence": "official",
+      "notes_zh": "取产品页“最高”峰值；SDK 硬件表给出 INT8 375 TOPS / FP16 125 TFLOPS。片上 SRAM 144 MB，75 W 半高半长卡。",
+      "notes_en": "Product-page 'up to' peaks; the SDK table lists INT8 375 TOPS and FP16 125 TFLOPS. 144 MB on-die SRAM, 75 W HHHL card.",
+      "sources": [
+        {
+          "label": "Qualcomm Cloud AI 100 product page (SKU spec table)",
+          "url": "https://www.qualcomm.com/data-center/products/cloud-ai-100-ultra"
+        },
+        {
+          "label": "Qualcomm Cloud AI SDK docs: Architecture (SKU table)",
+          "url": "https://docs.qualcomm.com/doc/80-99100-3/topic/index_Architecture.html"
+        },
+        {
+          "label": "Qualcomm Cloud AI SDK docs: operator and datatype support",
+          "url": "https://docs.qualcomm.com/doc/80-99100-3/topic/index_Operator-and-Datatype-support.html"
+        }
+      ]
+    },
+    {
+      "id": "qualcomm-cloud-ai-100-ultra",
+      "name": "Cloud AI 100 Ultra",
+      "short": "AI 100 Ultra",
+      "line": "Qualcomm",
+      "generation": "Cloud AI 100",
+      "arch": "qc-cloud-ai-100",
+      "chip": "Cloud AI 100 SoC x4 (16 AI cores each)",
+      "kind": "Accelerator",
+      "year": 2023,
+      "units": {
+        "count": 64,
+        "label": "AI core"
+      },
+      "clock_mhz": null,
+      "memory": {
+        "capacity_gb": [
+          128
+        ],
+        "type": "LPDDR4x",
+        "bus_bits": 1024,
+        "bandwidth_gbs": 548,
+        "shared": false
+      },
+      "power_w": 150,
+      "peaks": {
+        "fp32": {
+          "v": null,
+          "s": "unknown"
+        },
+        "tf32": {
+          "v": null,
+          "s": "unknown"
+        },
+        "bf16": {
+          "v": null,
+          "s": "unknown"
+        },
+        "fp16": {
+          "v": 288,
+          "s": "native"
+        },
+        "fp16_acc16": {
+          "v": 288,
+          "s": "native"
+        },
+        "fp8": {
+          "v": null,
+          "s": "unknown"
+        },
+        "fp8_acc16": {
+          "v": null,
+          "s": "unknown"
+        },
+        "int8": {
+          "v": 870,
+          "s": "native"
+        },
+        "fp6": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "fp4": {
+          "v": null,
+          "s": "unknown"
+        },
+        "int4": {
+          "v": null,
+          "s": "unknown"
+        }
+      },
+      "sparsity_2x": [],
+      "confidence": "official",
+      "notes_zh": "单卡 4 颗 SoC、64 个 AI 核、576 MB SRAM；SDK 表 FP16 为 290 TFLOPS。FP8/INT4 经软件以权重格式支持，未公布速率。",
+      "notes_en": "Four SoCs on one card (64 AI cores, 576 MB SRAM); the SDK table gives FP16 290 TFLOPS. FP8/INT4 supported via software weight paths, no published rate.",
+      "sources": [
+        {
+          "label": "Qualcomm Cloud AI 100 product page (SKU spec table)",
+          "url": "https://www.qualcomm.com/data-center/products/cloud-ai-100-ultra"
+        },
+        {
+          "label": "Qualcomm Cloud AI 100 Ultra product brief",
+          "url": "https://www.qualcomm.com/content/dam/qcomm-martech/dm-assets/documents/Prod-Brief-QCOM-Cloud-AI-100-Ultra.pdf"
+        },
+        {
+          "label": "Qualcomm Cloud AI SDK docs: Architecture (SKU table)",
+          "url": "https://docs.qualcomm.com/doc/80-99100-3/topic/index_Architecture.html"
+        },
+        {
+          "label": "Qualcomm Cloud AI SDK docs: operator and datatype support",
+          "url": "https://docs.qualcomm.com/doc/80-99100-3/topic/index_Operator-and-Datatype-support.html"
+        }
+      ]
+    },
+    {
+      "id": "groq-groqcard",
+      "name": "GroqCard",
+      "short": "GroqCard",
+      "line": "Groq",
+      "generation": "GroqChip (TSP)",
+      "arch": "groq-tsp",
+      "chip": "GroqChip x1",
+      "kind": "Accelerator",
+      "year": 2020,
+      "units": null,
+      "clock_mhz": 900,
+      "memory": {
+        "capacity_gb": [
+          0.23
+        ],
+        "type": "SRAM",
+        "bus_bits": null,
+        "bandwidth_gbs": 80000,
+        "shared": false
+      },
+      "power_w": 275,
+      "peaks": {
+        "fp32": {
+          "v": null,
+          "s": "unknown"
+        },
+        "tf32": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "bf16": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "fp16": {
+          "v": 188,
+          "s": "native"
+        },
+        "fp16_acc16": {
+          "v": 188,
+          "s": "native"
+        },
+        "fp8": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "fp8_acc16": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "int8": {
+          "v": 750,
+          "s": "native"
+        },
+        "fp6": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "fp4": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "int4": {
+          "v": null,
+          "s": "unsupported"
+        }
+      },
+      "sparsity_2x": [],
+      "confidence": "official",
+      "notes_zh": "无 DRAM：片上 SRAM 230 MB，带宽取片上 SRAM 的 80 TB/s。功耗取 TDP 275 W（最大 375 W，典型 240 W）；数制仅 INT8/INT16/INT32/FP16/FP32。",
+      "notes_en": "No DRAM: 230 MB on-die SRAM, bandwidth is the 80 TB/s on-chip SRAM figure. Power is TDP 275 W (max 375, typical 240); numerics limited to INT8/16/32, FP16, FP32.",
+      "sources": [
+        {
+          "label": "Groq GroqCard Accelerator product spec sheet v1.5",
+          "url": "https://cdn.sanity.io/files/chol0sk5/production/ec9c0e1b3f1e07f7389df879af71529abd66d662.pdf"
+        }
+      ]
+    },
+    {
+      "id": "furiosa-rngd",
+      "name": "RNGD",
+      "short": "RNGD",
+      "line": "FuriosaAI",
+      "generation": "RNGD (TCP)",
+      "arch": "furiosa-tcp",
+      "chip": "RNGD",
+      "kind": "Accelerator",
+      "year": 2024,
+      "units": {
+        "count": 8,
+        "label": "PE"
+      },
+      "clock_mhz": 1000,
+      "memory": {
+        "capacity_gb": [
+          48
+        ],
+        "type": "HBM3",
+        "bus_bits": 2048,
+        "bandwidth_gbs": 1500,
+        "shared": false
+      },
+      "power_w": 180,
+      "peaks": {
+        "fp32": {
+          "v": null,
+          "s": "unknown"
+        },
+        "tf32": {
+          "v": null,
+          "s": "unknown"
+        },
+        "bf16": {
+          "v": 256,
+          "s": "native"
+        },
+        "fp16": {
+          "v": null,
+          "s": "unknown"
+        },
+        "fp16_acc16": {
+          "v": null,
+          "s": "unknown"
+        },
+        "fp8": {
+          "v": 512,
+          "s": "native"
+        },
+        "fp8_acc16": {
+          "v": 512,
+          "s": "native"
+        },
+        "int8": {
+          "v": 512,
+          "s": "native"
+        },
+        "fp6": {
+          "v": null,
+          "s": "unknown"
+        },
+        "fp4": {
+          "v": null,
+          "s": "unknown"
+        },
+        "int4": {
+          "v": 1024,
+          "s": "native"
+        }
+      },
+      "sparsity_2x": [],
+      "confidence": "official",
+      "notes_zh": "官方 1.0 GHz 规格：BF16 256 / FP8 512 / INT8 512 / INT4 1024；未公布 FP16 速率。256 MB 片上 SRAM，两颗 HBM3（按 HBM3 每颗 1024-bit 计位宽）。",
+      "notes_en": "Vendor spec at 1.0 GHz: BF16 256, FP8 512, INT8 512, INT4 1024; no FP16 rate published. 256 MB on-chip SRAM; two HBM3 stacks (bus counted as 2 x 1024-bit).",
+      "sources": [
+        {
+          "label": "FuriosaAI RNGD product page",
+          "url": "https://furiosa.ai/rngd"
+        },
+        {
+          "label": "FuriosaAI developer docs: RNGD overview and specifications",
+          "url": "https://developer.furiosa.ai/latest/en/overview/rngd.html"
+        }
+      ]
+    },
+    {
+      "id": "furiosa-warboy",
+      "name": "Warboy",
+      "short": "Warboy",
+      "line": "FuriosaAI",
+      "generation": "Warboy",
+      "arch": "furiosa-warboy",
+      "chip": "Warboy",
+      "kind": "Accelerator",
+      "year": 2021,
+      "units": {
+        "count": 2,
+        "label": "PE"
+      },
+      "clock_mhz": 2000,
+      "memory": {
+        "capacity_gb": [
+          16
+        ],
+        "type": "LPDDR4X",
+        "bus_bits": null,
+        "bandwidth_gbs": 66,
+        "shared": false
+      },
+      "power_w": 60,
+      "peaks": {
+        "fp32": {
+          "v": null,
+          "s": "unknown"
+        },
+        "tf32": {
+          "v": null,
+          "s": "unknown"
+        },
+        "bf16": {
+          "v": null,
+          "s": "unknown"
+        },
+        "fp16": {
+          "v": null,
+          "s": "unknown"
+        },
+        "fp16_acc16": {
+          "v": null,
+          "s": "unknown"
+        },
+        "fp8": {
+          "v": null,
+          "s": "unknown"
+        },
+        "fp8_acc16": {
+          "v": null,
+          "s": "unknown"
+        },
+        "int8": {
+          "v": 64,
+          "s": "native"
+        },
+        "fp6": {
+          "v": null,
+          "s": "unknown"
+        },
+        "fp4": {
+          "v": null,
+          "s": "unknown"
+        },
+        "int4": {
+          "v": null,
+          "s": "unknown"
+        }
+      },
+      "sparsity_2x": [],
+      "confidence": "official",
+      "notes_zh": "INT8 视觉 NPU（模型经训练后量化）；TDP 可配置 40–60 W，取 60 W。32 MB SRAM，LPDDR4X-4266，66 GB/s，内存最大 32 GB。",
+      "notes_en": "INT8 vision NPU (models post-training quantized); TDP configurable 40-60 W, 60 W used. 32 MB SRAM, LPDDR4X-4266 at 66 GB/s, up to 32 GB.",
+      "sources": [
+        {
+          "label": "FuriosaAI docs: Warboy hardware specification",
+          "url": "https://furiosa-ai.github.io/docs/latest/en/npu/warboy.html"
+        },
+        {
+          "label": "FuriosaAI Warboy product page",
+          "url": "https://furiosa.ai/warboy"
+        }
+      ]
+    },
+    {
+      "id": "rebellions-atom-ca22",
+      "name": "ATOM (RBLN-CA22)",
+      "short": "ATOM",
+      "line": "Rebellions",
+      "generation": "ATOM",
+      "arch": "rbln-atom",
+      "chip": "ATOM x1",
+      "kind": "Accelerator",
+      "year": 2023,
+      "units": null,
+      "clock_mhz": null,
+      "memory": {
+        "capacity_gb": [
+          16
+        ],
+        "type": "GDDR6",
+        "bus_bits": null,
+        "bandwidth_gbs": 256,
+        "shared": false
+      },
+      "power_w": 85,
+      "peaks": {
+        "fp32": {
+          "v": null,
+          "s": "unknown"
+        },
+        "tf32": {
+          "v": null,
+          "s": "unknown"
+        },
+        "bf16": {
+          "v": null,
+          "s": "unknown"
+        },
+        "fp16": {
+          "v": 32,
+          "s": "native"
+        },
+        "fp16_acc16": {
+          "v": 32,
+          "s": "native"
+        },
+        "fp8": {
+          "v": null,
+          "s": "unknown"
+        },
+        "fp8_acc16": {
+          "v": null,
+          "s": "unknown"
+        },
+        "int8": {
+          "v": 128,
+          "s": "native"
+        },
+        "fp6": {
+          "v": null,
+          "s": "unknown"
+        },
+        "fp4": {
+          "v": null,
+          "s": "unknown"
+        },
+        "int4": {
+          "v": 256,
+          "s": "native"
+        }
+      },
+      "sparsity_2x": [],
+      "confidence": "official",
+      "notes_zh": "当前 ATOM 单芯片卡（全高全长单槽、被动散热）；85 W 为官方最大功耗。",
+      "notes_en": "Current single-chip ATOM board (FHFL single-slot, passive); 85 W is the listed max power consumption.",
+      "sources": [
+        {
+          "label": "Rebellions ATOM (RBLN-CA22) product page",
+          "url": "https://rebellions.ai/rebellions-product/rbln-ca22/"
+        }
+      ]
+    },
+    {
+      "id": "rebellions-atom-max-ca25",
+      "name": "ATOM-Max (RBLN-CA25)",
+      "short": "ATOM-Max",
+      "line": "Rebellions",
+      "generation": "ATOM",
+      "arch": "rbln-atom",
+      "chip": "ATOM x4",
+      "kind": "Accelerator",
+      "year": 2024,
+      "units": null,
+      "clock_mhz": null,
+      "memory": {
+        "capacity_gb": [
+          64
+        ],
+        "type": "GDDR6",
+        "bus_bits": null,
+        "bandwidth_gbs": 1024,
+        "shared": false
+      },
+      "power_w": 350,
+      "peaks": {
+        "fp32": {
+          "v": null,
+          "s": "unknown"
+        },
+        "tf32": {
+          "v": null,
+          "s": "unknown"
+        },
+        "bf16": {
+          "v": null,
+          "s": "unknown"
+        },
+        "fp16": {
+          "v": 128,
+          "s": "native"
+        },
+        "fp16_acc16": {
+          "v": 128,
+          "s": "native"
+        },
+        "fp8": {
+          "v": null,
+          "s": "unknown"
+        },
+        "fp8_acc16": {
+          "v": null,
+          "s": "unknown"
+        },
+        "int8": {
+          "v": 512,
+          "s": "native"
+        },
+        "fp6": {
+          "v": null,
+          "s": "unknown"
+        },
+        "fp4": {
+          "v": null,
+          "s": "unknown"
+        },
+        "int4": {
+          "v": null,
+          "s": "unknown"
+        }
+      },
+      "sparsity_2x": [],
+      "confidence": "official",
+      "notes_zh": "单卡 4 颗 ATOM（Rebellions 仅给整卡值，芯片数见 Chips and Cheese），数值为 CA22 的 4 倍；简介标 1 TB/s（4 × 256 GB/s）；未列 INT4。",
+      "notes_en": "Four ATOM chips per card (Rebellions gives card totals; chip count per Chips and Cheese), 4x the CA22 figures; brief says 1 TB/s (4 x 256 GB/s). INT4 not listed.",
+      "sources": [
+        {
+          "label": "Rebellions ATOM-Max (RBLN-CA25) product brief 2025",
+          "url": "https://rebellions.ai/wp-content/uploads/2024/11/Rebellions_ATOM-Max_CA25_Product-brief_2025.pdf"
+        },
+        {
+          "label": "Chips and Cheese: Rebellions (CA25 = 4 ATOM chips per card)",
+          "url": "https://old.chipsandcheese.com/?p=33832"
+        }
+      ]
+    },
+    {
+      "id": "rebellions-rebel100",
+      "name": "Rebel100",
+      "short": "Rebel100",
+      "line": "Rebellions",
+      "generation": "REBEL",
+      "arch": "rbln-rebel",
+      "chip": "REBEL chiplet x4 (UCIe-A)",
+      "kind": "Accelerator",
+      "year": 2026,
+      "units": {
+        "count": 4,
+        "label": "chiplet"
+      },
+      "clock_mhz": null,
+      "memory": {
+        "capacity_gb": [
+          144
+        ],
+        "type": "HBM3E",
+        "bus_bits": null,
+        "bandwidth_gbs": 4800,
+        "shared": false
+      },
+      "power_w": 600,
+      "peaks": {
+        "fp32": {
+          "v": null,
+          "s": "unknown"
+        },
+        "tf32": {
+          "v": null,
+          "s": "unknown"
+        },
+        "bf16": {
+          "v": null,
+          "s": "unknown"
+        },
+        "fp16": {
+          "v": 1024,
+          "s": "native"
+        },
+        "fp16_acc16": {
+          "v": 1024,
+          "s": "native"
+        },
+        "fp8": {
+          "v": 2048,
+          "s": "native"
+        },
+        "fp8_acc16": {
+          "v": 2048,
+          "s": "native"
+        },
+        "int8": {
+          "v": null,
+          "s": "unknown"
+        },
+        "fp6": {
+          "v": null,
+          "s": "unknown"
+        },
+        "fp4": {
+          "v": null,
+          "s": "unknown"
+        },
+        "int4": {
+          "v": null,
+          "s": "unknown"
+        }
+      },
+      "sparsity_2x": [],
+      "confidence": "official",
+      "notes_zh": "原名 REBEL-Quad，2026 年 3 月随 RebelRack/RebelPOD 推出；厂商明确标注 FP16/FP8 为稠密值。功耗为“最高 600 W”，卡上两路 PCIe Gen5 x16。",
+      "notes_en": "Formerly REBEL-Quad, launched March 2026 with RebelRack/RebelPOD; vendor marks FP16/FP8 as dense. Power is 'up to 600 W'; card has two PCIe Gen5 x16 links.",
+      "sources": [
+        {
+          "label": "Rebellions Rebel100 product page",
+          "url": "https://rebellions.ai/rebellions-product/rebel100/"
+        },
+        {
+          "label": "Rebellions Rebel100 brochure (accelerator card specifications)",
+          "url": "https://rebellions.ai/wp-content/uploads/2025/08/Web_EN_Rebel100%E2%84%A2_Brochure_Final.pdf"
+        }
+      ]
+    },
+    {
+      "id": "graphcore-c600",
+      "name": "C600 IPU-Processor PCIe Card",
+      "short": "C600",
+      "line": "Graphcore",
+      "generation": "Mk2 IPU",
+      "arch": "gc-ipu-mk2",
+      "chip": "Mk2 IPU with FP8 x1",
+      "kind": "Accelerator",
+      "year": 2022,
+      "units": {
+        "count": 1472,
+        "label": "IPU-Core"
+      },
+      "clock_mhz": null,
+      "memory": {
+        "capacity_gb": [
+          0.9
+        ],
+        "type": "SRAM",
+        "bus_bits": null,
+        "bandwidth_gbs": null,
+        "shared": false
+      },
+      "power_w": 185,
+      "peaks": {
+        "fp32": {
+          "v": 70,
+          "s": "native"
+        },
+        "tf32": {
+          "v": null,
+          "s": "unknown"
+        },
+        "bf16": {
+          "v": null,
+          "s": "unknown"
+        },
+        "fp16": {
+          "v": 140,
+          "s": "native"
+        },
+        "fp16_acc16": {
+          "v": 280,
+          "s": "native"
+        },
+        "fp8": {
+          "v": 560,
+          "s": "native"
+        },
+        "fp8_acc16": {
+          "v": 560,
+          "s": "native"
+        },
+        "int8": {
+          "v": null,
+          "s": "unknown"
+        },
+        "fp6": {
+          "v": null,
+          "s": "unknown"
+        },
+        "fp4": {
+          "v": null,
+          "s": "unknown"
+        },
+        "int4": {
+          "v": null,
+          "s": "unknown"
+        }
+      },
+      "sparsity_2x": [],
+      "confidence": "derived",
+      "notes_zh": "Graphcore 的 FP16 280 TFLOPS 为 FP16.16（FP16 累加），记入 fp16_acc16；按 AI-Float 白皮书 FP16.32 为每 tile 32 MAC、FP16.16 为 64，fp16 取一半 140。无 DRAM，900 MB 片上 SRAM，带宽未公布。",
+      "notes_en": "Graphcore's FP16 280 TFLOPS is FP16.16 (FP16 accumulate), put in fp16_acc16; per the AI-Float paper FP16.32 runs 32 vs 64 MAC/tile/clk, so fp16 = 140. No DRAM: 900 MB on-chip SRAM, bandwidth unpublished.",
+      "sources": [
+        {
+          "label": "Graphcore C600 IPU-Processor PCIe Card datasheet",
+          "url": "https://graphcore.ai/hubfs/assets/pdf/C600-IPU-Processor-PCIe-Card.pdf"
+        },
+        {
+          "label": "Graphcore C600 datasheet (variant listing FP32 70 TFLOPS)",
+          "url": "https://www.graphcore.ai/hubfs/assets/pdf/C600-IPU-Processor-PCIe-Card-FP32.pdf"
+        },
+        {
+          "label": "Graphcore AI-Float white paper (AMP MACs per tile per cycle)",
+          "url": "https://docs.graphcore.ai/projects/ai-float-white-paper/en/latest/ai-float.html"
+        }
+      ]
+    },
+    {
+      "id": "axelera-edge-130p-metis",
+      "name": "Axelera Edge 130p (Metis PCIe)",
+      "short": "Metis 130p",
+      "line": "Axelera AI",
+      "generation": "Metis",
+      "arch": "axelera-metis",
+      "chip": "Metis AIPU x1",
+      "kind": "Accelerator",
+      "year": 2024,
+      "units": {
+        "count": 4,
+        "label": "AI core"
+      },
+      "clock_mhz": null,
+      "memory": {
+        "capacity_gb": [
+          16
+        ],
+        "type": "LPDDR4x",
+        "bus_bits": null,
+        "bandwidth_gbs": null,
+        "shared": false
+      },
+      "power_w": 15,
+      "peaks": {
+        "fp32": {
+          "v": null,
+          "s": "unknown"
+        },
+        "tf32": {
+          "v": null,
+          "s": "unknown"
+        },
+        "bf16": {
+          "v": null,
+          "s": "unknown"
+        },
+        "fp16": {
+          "v": null,
+          "s": "unknown"
+        },
+        "fp16_acc16": {
+          "v": null,
+          "s": "unknown"
+        },
+        "fp8": {
+          "v": null,
+          "s": "unknown"
+        },
+        "fp8_acc16": {
+          "v": null,
+          "s": "unknown"
+        },
+        "int8": {
+          "v": 214,
+          "s": "native"
+        },
+        "fp6": {
+          "v": null,
+          "s": "unknown"
+        },
+        "fp4": {
+          "v": null,
+          "s": "unknown"
+        },
+        "int4": {
+          "v": null,
+          "s": "unknown"
+        }
+      },
+      "sparsity_2x": [],
+      "confidence": "official",
+      "notes_zh": "原 Metis PCIe 卡，现名 Edge 130p；214 TOPS INT8 峰值。未公布 TDP，15 W 为官方 8–15 W 典型应用功耗上限；内存“最高 16 GB”，带宽未公布。",
+      "notes_en": "Formerly the Metis PCIe card, now Edge 130p; 214 TOPS INT8 peak. No TDP published: 15 W is the top of the 8-15 W typical application power; memory up to 16 GB, bandwidth unpublished.",
+      "sources": [
+        {
+          "label": "Axelera Edge 130p (Metis PCIe) brochure",
+          "url": "https://axelera.ai/hubfs/Product%20Brochure/Axelera%20Edge%20130p.pdf"
+        },
+        {
+          "label": "Axelera Edge PCIe cards product page",
+          "url": "https://axelera.ai/axelera-products/edge"
+        }
+      ]
+    },
+    {
+      "id": "axelera-edge-232p-europa",
+      "name": "Axelera Edge 232p (Europa PCIe)",
+      "short": "Europa 232p",
+      "line": "Axelera AI",
+      "generation": "Europa",
+      "arch": "axelera-europa",
+      "chip": "Europa AIPU x1",
+      "kind": "Accelerator",
+      "year": 2026,
+      "units": {
+        "count": 8,
+        "label": "AI core"
+      },
+      "clock_mhz": null,
+      "memory": {
+        "capacity_gb": [
+          32,
+          64
+        ],
+        "type": "LPDDR5",
+        "bus_bits": null,
+        "bandwidth_gbs": 200,
+        "shared": false
+      },
+      "power_w": 45,
+      "peaks": {
+        "fp32": {
+          "v": null,
+          "s": "unknown"
+        },
+        "tf32": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "bf16": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "fp16": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "fp16_acc16": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "fp8": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "fp8_acc16": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "int8": {
+          "v": 629,
+          "s": "native"
+        },
+        "fp6": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "fp4": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "int4": {
+          "v": null,
+          "s": "unknown"
+        }
+      },
+      "sparsity_2x": [],
+      "confidence": "official",
+      "notes_zh": "2026 年 9 月上市；精度仅 INT4/INT8/INT16，INT4 速率未公布。45 W/卡（典型 30–40 W），128 MB L2 SRAM。",
+      "notes_en": "Launched Sept 2026; precision is INT4/INT8/INT16 only, INT4 rate unpublished. 45 W per card (30-40 W typical), 128 MB L2 SRAM.",
+      "sources": [
+        {
+          "label": "Axelera Edge 232p (Europa PCIe) brochure",
+          "url": "https://axelera.ai/hubfs/Product%20Brochure/Axelera%20Edge%20232p.pdf"
+        },
+        {
+          "label": "Axelera Europa AIPU page",
+          "url": "https://axelera.ai/ai-accelerators/aipu/europa"
+        },
+        {
+          "label": "Axelera Edge PCIe cards product page",
+          "url": "https://axelera.ai/axelera-products/edge"
+        }
+      ]
+    },
+    {
+      "id": "hailo-8-m2",
+      "name": "Hailo-8 M.2 Module",
+      "short": "Hailo-8",
+      "line": "Hailo",
+      "generation": "Hailo-8",
+      "arch": "hailo-8",
+      "chip": "Hailo-8",
+      "kind": "Accelerator",
+      "year": 2020,
+      "units": null,
+      "clock_mhz": null,
+      "memory": {
+        "capacity_gb": [],
+        "type": "SRAM",
+        "bus_bits": null,
+        "bandwidth_gbs": null,
+        "shared": false
+      },
+      "power_w": 2.5,
+      "peaks": {
+        "fp32": {
+          "v": null,
+          "s": "unknown"
+        },
+        "tf32": {
+          "v": null,
+          "s": "unknown"
+        },
+        "bf16": {
+          "v": null,
+          "s": "unknown"
+        },
+        "fp16": {
+          "v": null,
+          "s": "unknown"
+        },
+        "fp16_acc16": {
+          "v": null,
+          "s": "unknown"
+        },
+        "fp8": {
+          "v": null,
+          "s": "unknown"
+        },
+        "fp8_acc16": {
+          "v": null,
+          "s": "unknown"
+        },
+        "int8": {
+          "v": 26,
+          "s": "native"
+        },
+        "fp6": {
+          "v": null,
+          "s": "unknown"
+        },
+        "fp4": {
+          "v": null,
+          "s": "unknown"
+        },
+        "int4": {
+          "v": null,
+          "s": "unknown"
+        }
+      },
+      "sparsity_2x": [],
+      "confidence": "official",
+      "notes_zh": "26 TOPS（INT8）M.2 模块；无外部内存，权重存于片上存储（容量未公布）。Hailo 仅给典型功耗 2.5 W。",
+      "notes_en": "26 TOPS (INT8) on an M.2 module; no external memory, weights stay on-chip (size unpublished). Hailo gives only a 2.5 W typical power.",
+      "sources": [
+        {
+          "label": "Hailo-8 M.2 AI Acceleration Module page",
+          "url": "https://hailo.ai/products/ai-accelerators/hailo-8-m2-ai-acceleration-module/"
+        },
+        {
+          "label": "Hailo-8 AI accelerator page (26 TOPS, 2.5 W typical)",
+          "url": "https://hailo.ai/products/ai-accelerators/hailo-8-ai-accelerator/"
+        }
+      ]
+    },
+    {
+      "id": "hailo-10h-m2",
+      "name": "Hailo-10H M.2 Module",
+      "short": "Hailo-10H",
+      "line": "Hailo",
+      "generation": "Hailo-10",
+      "arch": "hailo-10",
+      "chip": "Hailo-10H",
+      "kind": "Accelerator",
+      "year": 2025,
+      "units": null,
+      "clock_mhz": null,
+      "memory": {
+        "capacity_gb": [
+          4,
+          8
+        ],
+        "type": "LPDDR4/4X",
+        "bus_bits": null,
+        "bandwidth_gbs": null,
+        "shared": false
+      },
+      "power_w": 2.5,
+      "peaks": {
+        "fp32": {
+          "v": null,
+          "s": "unknown"
+        },
+        "tf32": {
+          "v": null,
+          "s": "unknown"
+        },
+        "bf16": {
+          "v": null,
+          "s": "unknown"
+        },
+        "fp16": {
+          "v": null,
+          "s": "unknown"
+        },
+        "fp16_acc16": {
+          "v": null,
+          "s": "unknown"
+        },
+        "fp8": {
+          "v": null,
+          "s": "unknown"
+        },
+        "fp8_acc16": {
+          "v": null,
+          "s": "unknown"
+        },
+        "int8": {
+          "v": 20,
+          "s": "native"
+        },
+        "fp6": {
+          "v": null,
+          "s": "unknown"
+        },
+        "fp4": {
+          "v": null,
+          "s": "unknown"
+        },
+        "int4": {
+          "v": 40,
+          "s": "native"
+        }
+      },
+      "sparsity_2x": [],
+      "confidence": "official",
+      "notes_zh": "40 TOPS INT4 / 20 TOPS INT8，模块载 4 或 8 GB LPDDR4/4X，带宽未公布；仅有典型功耗 2.5 W。",
+      "notes_en": "40 TOPS INT4 / 20 TOPS INT8 with 4 or 8 GB on-module LPDDR4/4X, bandwidth unpublished; only a 2.5 W typical power is given.",
+      "sources": [
+        {
+          "label": "Hailo-10H M.2 AI Acceleration Module page",
+          "url": "https://hailo.ai/products/ai-accelerators/hailo-10h-m-2-ai-acceleration-module/"
+        },
+        {
+          "label": "Hailo-10H AI accelerator page",
+          "url": "https://hailo.ai/products/ai-accelerators/hailo-10h-ai-accelerator/"
+        }
+      ]
+    },
+    {
+      "id": "d-matrix-corsair",
+      "name": "Corsair",
+      "short": "Corsair",
+      "line": "d-Matrix",
+      "generation": "Corsair (DIMC)",
+      "arch": "dmx-corsair",
+      "chip": "Corsair package x2 (8 chiplets)",
+      "kind": "Accelerator",
+      "year": 2024,
+      "units": {
+        "count": 2048,
+        "label": "DIMC core"
+      },
+      "clock_mhz": null,
+      "memory": {
+        "capacity_gb": [
+          256
+        ],
+        "type": "LPDDR5",
+        "bus_bits": null,
+        "bandwidth_gbs": 400,
+        "shared": false
+      },
+      "power_w": 600,
+      "peaks": {
+        "fp32": {
+          "v": null,
+          "s": "unknown"
+        },
+        "tf32": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "bf16": {
+          "v": null,
+          "s": "unknown"
+        },
+        "fp16": {
+          "v": null,
+          "s": "unknown"
+        },
+        "fp16_acc16": {
+          "v": null,
+          "s": "unknown"
+        },
+        "fp8": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "fp8_acc16": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "int8": {
+          "v": 2400,
+          "s": "native"
+        },
+        "fp6": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "fp4": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "int4": {
+          "v": 9600,
+          "s": "native"
+        }
+      },
+      "sparsity_2x": [],
+      "confidence": "official",
+      "notes_zh": "数值为 MX 块整数格式（稠密）：MXINT8 2400 记入 int8，MXINT4 9600 记入 int4，MXINT16 600 未映射。带宽取 256 GB LPDDR5 的 400 GB/s；2 GB 片上 SRAM 另有 150 TB/s。",
+      "notes_en": "Dense MX block-integer figures: MXINT8 2400 to int8, MXINT4 9600 to int4; MXINT16 600 not mapped. Bandwidth is the 256 GB LPDDR5 (400 GB/s); 2 GB on-chip SRAM adds 150 TB/s.",
+      "sources": [
+        {
+          "label": "d-Matrix Corsair product brief (Table 1)",
+          "url": "https://d-matrix.ai/pdf/d-Matrix-Corsair-Product-Brief-FINAL.pdf"
+        },
+        {
+          "label": "d-Matrix Corsair technical white paper (MXINT formats, LPDDR5)",
+          "url": "https://d-matrix.ai/pdf/d-Matrix-WhitePaper-Technical-FINAL.pdf"
+        }
+      ]
+    }
+  ]
+}

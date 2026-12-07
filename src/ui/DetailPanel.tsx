@@ -53,7 +53,7 @@ export function DetailPanel() {
       <header>
         <div>
           <div className="eyebrow mono">
-            {p.vendor} · {p.line} · {p.generation} · {p.year}
+            {t.vendorName[p.vendor] ?? p.vendor} · {p.line} · {p.generation} · {p.year}
           </div>
           <h2>{p.name}</h2>
           <div className="sub">

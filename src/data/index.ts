@@ -2,6 +2,8 @@ import nvidia from '../../data/nvidia.json'
 import amd from '../../data/amd.json'
 import intel from '../../data/intel.json'
 import apple from '../../data/apple.json'
+import china from '../../data/china.json'
+import others from '../../data/others.json'
 import meta from '../../data/meta.json'
 import type {
   AtlasProduct,
@@ -14,13 +16,15 @@ import type {
   VendorId,
 } from './types'
 
-export const VENDORS: VendorId[] = ['NVIDIA', 'AMD', 'Intel', 'Apple']
+export const VENDORS: VendorId[] = ['NVIDIA', 'AMD', 'Intel', 'Apple', 'China', 'Others']
 
 export const VENDOR_COLOR: Record<VendorId, string> = {
   NVIDIA: '#76b900',
   AMD: '#ff4141',
   Intel: '#3d9cff',
   Apple: '#cfd6e0',
+  China: '#2ed3b7',
+  Others: '#a78bfa',
 }
 
 export const DATA_AS_OF: string = meta.asOf
@@ -30,6 +34,8 @@ const files: Record<VendorId, VendorFile> = {
   AMD: amd as unknown as VendorFile,
   Intel: intel as unknown as VendorFile,
   Apple: apple as unknown as VendorFile,
+  China: china as unknown as VendorFile,
+  Others: others as unknown as VendorFile,
 }
 
 export const PRODUCTS: AtlasProduct[] = VENDORS.flatMap((vendor) => {
