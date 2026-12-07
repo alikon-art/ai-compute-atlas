@@ -533,8 +533,8 @@
       "power_w": null,
       "peaks": {
         "fp32": {
-          "v": 98.8,
-          "s": "native"
+          "v": null,
+          "s": "unknown"
         },
         "tf32": {
           "v": null,
@@ -579,8 +579,8 @@
       },
       "sparsity_2x": [],
       "confidence": "official",
-      "notes_zh": "取 Atlas 800T A2 高配（8 卡 3.0P FP16/6.0P INT8/0.79P FP32）÷8，即常引的 ~376T 档；低配为 2.5P→313T。FP32 约为 FP16 的 1/4，应为 Cube 速率；BF16 支持但华为未列速率；单卡功耗未公布",
-      "notes_en": "Atlas 800T A2 higher config (8 NPUs: 3.0 PF FP16, 6.0 POPS INT8, 0.79 PF FP32) divided by 8, i.e. the commonly cited ~376 TFLOPS SKU; the lower config is 2.5 PF = 313 TFLOPS/NPU. FP32 is ~1/4 FP16, so a Cube rate. BF16 supported but not listed; per-NPU power unpublished",
+      "notes_zh": "取 Atlas 800T A2 高配（8 卡 3.0P FP16/6.0P INT8/0.79P FP32）÷8，即常引的 ~376T 档；低配为 2.5P→313T。整机 FP32 折合每卡 98.8 TFLOPS，约为 FP16 的 1/4，应为 Cube（矩阵单元）速率，向量单元 FP32 未公布；BF16 支持但华为未列速率；单卡功耗未公布",
+      "notes_en": "Atlas 800T A2 higher config (8 NPUs: 3.0 PF FP16, 6.0 POPS INT8, 0.79 PF FP32) divided by 8, i.e. the commonly cited ~376 TFLOPS SKU; the lower config is 2.5 PF = 313 TFLOPS/NPU. FP32 works out to 98.8 TFLOPS per NPU, ~1/4 of FP16, so a Cube (matrix unit) rate; the vector FP32 rate is unpublished. BF16 supported but not listed; per-NPU power unpublished",
       "sources": [
         {
           "label": "Ascend community: Atlas 800T A2 server specifications",
@@ -929,8 +929,8 @@
       },
       "sparsity_2x": [],
       "confidence": "official",
-      "notes_zh": "寒武纪官网规格；INT16 128 TOPS；INT4 支持但速率未公布；FP32 未说明是否走矩阵单元，按惯例记为 vector",
-      "notes_en": "Cambricon spec page. INT16 128 TOPS. INT4 supported, rate unpublished. FP32 path not stated; recorded as vector by convention",
+      "notes_zh": "寒武纪官网规格；INT16 128 TOPS；INT4 支持但速率未公布；FP32 为厂商单一标称值，未说明走向量还是矩阵单元，暂按向量单元记",
+      "notes_en": "Cambricon spec page. INT16 128 TOPS. INT4 supported, rate unpublished. FP32 is the vendor's single figure with no word on which unit runs it; recorded as vector.",
       "sources": [
         {
           "label": "Cambricon MLU370-X4 product page",
@@ -1008,8 +1008,8 @@
       },
       "sparsity_2x": [],
       "confidence": "official",
-      "notes_zh": "双芯卡，但官方整卡算力与单芯 X4 相同（256 TOPS INT8），内存与编解码翻倍；MLU-Link 200GB/s",
-      "notes_en": "Dual-chip card, yet Cambricon rates the whole card at the same compute as the single-chip X4 (256 TOPS INT8); memory and codecs doubled; MLU-Link 200 GB/s",
+      "notes_zh": "双芯卡，但官方整卡算力与单芯 X4 相同（256 TOPS INT8），内存与编解码翻倍；MLU-Link 200GB/s；FP32 为厂商单一标称值，未说明走向量还是矩阵单元，暂按向量单元记",
+      "notes_en": "Dual-chip card, yet Cambricon rates the whole card at the same compute as the single-chip X4 (256 TOPS INT8); memory and codecs doubled; MLU-Link 200 GB/s. FP32 is the vendor's single figure with no word on which unit runs it; recorded as vector.",
       "sources": [
         {
           "label": "Cambricon MLU370-X8 product page",
@@ -1041,8 +1041,8 @@
       "power_w": 550,
       "peaks": {
         "fp32": {
-          "v": 256,
-          "s": "native"
+          "v": null,
+          "s": "unknown"
         },
         "tf32": {
           "v": 512,
@@ -1087,8 +1087,8 @@
       },
       "sparsity_2x": [],
       "confidence": "official",
-      "notes_zh": "Hot Chips 34 官方规格（OAM 550W）；TF32 行为壁仞 TF32+；FP16 支持但速率未公布；未标稠密/稀疏，壁仞以“A100 的 3 倍以上”对比 A100 稠密值，按稠密处理；带宽取自发布会报道",
-      "notes_en": "Biren Hot Chips 34 spec (OAM, 550 W). The TF32 row is Biren's TF32+. FP16 supported, rate unpublished. Not labelled dense/sparse; Biren's '3x A100' claim matches A100 dense, so treated as dense. Bandwidth from launch coverage",
+      "notes_zh": "Hot Chips 34 官方规格（OAM 550W）；TF32 行为壁仞 TF32+；FP16 支持但速率未公布；未标稠密/稀疏，壁仞以“A100 的 3 倍以上”对比 A100 稠密值，按稠密处理；带宽取自发布会报道；FP32 256 TFLOPS 为张量核心（矩阵单元）速率，向量单元 FP32 未公布",
+      "notes_en": "Biren Hot Chips 34 spec (OAM, 550 W). The TF32 row is Biren's TF32+. FP16 supported, rate unpublished. Not labelled dense/sparse; Biren's '3x A100' claim matches A100 dense, so treated as dense. Bandwidth from launch coverage. FP32 256 TFLOPS is a tensor-core (matrix unit) rate; the vector FP32 rate is unpublished.",
       "sources": [
         {
           "label": "Biren Hot Chips 34 presentation (BR100 spec slide)",
@@ -1128,8 +1128,8 @@
       "power_w": 300,
       "peaks": {
         "fp32": {
-          "v": 128,
-          "s": "native"
+          "v": null,
+          "s": "unknown"
         },
         "tf32": {
           "v": 256,
@@ -1174,8 +1174,8 @@
       },
       "sparsity_2x": [],
       "confidence": "estimate",
-      "notes_zh": "2022 年发布会公布的规格（经媒体转载）；后续出货的壁砺106 系列算力大幅下调（见 Biren 106B）",
-      "notes_en": "Launch specs from Aug 2022 as reported by press; the later shipping 106-series cards are rated much lower (see Biren 106B)",
+      "notes_zh": "2022 年发布会公布的规格（经媒体转载）；后续出货的壁砺106 系列算力大幅下调（见 Biren 106B）；FP32 128 TFLOPS 为张量核心（矩阵单元）速率，向量单元 FP32 未公布",
+      "notes_en": "Launch specs from Aug 2022 as reported by press; the later shipping 106-series cards are rated much lower (see Biren 106B). FP32 128 TFLOPS is a tensor-core (matrix unit) rate; the vector FP32 rate is unpublished.",
       "sources": [
         {
           "label": "Tom's Hardware: Biren BR100/BR104 launch specs",
@@ -1340,8 +1340,8 @@
       },
       "sparsity_2x": [],
       "confidence": "estimate",
-      "notes_zh": "算力为发布时公布值（经媒体转载），官网仅列 32GB HBM2 与 250W；INT16 147 TOPS",
-      "notes_en": "Compute figures are launch claims relayed by press; the vendor page lists only 32 GB HBM2 and 250 W. INT16 147 TOPS",
+      "notes_zh": "算力为发布时公布值（经媒体转载），官网仅列 32GB HBM2 与 250W；INT16 147 TOPS；FP32 为厂商单一标称值，未说明走向量还是矩阵单元，暂按向量单元记",
+      "notes_en": "Compute figures are launch claims relayed by press; the vendor page lists only 32 GB HBM2 and 250 W. INT16 147 TOPS. FP32 is the vendor's single figure with no word on which unit runs it; recorded as vector.",
       "sources": [
         {
           "label": "Iluvatar CoreX 天垓100 product page",
@@ -1423,8 +1423,8 @@
       },
       "sparsity_2x": [],
       "confidence": "estimate",
-      "notes_zh": "150W 全高卡（另有 75W/16GB 的智铠50）；算力与带宽为 2022 年 12 月发布会数值（经媒体转载），官网只列内存与功耗；BF16 未列",
-      "notes_en": "150 W full-height card (a 75 W/16 GB Zhikai 50 also exists). Compute and bandwidth are Dec 2022 launch figures relayed by press; the vendor page lists only memory and power. BF16 not listed",
+      "notes_zh": "150W 全高卡（另有 75W/16GB 的智铠50）；算力与带宽为 2022 年 12 月发布会数值（经媒体转载），官网只列内存与功耗；BF16 未列；FP32 为厂商单一标称值，未说明走向量还是矩阵单元，暂按向量单元记",
+      "notes_en": "150 W full-height card (a 75 W/16 GB Zhikai 50 also exists). Compute and bandwidth are Dec 2022 launch figures relayed by press; the vendor page lists only memory and power. BF16 not listed. FP32 is the vendor's single figure with no word on which unit runs it; recorded as vector.",
       "sources": [
         {
           "label": "Iluvatar CoreX 智铠100 product page",
@@ -1506,8 +1506,8 @@
       },
       "sparsity_2x": [],
       "confidence": "official",
-      "notes_zh": "燧原官网规格（存档）；OAM 版 T21 数值相同；芯片级宣传值为 FP32 40/TF32 160/INT8 320，卡上更低",
-      "notes_en": "Enflame spec page (archived); the T21 OAM lists the same figures. Chip-level launch claims (FP32 40 / TF32 160 / INT8 320) are higher than the card ratings",
+      "notes_zh": "燧原官网规格（存档）；OAM 版 T21 数值相同；芯片级宣传值为 FP32 40/TF32 160/INT8 320，卡上更低；FP32 为厂商单一标称值，未说明走向量还是矩阵单元，暂按向量单元记",
+      "notes_en": "Enflame spec page (archived); the T21 OAM lists the same figures. Chip-level launch claims (FP32 40 / TF32 160 / INT8 320) are higher than the card ratings. FP32 is the vendor's single figure with no word on which unit runs it; recorded as vector.",
       "sources": [
         {
           "label": "Enflame 云燧T20 product page (Wayback)",
@@ -1590,8 +1590,8 @@
       },
       "sparsity_2x": [],
       "confidence": "official",
-      "notes_zh": "昆仑芯官网规格；16GB 版 150W，R200-8F 为 32GB/160W；INT16 128 TOPS；BF16 未列",
-      "notes_en": "Kunlunxin spec page; 16 GB R200 at 150 W, R200-8F is 32 GB / 160 W. INT16 128 TOPS. BF16 not listed",
+      "notes_zh": "昆仑芯官网规格；16GB 版 150W，R200-8F 为 32GB/160W；INT16 128 TOPS；BF16 未列；FP32 为厂商单一标称值，未说明走向量还是矩阵单元，暂按向量单元记",
+      "notes_en": "Kunlunxin spec page; 16 GB R200 at 150 W, R200-8F is 32 GB / 160 W. INT16 128 TOPS. BF16 not listed. FP32 is the vendor's single figure with no word on which unit runs it; recorded as vector.",
       "sources": [
         {
           "label": "Kunlunxin R200 series product page",

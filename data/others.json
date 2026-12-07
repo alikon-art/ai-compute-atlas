@@ -1263,8 +1263,8 @@
       "power_w": 185,
       "peaks": {
         "fp32": {
-          "v": 70,
-          "s": "native"
+          "v": null,
+          "s": "unknown"
         },
         "tf32": {
           "v": null,
@@ -1309,8 +1309,8 @@
       },
       "sparsity_2x": [],
       "confidence": "derived",
-      "notes_zh": "Graphcore 的 FP16 280 TFLOPS 为 FP16.16（FP16 累加），记入 fp16_acc16；按 AI-Float 白皮书 FP16.32 为每 tile 32 MAC、FP16.16 为 64，fp16 取一半 140。无 DRAM，900 MB 片上 SRAM，带宽未公布。",
-      "notes_en": "Graphcore's FP16 280 TFLOPS is FP16.16 (FP16 accumulate), put in fp16_acc16; per the AI-Float paper FP16.32 runs 32 vs 64 MAC/tile/clk, so fp16 = 140. No DRAM: 900 MB on-chip SRAM, bandwidth unpublished.",
+      "notes_zh": "Graphcore 的 FP16 280 TFLOPS 为 FP16.16（FP16 累加），记入 fp16_acc16；按 AI-Float 白皮书 FP16.32 为每 tile 32 MAC、FP16.16 为 64，fp16 取一半 140。无 DRAM，900 MB 片上 SRAM，带宽未公布。FP32 70 TFLOPS 为 AMP（矩阵单元）的 FP32.32 速率，向量单元 FP32 未公布。",
+      "notes_en": "Graphcore's FP16 280 TFLOPS is FP16.16 (FP16 accumulate), put in fp16_acc16; per the AI-Float paper FP16.32 runs 32 vs 64 MAC/tile/clk, so fp16 = 140. No DRAM: 900 MB on-chip SRAM, bandwidth unpublished. FP32 70 TFLOPS is the AMP (matrix unit) FP32.32 rate; the vector FP32 rate is unpublished.",
       "sources": [
         {
           "label": "Graphcore C600 IPU-Processor PCIe Card datasheet",
