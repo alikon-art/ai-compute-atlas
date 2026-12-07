@@ -29,6 +29,7 @@ export function App() {
   const focusId = useAtlas((s) => s.focusId)
   const selected = useAtlas((s) => s.selected)
   const metric = useAtlas((s) => s.metric)
+  const railCollapsed = useAtlas((s) => s.railCollapsed)
   const t = useT()
 
   useEffect(() => {
@@ -39,7 +40,7 @@ export function App() {
   const showTable = mode === 'table' || !HAS_GL
 
   return (
-    <div className={`app ${focusId ? 'has-detail' : ''}`}>
+    <div className={`app ${focusId ? 'has-detail' : ''} ${railCollapsed ? 'rail-collapsed' : ''}`}>
       {HAS_GL && (
         <div className="stage-wrap" aria-hidden={showTable}>
           <Suspense fallback={<div className="stage-loading" />}>

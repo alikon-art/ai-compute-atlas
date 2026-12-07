@@ -51,6 +51,12 @@ export const IconChevron = ({ open }: { open: boolean }) => (
     <path d="M6 4l4 4-4 4" />
   </svg>
 )
+/** chevron up while the panel is open (fold it away), down while folded */
+export const IconFold = ({ open }: { open: boolean }) => (
+  <svg {...s}>
+    <path d={open ? 'M4 10l4-4 4 4' : 'M4 6l4 4 4-4'} />
+  </svg>
+)
 export const IconSearch = () => (
   <svg {...s}>
     <circle cx="7" cy="7" r="4.2" />

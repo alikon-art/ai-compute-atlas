@@ -6,6 +6,19 @@ import { useT } from './useT'
 import { IconCube, IconFront, IconInfo, IconIso, IconLink, IconMenu, IconTable, IconTop, Logo } from './icons'
 
 const METRICS: Metric[] = ['peak', 'ratio', 'perWatt', 'ridge']
+const NARROW = '(max-width: 920px)'
+
+/** the rail is a drawer on narrow screens and a docked panel otherwise */
+function useNarrow() {
+  const [narrow, setNarrow] = useState(() => window.matchMedia(NARROW).matches)
+  useEffect(() => {
+    const m = window.matchMedia(NARROW)
+    const h = () => setNarrow(m.matches)
+    m.addEventListener('change', h)
+    return () => m.removeEventListener('change', h)
+  }, [])
+  return narrow
+}
 export const REPO_URL: string = import.meta.env.VITE_REPO_URL ?? 'https://github.com/alikon-art/ai-compute-atlas'
 
 function Segmented<T extends string>({
@@ -109,6 +122,9 @@ export function TopBar({ canToggleScene }: { canToggleScene: boolean }) {
   const mode = useAtlas((s) => s.mode)
   const lang = useAtlas((s) => s.lang)
   const preset = useAtlas((s) => s.view.preset)
+  const railOpen = useAtlas((s) => s.railOpen)
+  const railCollapsed = useAtlas((s) => s.railCollapsed)
+  const narrow = useNarrow()
   const a = useAtlas.getState()
   const [info, setInfo] = useState(false)
   const [copied, setCopied] = useState(false)
@@ -122,7 +138,12 @@ export function TopBar({ canToggleScene }: { canToggleScene: boolean }) {
   return (
     <header className="topbar">
       <div className="brand">
-        <button className="icon-btn rail-toggle" aria-label={t.hardware} onClick={() => a.setRailOpen(!useAtlas.getState().railOpen)}>
+        <button
+          className="icon-btn rail-toggle"
+          aria-label={t.hardware}
+          aria-expanded={narrow ? railOpen : !railCollapsed}
+          onClick={() => (narrow ? a.setRailOpen(!railOpen) : a.setRailCollapsed(!railCollapsed))}
+        >
           <IconMenu />
         </button>
         <Logo />

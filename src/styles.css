@@ -13,6 +13,9 @@
   --sans: 'IBM Plex Sans', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif;
   --mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, monospace;
   --rail-w: 272px;
+  /* room the docked rail takes from the stage, gap included; 0 when collapsed */
+  --rail-space: calc(var(--rail-w) + 12px);
+  --slide: 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
   --detail-w: 348px;
   --top-h: 56px;
   color-scheme: dark;
@@ -140,9 +143,6 @@ a:hover {
 .brand-text span {
   font-size: 11px;
   color: var(--ink-3);
-}
-.rail-toggle {
-  display: none;
 }
 .controls {
   display: flex;
@@ -364,6 +364,21 @@ a:hover {
   flex-direction: column;
   z-index: 9;
   overflow: hidden;
+  transition:
+    transform var(--slide),
+    visibility 0s;
+}
+@media (min-width: 921px) {
+  .app.rail-collapsed {
+    --rail-space: 0px;
+  }
+  .rail-collapsed .rail {
+    transform: translateX(calc(-100% - 20px));
+    visibility: hidden;
+    transition:
+      transform var(--slide),
+      visibility 0s 0.25s;
+  }
 }
 .rail-head {
   padding: 12px 12px 8px;
@@ -579,16 +594,17 @@ a:hover {
   bottom: 12px;
   left: 50%;
   transform: translateX(-50%);
-  margin-left: calc((var(--rail-w) + 12px) / 2);
+  margin-left: calc(var(--rail-space) / 2);
+  transition: margin-left var(--slide);
   display: flex;
   align-items: center;
   gap: 10px;
   padding: 6px;
   z-index: 8;
-  max-width: calc(100vw - var(--rail-w) - 60px);
+  max-width: calc(100vw - var(--rail-space) - 48px);
 }
 .has-detail .dock {
-  margin-left: calc((var(--rail-w) - var(--detail-w)) / 2);
+  margin-left: calc((var(--rail-space) - 12px - var(--detail-w)) / 2);
 }
 .chips {
   display: flex;
@@ -896,8 +912,9 @@ a:hover {
 .table-view {
   position: absolute;
   top: calc(12px + var(--top-h) + 8px);
-  left: calc(12px + var(--rail-w) + 10px);
+  left: calc(12px + var(--rail-space));
   right: 12px;
+  transition: left var(--slide);
   bottom: 12px;
   z-index: 6;
   display: flex;
@@ -1000,28 +1017,37 @@ a:hover {
 .workload {
   position: absolute;
   top: calc(12px + var(--top-h) + 8px);
-  left: calc(12px + var(--rail-w) + 12px);
+  left: calc(12px + var(--rail-space));
+  transition: left var(--slide);
   width: 252px;
   padding: 10px 12px;
   font-size: 12px;
   z-index: 7;
 }
-.workload summary {
+.wl-head {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   gap: 8px;
-  cursor: pointer;
-  list-style: none;
   color: var(--ink-2);
 }
-.workload summary::-webkit-details-marker {
-  display: none;
-}
-.workload summary strong {
+.wl-head strong {
   margin-left: auto;
   font-size: 18px;
   font-weight: 600;
   color: #f5b14c;
+}
+.wl-fold {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  margin-right: -4px;
+  border-radius: 6px;
+  color: var(--ink-3);
+}
+.wl-fold:hover {
+  color: var(--ink);
+  background: var(--hover);
 }
 .wl-body {
   display: flex;

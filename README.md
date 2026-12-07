@@ -26,6 +26,14 @@ The *spec-sheet* toggle overlays the marketing figure (FP16 accumulate, 2:4 spar
 
 The *Unlock GeForce* toggle shows GeForce cards at the full rate of their silicon. The part a retail driver doesn't deliver is drawn as a dim segment above a bright seam.
 
+The **ridge point** view has a workload intensity calculator. Pick a model, a weight format and a batch, and it works out the FLOPs per byte of memory traffic of one inference step, drawn as a plane over the BF16 and FP16 rows. A bar above the plane means that chip is bandwidth-bound on this workload; below it, compute-bound. The models:
+
+- **Language:** Qwen3.5-9B, 27B and 35B-A3B, for decode and prefill.
+- **Image:** MOSS-Image, FLUX.2 [dev], FLUX.2 [klein] 4B, Qwen-Image-2.1 and Z-Image-Turbo.
+- **Video:** MiniMax H3, Wan2.2 A14B, Wan2.2 TI2V-5B, HunyuanVideo-1.5 and LTX-2.
+
+An image or video step runs thousands to over a hundred thousand tokens, so its intensity sits far above every chip's ridge point: these models are compute-bound.
+
 Every view is a URL, so a comparison can be shared by copying the link.
 
 ## Conventions
@@ -57,6 +65,7 @@ Every row except FP32 is a matrix-unit rate. When a chip has no matrix unit for 
 | Speed-up | Peak ÷ the same chip's FP16 (FP32-accumulate) peak. GeForce's baseline runs at half rate, so its FP32 reads 0.5×; chips with full-rate FP32 accumulate, such as the RX 9070 XT and RTX PRO 6000, read 0.25×. |
 | Power | Rated TGP / TBP / TDP, not measured. |
 | iGPU / SoC bandwidth | A typical memory configuration; real systems vary. |
+| Workload intensity | Shapes come from each model's config on Hugging Face. Weights are read once per step, whatever the batch. Every matrix multiply reads its BF16 input and writes its BF16 output once; attention reads Q, K and V and writes its output once (flash attention). Image and video models count one denoising step of the diffusion transformer, without the text encoder or VAE; models that use CFG run both passes as one batch. |
 
 Theoretical peak is not inference speed. The software stack, kernels and memory bandwidth usually set the real ceiling.
 

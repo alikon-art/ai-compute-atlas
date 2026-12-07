@@ -40,9 +40,11 @@ function measureSafe(w: number, h: number): Safe {
     if (detail) s.b = Math.min(s.b, detail.offsetTop)
   } else {
     const rail = q('.rail')
-    if (rail) s.l = rail.offsetLeft + rail.offsetWidth
+    if (rail && !q('.app.rail-collapsed')) s.l = rail.offsetLeft + rail.offsetWidth
     const wl = q('.workload')
-    if (wl) s.l = Math.max(s.l, wl.offsetLeft + wl.offsetWidth)
+    // a minimised calculator is a short bar under the top bar: keep clear of it from above, not from the side
+    if (wl && wl.classList.contains('min')) s.t = Math.max(s.t, wl.offsetTop + wl.offsetHeight)
+    else if (wl) s.l = Math.max(s.l, wl.offsetLeft + wl.offsetWidth)
     if (detail) s.r = detail.offsetLeft
   }
   if (s.r - s.l < 160) s.r = Math.min(w, s.l + 160)
@@ -111,6 +113,8 @@ function Rig({ layout }: { layout: Layout }) {
   const view = useAtlas((s) => s.view)
   const focusId = useAtlas((s) => s.focusId)
   const metric = useAtlas((s) => s.metric)
+  const railCollapsed = useAtlas((s) => s.railCollapsed)
+  const workloadMin = useAtlas((s) => s.workloadMin)
   const size = useThree((s) => s.size)
   const camera = useThree((s) => s.camera) as THREE.PerspectiveCamera
   const first = useRef(true)
@@ -149,6 +153,20 @@ function Rig({ layout }: { layout: Layout }) {
     const id = requestAnimationFrame(() => (target.current = measureSafe(size.width, size.height)))
     return () => cancelAnimationFrame(id)
   }, [focusId, metric, size.width, size.height])
+
+  // the rail and the calculator slide or fold: measure once they settle, then frame the field in the new room
+  const folded = useRef({ railCollapsed, workloadMin })
+  useEffect(() => {
+    const f = folded.current
+    if (f.railCollapsed === railCollapsed && f.workloadMin === workloadMin) return
+    folded.current = { railCollapsed, workloadMin }
+    const id = setTimeout(() => {
+      target.current = measureSafe(size.width, size.height)
+      refit()
+    }, 280)
+    return () => clearTimeout(id)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [railCollapsed, workloadMin])
 
   useFrame((_, dt) => {
     const s = safe.current

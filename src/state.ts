@@ -30,7 +30,10 @@ interface AtlasState {
   focusId: string | null
   view: { preset: ViewPreset; nonce: number }
   railOpen: boolean
+  /** desktop only: the hardware rail slid out of the way */
+  railCollapsed: boolean
   workload: WorkloadInput
+  workloadMin: boolean
   setLang: (l: Lang) => void
   toggleProduct: (id: string) => void
   setProducts: (ids: string[], on: boolean) => void
@@ -45,6 +48,8 @@ interface AtlasState {
   setFocus: (id: string | null) => void
   setView: (v: ViewPreset) => void
   setRailOpen: (v: boolean) => void
+  setRailCollapsed: (v: boolean) => void
+  setWorkloadMin: (v: boolean) => void
   setWorkload: (w: Partial<WorkloadInput>) => void
 }
 
@@ -105,7 +110,7 @@ export const useAtlas = create<AtlasState>((set) => ({
   selected: DEFAULT_SELECTION,
   precisions: DEFAULT_PRECISIONS,
   metric: 'peak',
-  scale: 'log',
+  scale: 'linear',
   marketing: false,
   unlocked: false,
   sortKey: 'brand',
@@ -113,7 +118,9 @@ export const useAtlas = create<AtlasState>((set) => ({
   focusId: null,
   view: { preset: 'iso', nonce: 0 },
   railOpen: false,
+  railCollapsed: false,
   workload: DEFAULT_WORKLOAD,
+  workloadMin: false,
   ...readHash(),
   setLang: (lang) => set({ lang }),
   toggleProduct: (id) =>
@@ -143,7 +150,7 @@ export const useAtlas = create<AtlasState>((set) => ({
         sortKey: on && s.sortKey === k ? 'brand' : s.sortKey,
       }
     }),
-  setMetric: (metric) => set({ metric, scale: metric === 'ratio' ? 'linear' : 'log' }),
+  setMetric: (metric) => set({ metric, scale: 'linear' }),
   setScale: (scale) => set({ scale }),
   setMarketing: (marketing) => set({ marketing }),
   setUnlocked: (unlocked) => set({ unlocked }),
@@ -152,6 +159,8 @@ export const useAtlas = create<AtlasState>((set) => ({
   setFocus: (focusId) => set({ focusId }),
   setView: (preset) => set((s) => ({ view: { preset, nonce: s.view.nonce + 1 } })),
   setRailOpen: (railOpen) => set({ railOpen }),
+  setRailCollapsed: (railCollapsed) => set({ railCollapsed }),
+  setWorkloadMin: (workloadMin) => set({ workloadMin }),
   setWorkload: (w) => set((s) => ({ workload: { ...s.workload, ...w } })),
 }))
 
