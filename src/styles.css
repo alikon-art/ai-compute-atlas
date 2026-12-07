@@ -1066,18 +1066,38 @@ a:hover {
 }
 
 /* ---------------- responsive ---------------- */
-@media (max-width: 1300px) {
+@media (max-width: 1460px) {
   .unit {
     display: none;
   }
 }
-@media (max-width: 1180px) {
+@media (max-width: 1340px) {
   .brand {
     min-width: 0;
   }
 }
-@media (min-width: 921px) and (max-width: 1180px) {
+@media (min-width: 921px) and (max-width: 1340px) {
   .brand-text {
+    display: none;
+  }
+  .topbar,
+  .controls {
+    gap: 8px;
+  }
+  .tools {
+    gap: 4px;
+  }
+  .seg button {
+    padding: 0 9px;
+  }
+  .switch {
+    gap: 6px;
+    padding: 0 9px 0 7px;
+  }
+}
+@media (min-width: 921px) and (max-width: 1080px) {
+  /* as on phones: drag to orbit instead of the view presets, so both toggles keep their labels */
+  .seg.icons {
     display: none;
   }
 }
