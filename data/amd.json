@@ -732,6 +732,366 @@
       ]
     },
     {
+      "id": "rx-7600-xt",
+      "name": "Radeon RX 7600 XT",
+      "short": "RX 7600 XT",
+      "line": "Radeon",
+      "generation": "RX 7000 · RDNA3",
+      "arch": "rdna3",
+      "chip": "Navi 33",
+      "kind": "dGPU",
+      "year": 2024,
+      "units": {
+        "count": 32,
+        "label": "CU"
+      },
+      "clock_mhz": 2755,
+      "memory": {
+        "capacity_gb": [
+          16
+        ],
+        "type": "GDDR6",
+        "bus_bits": 128,
+        "bandwidth_gbs": 288,
+        "shared": false
+      },
+      "power_w": 190,
+      "peaks": {
+        "fp32": {
+          "v": 22.6,
+          "s": "vector"
+        },
+        "tf32": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "bf16": {
+          "v": 45.1,
+          "s": "native"
+        },
+        "fp16": {
+          "v": 45.1,
+          "s": "native"
+        },
+        "fp16_acc16": {
+          "v": 45.1,
+          "s": "native"
+        },
+        "fp8": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "fp8_acc16": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "int8": {
+          "v": 45.1,
+          "s": "native"
+        },
+        "fp6": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "fp4": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "int4": {
+          "v": 90.3,
+          "s": "native"
+        }
+      },
+      "sparsity_2x": [],
+      "confidence": "official",
+      "notes_zh": "按 AMD 规格页的 2755 MHz 加速频率与 RDNA3 每 CU 速率计算，FP32（含双发射）、FP16 矩阵、INT8、INT4 与规格页一致（规格页取整）；BF16 依 GPUOpen 与 FP16 同速；显存 18 Gbps",
+      "notes_en": "AMD spec @2755 MHz boost x RDNA3 per-CU rates; FP32 (dual-issue), FP16 matrix, INT8 and INT4 match the spec page (rounded there); BF16 = FP16 rate per GPUOpen; 18 Gbps memory",
+      "sources": [
+        {
+          "label": "AMD Radeon RX 7600 XT product specifications",
+          "url": "https://www.amd.com/en/products/graphics/desktops/radeon/7000-series/amd-radeon-rx-7600-xt.html"
+        },
+        {
+          "label": "AMD GPUOpen: How to accelerate AI applications on RDNA 3 using WMMA (FLOPS/clock/CU table)",
+          "url": "https://gpuopen.com/learn/wmma_on_rdna3/"
+        },
+        {
+          "label": "AMD ROCm docs: Data types and precision support",
+          "url": "https://rocm.docs.amd.com/en/latest/reference/precision-support.html"
+        }
+      ]
+    },
+    {
+      "id": "rx-7800-xt",
+      "name": "Radeon RX 7800 XT",
+      "short": "RX 7800 XT",
+      "line": "Radeon",
+      "generation": "RX 7000 · RDNA3",
+      "arch": "rdna3",
+      "chip": "Navi 32",
+      "kind": "dGPU",
+      "year": 2023,
+      "units": {
+        "count": 60,
+        "label": "CU"
+      },
+      "clock_mhz": 2430,
+      "memory": {
+        "capacity_gb": [
+          16
+        ],
+        "type": "GDDR6",
+        "bus_bits": 256,
+        "bandwidth_gbs": 624,
+        "shared": false
+      },
+      "power_w": 263,
+      "peaks": {
+        "fp32": {
+          "v": 37.3,
+          "s": "vector"
+        },
+        "tf32": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "bf16": {
+          "v": 74.6,
+          "s": "native"
+        },
+        "fp16": {
+          "v": 74.6,
+          "s": "native"
+        },
+        "fp16_acc16": {
+          "v": 74.6,
+          "s": "native"
+        },
+        "fp8": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "fp8_acc16": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "int8": {
+          "v": 74.6,
+          "s": "native"
+        },
+        "fp6": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "fp4": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "int4": {
+          "v": 149.3,
+          "s": "native"
+        }
+      },
+      "sparsity_2x": [],
+      "confidence": "official",
+      "notes_zh": "按 AMD 规格页的 2430 MHz 加速频率与 RDNA3 每 CU 速率计算，FP32（含双发射）、FP16 矩阵、INT8、INT4 与规格页一致（规格页取整）；BF16 依 GPUOpen 与 FP16 同速；显存 19.5 Gbps",
+      "notes_en": "AMD spec @2430 MHz boost x RDNA3 per-CU rates; FP32 (dual-issue), FP16 matrix, INT8 and INT4 match the spec page (rounded there); BF16 = FP16 rate per GPUOpen; 19.5 Gbps memory",
+      "sources": [
+        {
+          "label": "AMD Radeon RX 7800 XT product specifications",
+          "url": "https://www.amd.com/en/products/graphics/desktops/radeon/7000-series/amd-radeon-rx-7800-xt.html"
+        },
+        {
+          "label": "AMD GPUOpen: How to accelerate AI applications on RDNA 3 using WMMA (FLOPS/clock/CU table)",
+          "url": "https://gpuopen.com/learn/wmma_on_rdna3/"
+        },
+        {
+          "label": "AMD ROCm docs: Data types and precision support",
+          "url": "https://rocm.docs.amd.com/en/latest/reference/precision-support.html"
+        }
+      ]
+    },
+    {
+      "id": "rx-7900-gre",
+      "name": "Radeon RX 7900 GRE",
+      "short": "RX 7900 GRE",
+      "line": "Radeon",
+      "generation": "RX 7000 · RDNA3",
+      "arch": "rdna3",
+      "chip": "Navi 31",
+      "kind": "dGPU",
+      "year": 2023,
+      "units": {
+        "count": 80,
+        "label": "CU"
+      },
+      "clock_mhz": 2245,
+      "memory": {
+        "capacity_gb": [
+          16
+        ],
+        "type": "GDDR6",
+        "bus_bits": 256,
+        "bandwidth_gbs": 576,
+        "shared": false
+      },
+      "power_w": 260,
+      "peaks": {
+        "fp32": {
+          "v": 46.0,
+          "s": "vector"
+        },
+        "tf32": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "bf16": {
+          "v": 92.0,
+          "s": "native"
+        },
+        "fp16": {
+          "v": 92.0,
+          "s": "native"
+        },
+        "fp16_acc16": {
+          "v": 92.0,
+          "s": "native"
+        },
+        "fp8": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "fp8_acc16": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "int8": {
+          "v": 92.0,
+          "s": "native"
+        },
+        "fp6": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "fp4": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "int4": {
+          "v": 183.9,
+          "s": "native"
+        }
+      },
+      "sparsity_2x": [],
+      "confidence": "official",
+      "notes_zh": "按 AMD 规格页的 2245 MHz 加速频率与 RDNA3 每 CU 速率计算，FP32（含双发射）、FP16 矩阵、INT8、INT4 与规格页一致（规格页取整）；BF16 依 GPUOpen 与 FP16 同速；显存 18 Gbps",
+      "notes_en": "AMD spec @2245 MHz boost x RDNA3 per-CU rates; FP32 (dual-issue), FP16 matrix, INT8 and INT4 match the spec page (rounded there); BF16 = FP16 rate per GPUOpen; 18 Gbps memory",
+      "sources": [
+        {
+          "label": "AMD Radeon RX 7900 GRE product specifications",
+          "url": "https://www.amd.com/en/products/graphics/desktops/radeon/7000-series/amd-radeon-rx-7900-gre.html"
+        },
+        {
+          "label": "AMD GPUOpen: How to accelerate AI applications on RDNA 3 using WMMA (FLOPS/clock/CU table)",
+          "url": "https://gpuopen.com/learn/wmma_on_rdna3/"
+        },
+        {
+          "label": "AMD ROCm docs: Data types and precision support",
+          "url": "https://rocm.docs.amd.com/en/latest/reference/precision-support.html"
+        }
+      ]
+    },
+    {
+      "id": "rx-7900-xt",
+      "name": "Radeon RX 7900 XT",
+      "short": "RX 7900 XT",
+      "line": "Radeon",
+      "generation": "RX 7000 · RDNA3",
+      "arch": "rdna3",
+      "chip": "Navi 31",
+      "kind": "dGPU",
+      "year": 2022,
+      "units": {
+        "count": 84,
+        "label": "CU"
+      },
+      "clock_mhz": 2400,
+      "memory": {
+        "capacity_gb": [
+          20
+        ],
+        "type": "GDDR6",
+        "bus_bits": 320,
+        "bandwidth_gbs": 800,
+        "shared": false
+      },
+      "power_w": 315,
+      "peaks": {
+        "fp32": {
+          "v": 51.6,
+          "s": "vector"
+        },
+        "tf32": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "bf16": {
+          "v": 103.2,
+          "s": "native"
+        },
+        "fp16": {
+          "v": 103.2,
+          "s": "native"
+        },
+        "fp16_acc16": {
+          "v": 103.2,
+          "s": "native"
+        },
+        "fp8": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "fp8_acc16": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "int8": {
+          "v": 103.2,
+          "s": "native"
+        },
+        "fp6": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "fp4": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "int4": {
+          "v": 206.4,
+          "s": "native"
+        }
+      },
+      "sparsity_2x": [],
+      "confidence": "official",
+      "notes_zh": "按 AMD 规格页的 2400 MHz 加速频率与 RDNA3 每 CU 速率计算，FP32（含双发射）、FP16 矩阵、INT8、INT4 与规格页一致（规格页取整）；BF16 依 GPUOpen 与 FP16 同速；显存 20 Gbps",
+      "notes_en": "AMD spec @2400 MHz boost x RDNA3 per-CU rates; FP32 (dual-issue), FP16 matrix, INT8 and INT4 match the spec page (rounded there); BF16 = FP16 rate per GPUOpen; 20 Gbps memory",
+      "sources": [
+        {
+          "label": "AMD Radeon RX 7900 XT product specifications",
+          "url": "https://www.amd.com/en/products/graphics/desktops/radeon/7000-series/amd-radeon-rx-7900xt.html"
+        },
+        {
+          "label": "AMD GPUOpen: How to accelerate AI applications on RDNA 3 using WMMA (FLOPS/clock/CU table)",
+          "url": "https://gpuopen.com/learn/wmma_on_rdna3/"
+        },
+        {
+          "label": "AMD ROCm docs: Data types and precision support",
+          "url": "https://rocm.docs.amd.com/en/latest/reference/precision-support.html"
+        }
+      ]
+    },
+    {
       "id": "rx-7900-xtx",
       "name": "Radeon RX 7900 XTX",
       "short": "RX 7900 XTX",
@@ -830,6 +1190,300 @@
       ]
     },
     {
+      "id": "rx-9060-xt-16gb",
+      "name": "Radeon RX 9060 XT 16GB",
+      "short": "RX 9060 XT",
+      "line": "Radeon",
+      "generation": "RX 9000 · RDNA4",
+      "arch": "rdna4",
+      "chip": "Navi 44",
+      "kind": "dGPU",
+      "year": 2025,
+      "units": {
+        "count": 32,
+        "label": "CU"
+      },
+      "clock_mhz": 3130,
+      "memory": {
+        "capacity_gb": [
+          16
+        ],
+        "type": "GDDR6",
+        "bus_bits": 128,
+        "bandwidth_gbs": 320,
+        "shared": false
+      },
+      "power_w": 160,
+      "peaks": {
+        "fp32": {
+          "v": 25.6,
+          "s": "vector"
+        },
+        "tf32": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "bf16": {
+          "v": 102.6,
+          "s": "native"
+        },
+        "fp16": {
+          "v": 102.6,
+          "s": "native"
+        },
+        "fp16_acc16": {
+          "v": 102.6,
+          "s": "native"
+        },
+        "fp8": {
+          "v": 205.1,
+          "s": "native"
+        },
+        "fp8_acc16": {
+          "v": 205.1,
+          "s": "native"
+        },
+        "int8": {
+          "v": 205.1,
+          "s": "native"
+        },
+        "fp6": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "fp4": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "int4": {
+          "v": 410.3,
+          "s": "native"
+        }
+      },
+      "sparsity_2x": [
+        "bf16",
+        "fp16",
+        "fp16_acc16",
+        "fp8",
+        "fp8_acc16",
+        "int8",
+        "int4"
+      ],
+      "confidence": "official",
+      "notes_zh": "AMD 规格页按 3130 MHz 加速频率：FP16 103、FP8/INT8 205、INT4 410（稠密，稀疏翻倍），此处按每 CU 速率保留一位小数；BF16 依 GPUOpen 与 FP16 同速；FP32 含双发射；显存 20 Gbps",
+      "notes_en": "AMD spec @3130 MHz boost: FP16 103, FP8/INT8 205, INT4 410 dense (2x sparse), one decimal here from per-CU rates; BF16 = FP16 rate per GPUOpen; FP32 dual-issue; 20 Gbps memory",
+      "sources": [
+        {
+          "label": "AMD Radeon RX 9060 XT 16GB product specifications",
+          "url": "https://www.amd.com/en/products/graphics/desktops/radeon/9000-series/amd-radeon-rx-9060xt.html"
+        },
+        {
+          "label": "AMD GPUOpen: Accelerating Generative AI on AMD Radeon GPUs (RDNA4 dense/sparse WMMA per-CU table)",
+          "url": "https://gpuopen.com/learn/accelerating_generative_ai_on_amd_radeon_gpus/"
+        },
+        {
+          "label": "AMD ROCm docs: Data types and precision support",
+          "url": "https://rocm.docs.amd.com/en/latest/reference/precision-support.html"
+        }
+      ]
+    },
+    {
+      "id": "rx-9070-gre",
+      "name": "Radeon RX 9070 GRE",
+      "short": "RX 9070 GRE",
+      "line": "Radeon",
+      "generation": "RX 9000 · RDNA4",
+      "arch": "rdna4",
+      "chip": "Navi 48",
+      "kind": "dGPU",
+      "year": 2025,
+      "units": {
+        "count": 48,
+        "label": "CU"
+      },
+      "clock_mhz": 2790,
+      "memory": {
+        "capacity_gb": [
+          12
+        ],
+        "type": "GDDR6",
+        "bus_bits": 192,
+        "bandwidth_gbs": 432,
+        "shared": false
+      },
+      "power_w": 220,
+      "peaks": {
+        "fp32": {
+          "v": 34.3,
+          "s": "vector"
+        },
+        "tf32": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "bf16": {
+          "v": 137.1,
+          "s": "native"
+        },
+        "fp16": {
+          "v": 137.1,
+          "s": "native"
+        },
+        "fp16_acc16": {
+          "v": 137.1,
+          "s": "native"
+        },
+        "fp8": {
+          "v": 274.3,
+          "s": "native"
+        },
+        "fp8_acc16": {
+          "v": 274.3,
+          "s": "native"
+        },
+        "int8": {
+          "v": 274.3,
+          "s": "native"
+        },
+        "fp6": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "fp4": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "int4": {
+          "v": 548.5,
+          "s": "native"
+        }
+      },
+      "sparsity_2x": [
+        "bf16",
+        "fp16",
+        "fp16_acc16",
+        "fp8",
+        "fp8_acc16",
+        "int8",
+        "int4"
+      ],
+      "confidence": "official",
+      "notes_zh": "AMD 规格页按 2790 MHz 加速频率：FP16 137、FP8/INT8 274、INT4 549（稠密，稀疏翻倍），此处按每 CU 速率保留一位小数；BF16 依 GPUOpen 与 FP16 同速；FP32 含双发射；显存 18 Gbps",
+      "notes_en": "AMD spec @2790 MHz boost: FP16 137, FP8/INT8 274, INT4 549 dense (2x sparse), one decimal here from per-CU rates; BF16 = FP16 rate per GPUOpen; FP32 dual-issue; 18 Gbps memory",
+      "sources": [
+        {
+          "label": "AMD Radeon RX 9070 GRE product specifications",
+          "url": "https://www.amd.com/en/products/graphics/desktops/radeon/9000-series/amd-radeon-rx-9070-gre.html"
+        },
+        {
+          "label": "AMD GPUOpen: Accelerating Generative AI on AMD Radeon GPUs (RDNA4 dense/sparse WMMA per-CU table)",
+          "url": "https://gpuopen.com/learn/accelerating_generative_ai_on_amd_radeon_gpus/"
+        },
+        {
+          "label": "AMD ROCm docs: Data types and precision support",
+          "url": "https://rocm.docs.amd.com/en/latest/reference/precision-support.html"
+        }
+      ]
+    },
+    {
+      "id": "rx-9070",
+      "name": "Radeon RX 9070",
+      "short": "RX 9070",
+      "line": "Radeon",
+      "generation": "RX 9000 · RDNA4",
+      "arch": "rdna4",
+      "chip": "Navi 48",
+      "kind": "dGPU",
+      "year": 2025,
+      "units": {
+        "count": 56,
+        "label": "CU"
+      },
+      "clock_mhz": 2520,
+      "memory": {
+        "capacity_gb": [
+          16
+        ],
+        "type": "GDDR6",
+        "bus_bits": 256,
+        "bandwidth_gbs": 640,
+        "shared": false
+      },
+      "power_w": 220,
+      "peaks": {
+        "fp32": {
+          "v": 36.1,
+          "s": "vector"
+        },
+        "tf32": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "bf16": {
+          "v": 144.5,
+          "s": "native"
+        },
+        "fp16": {
+          "v": 144.5,
+          "s": "native"
+        },
+        "fp16_acc16": {
+          "v": 144.5,
+          "s": "native"
+        },
+        "fp8": {
+          "v": 289.0,
+          "s": "native"
+        },
+        "fp8_acc16": {
+          "v": 289.0,
+          "s": "native"
+        },
+        "int8": {
+          "v": 289.0,
+          "s": "native"
+        },
+        "fp6": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "fp4": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "int4": {
+          "v": 578.0,
+          "s": "native"
+        }
+      },
+      "sparsity_2x": [
+        "bf16",
+        "fp16",
+        "fp16_acc16",
+        "fp8",
+        "fp8_acc16",
+        "int8",
+        "int4"
+      ],
+      "confidence": "official",
+      "notes_zh": "AMD 规格页按 2520 MHz 加速频率：FP16 145、FP8/INT8 289、INT4 578（稠密，稀疏翻倍），此处按每 CU 速率保留一位小数；BF16 依 GPUOpen 与 FP16 同速；FP32 含双发射；显存 20 Gbps",
+      "notes_en": "AMD spec @2520 MHz boost: FP16 145, FP8/INT8 289, INT4 578 dense (2x sparse), one decimal here from per-CU rates; BF16 = FP16 rate per GPUOpen; FP32 dual-issue; 20 Gbps memory",
+      "sources": [
+        {
+          "label": "AMD Radeon RX 9070 product specifications",
+          "url": "https://www.amd.com/en/products/graphics/desktops/radeon/9000-series/amd-radeon-rx-9070.html"
+        },
+        {
+          "label": "AMD GPUOpen: Accelerating Generative AI on AMD Radeon GPUs (RDNA4 dense/sparse WMMA per-CU table)",
+          "url": "https://gpuopen.com/learn/accelerating_generative_ai_on_amd_radeon_gpus/"
+        },
+        {
+          "label": "AMD ROCm docs: Data types and precision support",
+          "url": "https://rocm.docs.amd.com/en/latest/reference/precision-support.html"
+        }
+      ]
+    },
+    {
       "id": "rx-9070-xt",
       "name": "Radeon RX 9070 XT",
       "short": "RX 9070 XT",
@@ -924,6 +1578,96 @@
         {
           "label": "AMD ROCm Matrix Instruction Calculator (WMMA cycles; gfx1150/1151 mapped to RDNA3)",
           "url": "https://github.com/ROCm/amd_matrix_instruction_calculator"
+        },
+        {
+          "label": "AMD ROCm docs: Data types and precision support",
+          "url": "https://rocm.docs.amd.com/en/latest/reference/precision-support.html"
+        }
+      ]
+    },
+    {
+      "id": "radeon-pro-w7900",
+      "name": "Radeon PRO W7900",
+      "short": "PRO W7900",
+      "line": "Radeon PRO",
+      "generation": "W7000 · RDNA3",
+      "arch": "rdna3",
+      "chip": "Navi 31",
+      "kind": "dGPU",
+      "year": 2023,
+      "units": {
+        "count": 96,
+        "label": "CU"
+      },
+      "clock_mhz": 2495,
+      "memory": {
+        "capacity_gb": [
+          48
+        ],
+        "type": "GDDR6",
+        "bus_bits": 384,
+        "bandwidth_gbs": 864,
+        "shared": false
+      },
+      "power_w": 295,
+      "peaks": {
+        "fp32": {
+          "v": 61.3,
+          "s": "vector"
+        },
+        "tf32": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "bf16": {
+          "v": 122.6,
+          "s": "native"
+        },
+        "fp16": {
+          "v": 122.6,
+          "s": "native"
+        },
+        "fp16_acc16": {
+          "v": 122.6,
+          "s": "native"
+        },
+        "fp8": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "fp8_acc16": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "int8": {
+          "v": 122.6,
+          "s": "native"
+        },
+        "fp6": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "fp4": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "int4": {
+          "v": 245.3,
+          "s": "native"
+        }
+      },
+      "sparsity_2x": [],
+      "confidence": "official",
+      "notes_zh": "按 AMD 规格页的 2495 MHz 加速频率与 RDNA3 每 CU 速率计算，FP32（含双发射）、FP16 矩阵、INT8、INT4 与规格页一致（规格页取整）；BF16 依 GPUOpen 与 FP16 同速；显存 18 Gbps",
+      "notes_en": "AMD spec @2495 MHz boost x RDNA3 per-CU rates; FP32 (dual-issue), FP16 matrix, INT8 and INT4 match the spec page (rounded there); BF16 = FP16 rate per GPUOpen; 18 Gbps memory",
+      "sources": [
+        {
+          "label": "AMD Radeon PRO W7900 product specifications",
+          "url": "https://www.amd.com/en/products/graphics/workstations/radeon-pro/w7900.html"
+        },
+        {
+          "label": "AMD GPUOpen: How to accelerate AI applications on RDNA 3 using WMMA (FLOPS/clock/CU table)",
+          "url": "https://gpuopen.com/learn/wmma_on_rdna3/"
         },
         {
           "label": "AMD ROCm docs: Data types and precision support",

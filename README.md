@@ -24,6 +24,8 @@ Each bar shows how a precision runs:
 
 The *spec-sheet* toggle overlays the marketing figure (FP16 accumulate, 2:4 sparsity) as a ghost bar above the dense value.
 
+The *Unlock GeForce* toggle shows GeForce cards at the full rate of their silicon. The part a retail driver doesn't deliver is drawn as a dim segment above a bright seam.
+
 Every view is a URL, so a comparison can be shared by copying the link.
 
 ## Conventions
@@ -49,6 +51,7 @@ Every row except FP32 is a matrix-unit rate. When a chip has no matrix unit for 
 | | |
 |---|---|
 | Sparsity | Dense peaks. 2:4 sparse figures appear only in the spec-sheet overlay. |
+| Unlock GeForce | GeForce runs TF32, BF16, FP16 and FP8 at half rate with FP32 accumulate. The toggle doubles those rows, to the rate the same silicon reaches on RTX PRO cards. INT8, INT4 and FP4 are not halved, so they stay the same. Unlocked figures are theoretical: retail drivers don't deliver them. |
 | FP16 accumulate | An opt-in speed-up, not the default. Mainstream inference libraries accumulate in FP32; a kernel has to turn FP16 accumulate on, trading precision for speed. GeForce runs twice as fast with it, which is why vendor figures use it. |
 | Spec sheet | The overlay shows the vendor's figure: FP16 and FP8 at FP16 accumulate, and ×2 wherever 2:4 sparsity is supported. So GeForce's spec-sheet FP16 figure is 4× the dense value here: 2× for FP16 accumulate and 2× for sparsity. |
 | Speed-up | Peak ÷ the same chip's FP16 (FP32-accumulate) peak. GeForce's baseline runs at half rate, so its FP32 reads 0.5×; chips with full-rate FP32 accumulate, such as the RX 9070 XT and RTX PRO 6000, read 0.25×. |
@@ -69,7 +72,8 @@ Every product carries:
   - `derived`: computed as per-unit rate × units × clock and checked against a published figure;
   - `measured`;
   - `estimate`.
-- a short note on anything unusual.
+- a short note on anything unusual;
+- for GeForce cards, `fp32acc_halved`: the rows the card runs at half rate with FP32 accumulate, which the unlock toggle doubles.
 
 Undisclosed rates stay `unknown` rather than guessed.
 

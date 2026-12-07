@@ -6,6 +6,7 @@ const STATUS = ['native', 'vector', 'unsupported', 'unknown']
 const CONF = ['official', 'derived', 'measured', 'estimate']
 const KIND = ['dGPU', 'iGPU', 'SoC', 'Accelerator']
 const VENDORS = ['nvidia', 'amd', 'intel', 'apple']
+const HALVABLE = ['tf32', 'bf16', 'fp16', 'fp8', 'fp6']
 
 const errors = []
 const warn = []
@@ -45,6 +46,15 @@ for (const v of VENDORS) {
     const f8a = p.peaks?.fp8_acc16?.v
     if (f8 && f8a && f8a < f8) errors.push(`${where}: fp8_acc16 < fp8`)
     for (const k of p.sparsity_2x ?? []) if (!KEYS.includes(k)) errors.push(`${where}: bad sparsity key ${k}`)
+    // rows a GeForce SKU runs at half rate with FP32 accumulate; the unlocked view doubles them
+    for (const k of p.fp32acc_halved ?? []) {
+      if (!HALVABLE.includes(k)) errors.push(`${where}: fp32acc_halved key ${k} is not an FP32-accumulate float row`)
+      else if (p.peaks[k]?.s !== 'native') errors.push(`${where}: fp32acc_halved key ${k} is not a native matrix rate`)
+      const acc16 = { fp16: f16a, fp8: f8a }[k]
+      const own = p.peaks[k]?.v
+      if (acc16 && own && Math.abs(acc16 - 2 * own) > acc16 * 0.01)
+        errors.push(`${where}: ${k} is halved but ${k}_acc16 (${acc16}) is not 2x ${own}`)
+    }
     if (p.memory?.bandwidth_gbs == null) warn.push(`${where}: no bandwidth`)
   }
 }

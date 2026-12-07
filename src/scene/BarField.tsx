@@ -15,6 +15,7 @@ interface Anim {
   z: number
   h: number
   gh: number
+  lh: number // retail-rate height under the unlocked view
   m: number // marker presence
   presence: number
   hover: number
@@ -29,6 +30,7 @@ function makeGeometry() {
   g.translate(0, 0.5, 0)
   g.setAttribute('aColor', new THREE.InstancedBufferAttribute(new Float32Array(CAP * 3), 3))
   g.setAttribute('aState', new THREE.InstancedBufferAttribute(new Float32Array(CAP * 4), 4))
+  g.setAttribute('aLock', new THREE.InstancedBufferAttribute(new Float32Array(CAP), 1))
   return g
 }
 
@@ -93,6 +95,7 @@ export function BarField({ layout }: { layout: Layout }) {
           z: cell.z,
           h: 0,
           gh: 0,
+          lh: 0,
           m: 0,
           presence: 0,
           hover: 0,
@@ -122,6 +125,7 @@ export function BarField({ layout }: { layout: Layout }) {
     const marks = markRef.current
     const bColor = geoms.bar.getAttribute('aColor') as THREE.InstancedBufferAttribute
     const bState = geoms.bar.getAttribute('aState') as THREE.InstancedBufferAttribute
+    const bLock = geoms.bar.getAttribute('aLock') as THREE.InstancedBufferAttribute
     const gColor = geoms.ghost.getAttribute('aColor') as THREE.InstancedBufferAttribute
     const gState = geoms.ghost.getAttribute('aState') as THREE.InstancedBufferAttribute
     const mColor = geoms.mark.getAttribute('aColor') as THREE.InstancedBufferAttribute
@@ -145,6 +149,9 @@ export function BarField({ layout }: { layout: Layout }) {
       a.z = damp(a.z, c.z, 6, step)
       a.h = damp(a.h, c.h * (a.alive ? 1 : 0), 5.5, step)
       a.gh = damp(a.gh, c.gh * (a.alive ? 1 : 0), 5, step)
+      // the seam starts where the bar is when unlocking begins, and stays put while the bar drops back on relock
+      if (c.lh > 0 && a.alive) a.lh = a.lh > 0 ? damp(a.lh, c.lh, 5.5, step) : Math.min(a.h, c.lh)
+      else if (a.lh > 0 && (!a.alive || Math.abs(c.h - a.lh) > 0.01 || a.h <= a.lh + 0.005)) a.lh = 0
       const wantMark = a.alive && c.value == null ? 1 : 0
       a.m = damp(a.m, wantMark, 8, step)
 
@@ -180,6 +187,7 @@ export function BarField({ layout }: { layout: Layout }) {
         bars.setMatrixAt(nb, tmp.matrix)
         bColor.setXYZ(nb, a.color.r, a.color.g, a.color.b)
         bState.setXYZW(nb, statusVector, a.hover, a.dim, a.emph)
+        bLock.setX(nb, a.lh > 0 ? Math.min(1, a.lh / a.h) : 0)
         bk.push(key)
         nb++
       }
@@ -213,7 +221,7 @@ export function BarField({ layout }: { layout: Layout }) {
       m.instanceMatrix.needsUpdate = true
       m.computeBoundingSphere()
     }
-    for (const at of [bColor, bState, gColor, gState, mColor, mState]) at.needsUpdate = true
+    for (const at of [bColor, bState, bLock, gColor, gState, mColor, mState]) at.needsUpdate = true
   })
 
   const setHover = useHover((s) => s.setHover)

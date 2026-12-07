@@ -3,6 +3,7 @@
 const attrs = /* glsl */ `
   attribute vec3 aColor;
   attribute vec4 aState; // x: status (0 matrix, 1 vector), y: hover, z: dim, w: emphasis
+  attribute float aLock; // unlocked view: retail-rate height as a fraction of the bar, 0 = none
 `
 
 const common = /* glsl */ `
@@ -12,6 +13,7 @@ const common = /* glsl */ `
   varying vec3 vWorld;
   varying vec3 vNormalW;
   varying float vHeight;
+  varying float vLock;
 `
 
 export const barVertex = /* glsl */ `
@@ -20,6 +22,7 @@ export const barVertex = /* glsl */ `
   void main() {
     vColor = aColor;
     vState = aState;
+    vLock = aLock;
     vLocal = position;
     vHeight = length(instanceMatrix[1].xyz);
     vec4 world = modelMatrix * instanceMatrix * vec4(position, 1.0);
@@ -67,6 +70,15 @@ export const barFragment = /* glsl */ `
     float distTop = (1.0 - t) * vHeight;
     float rim = (1.0 - smoothstep(0.0, 0.05, distTop)) * (1.0 - step(0.5, abs(n.y)));
     float cap = step(0.5, n.y);
+
+    // unlocked view: the part above the retail rate is a dim, scan-lined shell with a bright seam at the retail rate
+    float side = 1.0 - step(0.5, abs(n.y));
+    float locked = step(0.001, vLock) * (1.0 - step(0.999, vLock));
+    float above = locked * step(vLock, t) * side;
+    float scanU = smoothstep(0.72, 1.0, fract(vWorld.y * 5.0));
+    col = mix(col, base * (0.16 + 0.34 * scanU) + base * edge * 0.5, above * 0.85);
+    float seam = locked * side * (1.0 - smoothstep(0.0, 0.035, abs(t - vLock) * vHeight));
+    col += base * seam * 1.8;
 
     // vector-ALU bars: diagonal hatch, no glow — they are not matrix-accelerated
     float stripe = step(0.5, fract((vWorld.y * 3.2 + (vWorld.x + vWorld.z) * 2.2)));

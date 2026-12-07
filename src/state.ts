@@ -24,6 +24,7 @@ interface AtlasState {
   metric: Metric
   scale: Scale
   marketing: boolean
+  unlocked: boolean
   sortKey: SortKey
   mode: Mode
   focusId: string | null
@@ -38,6 +39,7 @@ interface AtlasState {
   setMetric: (m: Metric) => void
   setScale: (s: Scale) => void
   setMarketing: (v: boolean) => void
+  setUnlocked: (v: boolean) => void
   setSortKey: (k: SortKey) => void
   setMode: (m: Mode) => void
   setFocus: (id: string | null) => void
@@ -65,6 +67,7 @@ function readHash() {
   const s = h.get('s')
   if (s === 'log' || s === 'linear') out.scale = s
   if (h.get('mk') === '1') out.marketing = true
+  if (h.get('u') === '1') out.unlocked = true
   const o = h.get('o')
   if (o && (o === 'brand' || (AXIS_PRECISIONS as readonly string[]).includes(o))) out.sortKey = o as SortKey
   const l = h.get('l')
@@ -85,6 +88,7 @@ function writeHash(s: AtlasState) {
   h.set('m', s.metric)
   h.set('s', s.scale)
   if (s.marketing) h.set('mk', '1')
+  if (s.unlocked) h.set('u', '1')
   if (s.sortKey !== 'brand') h.set('o', s.sortKey)
   h.set('l', s.lang)
   if (s.focusId) h.set('f', s.focusId)
@@ -103,6 +107,7 @@ export const useAtlas = create<AtlasState>((set) => ({
   metric: 'peak',
   scale: 'log',
   marketing: false,
+  unlocked: false,
   sortKey: 'brand',
   mode: 'scene',
   focusId: null,
@@ -141,6 +146,7 @@ export const useAtlas = create<AtlasState>((set) => ({
   setMetric: (metric) => set({ metric, scale: metric === 'ratio' ? 'linear' : 'log' }),
   setScale: (scale) => set({ scale }),
   setMarketing: (marketing) => set({ marketing }),
+  setUnlocked: (unlocked) => set({ unlocked }),
   setSortKey: (sortKey) => set({ sortKey }),
   setMode: (mode) => set({ mode }),
   setFocus: (focusId) => set({ focusId }),

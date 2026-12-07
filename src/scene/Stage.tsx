@@ -254,13 +254,14 @@ function Field() {
   const metric = useAtlas((s) => s.metric)
   const scale = useAtlas((s) => s.scale)
   const marketing = useAtlas((s) => s.marketing)
+  const unlocked = useAtlas((s) => s.unlocked)
   const sortKey = useAtlas((s) => s.sortKey)
   const workload = useAtlas((s) => s.workload)
   const intensity = useMemo(() => workloadIntensity(workload).intensity, [workload])
   const t = useT()
   const layout = useMemo(
-    () => computeLayout(selected, precisions, metric, scale, marketing, sortKey, metric === 'ridge' ? intensity : null),
-    [selected, precisions, metric, scale, marketing, sortKey, intensity],
+    () => computeLayout(selected, precisions, metric, scale, marketing, unlocked, sortKey, metric === 'ridge' ? intensity : null),
+    [selected, precisions, metric, scale, marketing, unlocked, sortKey, intensity],
   )
   return (
     <>
@@ -269,7 +270,7 @@ function Field() {
       <BarField layout={layout} />
       <Suspense fallback={null}>
         <Axes layout={layout} metric={metric} />
-        <HoverLayer layout={layout} metric={metric} marketing={marketing} />
+        <HoverLayer layout={layout} metric={metric} />
         {metric === 'ridge' && <WorkloadPlane layout={layout} value={intensity} label={t.wl.plane} />}
       </Suspense>
     </>

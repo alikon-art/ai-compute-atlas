@@ -9,6 +9,7 @@ import type {
   Metric,
   PrecisionKey,
   Product,
+  ValueMode,
   VendorFile,
   VendorId,
 } from './types'
@@ -81,17 +82,28 @@ export const MARKETING_SOURCE: Partial<Record<AxisPrecision, PrecisionKey>> = {
   fp8: 'fp8_acc16',
 }
 
-/** Practical dense peak (TFLOPS/TOPS) or null when the format has no hardware path / is unknown. */
-export function peakOf(p: AtlasProduct, key: PrecisionKey): number | null {
+/** True when this SKU runs `key` at half its silicon rate (GeForce FP32 accumulate) and the row has a value. */
+export function isHalved(p: AtlasProduct, key: PrecisionKey): boolean {
+  return !!p.fp32acc_halved?.includes(key) && p.peaks[key]?.s === 'native' && p.peaks[key].v != null
+}
+
+/** Products the "unlocked" view changes. */
+export const HALVED_IDS = new Set(PRODUCTS.filter((p) => p.fp32acc_halved?.length).map((p) => p.id))
+
+/**
+ * Practical dense peak (TFLOPS/TOPS) or null when the format has no hardware path / is unknown.
+ * `unlocked` doubles the rows a GeForce SKU halves, i.e. the full rate of the same silicon.
+ */
+export function peakOf(p: AtlasProduct, key: PrecisionKey, unlocked = false): number | null {
   const pk = p.peaks[key]
   if (!pk || pk.v == null) return null
   if (pk.s === 'unsupported' || pk.s === 'unknown') return null
-  return pk.v
+  return unlocked && isHalved(p, key) ? pk.v * 2 : pk.v
 }
 
 /** The figure a spec sheet would print: FP16-accumulate rate where it differs, ×2 when 2:4 sparsity applies. */
-export function marketingOf(p: AtlasProduct, key: AxisPrecision): number | null {
-  const base = peakOf(p, key)
+export function marketingOf(p: AtlasProduct, key: AxisPrecision, unlocked = false): number | null {
+  const base = peakOf(p, key, unlocked)
   if (base == null) return null
   const alt = MARKETING_SOURCE[key]
   const altVal = alt ? peakOf(p, alt) : null
@@ -101,18 +113,18 @@ export function marketingOf(p: AtlasProduct, key: AxisPrecision): number | null 
 }
 
 /** 16-bit baseline used for "× speed-up" — FP16 with FP32 accumulate, falling back to BF16 then FP32. */
-export function baselineOf(p: AtlasProduct): number | null {
-  return peakOf(p, 'fp16') ?? peakOf(p, 'bf16') ?? peakOf(p, 'fp32')
+export function baselineOf(p: AtlasProduct, unlocked = false): number | null {
+  return peakOf(p, 'fp16', unlocked) ?? peakOf(p, 'bf16', unlocked) ?? peakOf(p, 'fp32', unlocked)
 }
 
-export function metricValue(p: AtlasProduct, key: AxisPrecision, metric: Metric, marketing = false): number | null {
-  const v = marketing ? marketingOf(p, key) : peakOf(p, key)
+export function metricValue(p: AtlasProduct, key: AxisPrecision, metric: Metric, mode: ValueMode = {}): number | null {
+  const v = mode.marketing ? marketingOf(p, key, mode.unlocked) : peakOf(p, key, mode.unlocked)
   if (v == null) return null
   switch (metric) {
     case 'peak':
       return v
     case 'ratio': {
-      const b = baselineOf(p)
+      const b = baselineOf(p, mode.unlocked)
       return b ? v / b : null
     }
     case 'perWatt':

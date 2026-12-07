@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { AXIS_PRECISIONS, type Metric } from '../data/types'
-import { DATA_AS_OF, PRECISION_LABEL, PRECISION_MATH } from '../data'
+import { DATA_AS_OF, HALVED_IDS, PRECISION_LABEL, PRECISION_MATH } from '../data'
 import { useAtlas, type ViewPreset } from '../state'
 import { useT } from './useT'
 import { IconCube, IconFront, IconInfo, IconIso, IconLink, IconMenu, IconTable, IconTop, Logo } from './icons'
@@ -104,6 +104,8 @@ export function TopBar({ canToggleScene }: { canToggleScene: boolean }) {
   const metric = useAtlas((s) => s.metric)
   const scale = useAtlas((s) => s.scale)
   const marketing = useAtlas((s) => s.marketing)
+  const unlocked = useAtlas((s) => s.unlocked)
+  const canUnlock = useAtlas((s) => s.selected.some((id) => HALVED_IDS.has(id)))
   const mode = useAtlas((s) => s.mode)
   const lang = useAtlas((s) => s.lang)
   const preset = useAtlas((s) => s.view.preset)
@@ -153,6 +155,11 @@ export function TopBar({ canToggleScene }: { canToggleScene: boolean }) {
           <input type="checkbox" checked={marketing} onChange={(e) => a.setMarketing(e.target.checked)} />
           <span className="track" aria-hidden />
           <span>{t.marketing}</span>
+        </label>
+        <label className="switch">
+          <input type="checkbox" checked={unlocked} disabled={!canUnlock} onChange={(e) => a.setUnlocked(e.target.checked)} />
+          <span className="track" aria-hidden />
+          <span>{t.unlock}</span>
         </label>
       </div>
 

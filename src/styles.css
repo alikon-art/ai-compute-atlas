@@ -150,6 +150,8 @@ a:hover {
   gap: 10px;
   flex: 1;
   min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
 }
 .tools {
   display: flex;
@@ -280,6 +282,10 @@ a:hover {
 }
 .switch:has(input:checked) {
   color: var(--ink);
+}
+.switch:has(input:disabled) {
+  opacity: 0.45;
+  cursor: default;
 }
 
 .pop-anchor {
@@ -738,6 +744,20 @@ a:hover {
   background: repeating-linear-gradient(-45deg, var(--c) 0 2px, transparent 2px 4px);
   box-shadow: none;
 }
+/* unlocked view: solid up to the retail rate, a dim shell for the half GeForce gives up */
+.ladder .fill.unl {
+  position: relative;
+  background: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.16) 0 2px, transparent 2px 4px);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+}
+.ladder .fill.unl i {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: 2px 0 0 2px;
+  background: var(--c);
+  box-shadow: 0 0 12px -2px var(--c);
+  border-right: 1.5px solid #fff;
+}
 .ladder .nil {
   color: var(--ink-4);
   font-size: 11px;
@@ -863,7 +883,8 @@ a:hover {
 }
 .tt-meta {
   display: flex;
-  gap: 10px;
+  flex-wrap: wrap;
+  gap: 2px 10px;
   font-size: 11px;
   color: var(--ink-3);
 }
@@ -952,6 +973,9 @@ a:hover {
 .table-view td.st-vector {
   color: var(--ink-2);
   font-style: italic;
+}
+.table-view td.unl {
+  color: var(--c);
 }
 .table-view .nil {
   color: var(--ink-4);
@@ -1042,12 +1066,19 @@ a:hover {
 }
 
 /* ---------------- responsive ---------------- */
-@media (max-width: 1180px) {
+@media (max-width: 1300px) {
   .unit {
     display: none;
   }
+}
+@media (max-width: 1180px) {
   .brand {
     min-width: 0;
+  }
+}
+@media (min-width: 921px) and (max-width: 1180px) {
+  .brand-text {
+    display: none;
   }
 }
 @media (max-width: 920px) {

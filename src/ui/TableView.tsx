@@ -1,5 +1,5 @@
 import { useMemo } from 'react'
-import { PRECISION_LABEL, PRODUCT_BY_ID, VENDOR_COLOR, VENDORS, metricValue, PRODUCTS } from '../data'
+import { PRECISION_LABEL, PRODUCT_BY_ID, VENDOR_COLOR, VENDORS, isHalved, metricValue, PRODUCTS } from '../data'
 import { AXIS_PRECISIONS, type AtlasProduct } from '../data/types'
 import { fmtBandwidth, fmtMetric } from '../format'
 import { useAtlas } from '../state'
@@ -12,6 +12,7 @@ export function TableView() {
   const selected = useAtlas((s) => s.selected)
   const metric = useAtlas((s) => s.metric)
   const marketing = useAtlas((s) => s.marketing)
+  const unlocked = useAtlas((s) => s.unlocked)
   const sortKey = useAtlas((s) => s.sortKey)
   const setSortKey = useAtlas((s) => s.setSortKey)
   const focusId = useAtlas((s) => s.focusId)
@@ -21,8 +22,9 @@ export function TableView() {
     const ps = selected.map((id) => PRODUCT_BY_ID.get(id)).filter((p): p is AtlasProduct => !!p)
     if (sortKey === 'brand')
       return ps.sort((a, b) => VENDORS.indexOf(a.vendor) - VENDORS.indexOf(b.vendor) || ORDER.get(a.id)! - ORDER.get(b.id)!)
-    return ps.sort((a, b) => (metricValue(b, sortKey, metric, marketing) ?? -1) - (metricValue(a, sortKey, metric, marketing) ?? -1))
-  }, [selected, sortKey, metric, marketing])
+    const mode = { marketing, unlocked }
+    return ps.sort((a, b) => (metricValue(b, sortKey, metric, mode) ?? -1) - (metricValue(a, sortKey, metric, mode) ?? -1))
+  }, [selected, sortKey, metric, marketing, unlocked])
 
   return (
     <div className="table-view">
@@ -56,10 +58,11 @@ export function TableView() {
                   </button>
                 </th>
                 {AXIS_PRECISIONS.map((k) => {
-                  const v = metricValue(p, k, metric, marketing)
+                  const v = metricValue(p, k, metric, { marketing, unlocked })
                   const s = p.peaks[k]?.s ?? 'unknown'
+                  const unl = unlocked && isHalved(p, k) && metric !== 'ratio'
                   return (
-                    <td key={k} className={`mono st-${s}`}>
+                    <td key={k} className={`mono st-${s}${unl ? ' unl' : ''}`}>
                       {v != null ? fmtMetric(v, metric) : <span className="nil">{s === 'unsupported' ? '✕' : '?'}</span>}
                     </td>
                   )

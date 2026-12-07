@@ -1,4 +1,4 @@
-import { PRODUCT_BY_ID, PRODUCTS, VENDORS, metricValue } from '../data'
+import { PRODUCT_BY_ID, PRODUCTS, VENDORS, isHalved, metricValue } from '../data'
 import type { AtlasProduct, AxisPrecision, Metric, Scale, Status, VendorId } from '../data/types'
 import type { SortKey } from '../state'
 
@@ -22,6 +22,8 @@ export interface Cell {
   status: Status
   h: number
   gh: number
+  /** height of the retail rate when the unlocked view raised this bar above it; 0 otherwise */
+  lh: number
 }
 
 export interface Column {
@@ -67,6 +69,7 @@ export function computeLayout(
   metric: Metric,
   scale: Scale,
   marketing: boolean,
+  unlocked: boolean,
   sortKey: SortKey,
   /** a reference value (the workload plane) kept inside the log domain */
   extra: number | null = null,
@@ -78,7 +81,8 @@ export function computeLayout(
       (a, b) => VENDORS.indexOf(a.vendor) - VENDORS.indexOf(b.vendor) || ORDER.get(a.id)! - ORDER.get(b.id)!,
     )
   } else {
-    products.sort((a, b) => (metricValue(b, sortKey, metric) ?? -1) - (metricValue(a, sortKey, metric) ?? -1))
+    const mode = { unlocked }
+    products.sort((a, b) => (metricValue(b, sortKey, metric, mode) ?? -1) - (metricValue(a, sortKey, metric, mode) ?? -1))
   }
 
   // x positions; vendor gaps only matter when grouped by brand
@@ -109,14 +113,15 @@ export function computeLayout(
 
   // value domain
   const vals: number[] = []
-  const raw: { col: Column; lane: (typeof lanes)[number]; v: number | null; g: number | null }[] = []
+  const raw: { col: Column; lane: (typeof lanes)[number]; v: number | null; g: number | null; l: number | null }[] = []
   for (const col of columns) {
     for (const lane of lanes) {
-      const v = metricValue(col.product, lane.prec, metric, false)
-      const g = marketing ? metricValue(col.product, lane.prec, metric, true) : null
+      const v = metricValue(col.product, lane.prec, metric, { unlocked })
+      const g = marketing ? metricValue(col.product, lane.prec, metric, { marketing, unlocked }) : null
+      const l = unlocked && isHalved(col.product, lane.prec) ? metricValue(col.product, lane.prec, metric) : null
       if (v != null && v > 0) vals.push(v)
       if (g != null && g > 0) vals.push(g)
-      raw.push({ col, lane, v, g })
+      raw.push({ col, lane, v, g, l })
     }
   }
   if (extra != null && extra > 0 && scale === 'log' && vals.length) vals.push(extra)
@@ -148,10 +153,11 @@ export function computeLayout(
   }
   ticks = ticks.filter((t) => t.y >= 0 && t.y <= MAX_H + 1e-6)
 
-  const cells: Cell[] = raw.map(({ col, lane, v, g }) => {
+  const cells: Cell[] = raw.map(({ col, lane, v, g, l }) => {
     const peak = col.product.peaks[lane.prec]
     const h = v != null ? toY(v) : 0
     const gh = g != null && v != null && g > v * 1.001 ? toY(g) : 0
+    const lh = l != null && v != null && l < v * 0.999 ? toY(l) : 0
     return {
       key: `${col.product.id}|${lane.prec}`,
       pid: col.product.id,
@@ -164,6 +170,7 @@ export function computeLayout(
       status: v == null && peak?.s !== 'unknown' && peak?.s !== 'unsupported' ? 'unknown' : (peak?.s ?? 'unknown'),
       h,
       gh,
+      lh,
     }
   })
 

@@ -6,7 +6,7 @@ import { shallow } from 'zustand/shallow'
 import { useStoreWithEqualityFn } from 'zustand/traditional'
 import monoUrl from '@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-500-normal.woff?url'
 import monoBoldUrl from '@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-600-normal.woff?url'
-import { PRECISION_LABEL, PRODUCT_BY_ID, VENDOR_COLOR, metricValue } from '../data'
+import { PRECISION_LABEL, PRODUCT_BY_ID, VENDOR_COLOR } from '../data'
 import type { Metric } from '../data/types'
 import { fmtMetric, fmtTick } from '../format'
 import { useAtlas, useHover } from '../state'
@@ -152,7 +152,7 @@ export const Axes = memo(function Axes({ layout, metric }: { layout: Layout; met
 })
 
 /** Floor cross-hair under the hovered lane and column, plus values on top of the hovered / focused row. */
-export function HoverLayer({ layout, metric, marketing }: { layout: Layout; metric: Metric; marketing: boolean }) {
+export function HoverLayer({ layout, metric }: { layout: Layout; metric: Metric }) {
   const target = useStoreWithEqualityFn(
     useHover,
     (s) => (s.hover ? { pid: s.hover.pid, prec: s.hover.prec } : null),
@@ -182,8 +182,8 @@ export function HoverLayer({ layout, metric, marketing }: { layout: Layout; metr
         layout.lanes.map((l) => {
           const cell = layout.cells.find((c) => c.pid === col.product.id && c.prec === l.prec)
           if (!cell) return null
-          const v = metricValue(col.product, l.prec, metric, false)
-          const g = marketing ? metricValue(col.product, l.prec, metric, true) : null
+          const v = cell.value
+          const g = cell.ghost
           const top = Math.max(cell.h, cell.gh)
           const isHot = target?.prec === l.prec
           return (

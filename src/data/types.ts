@@ -62,6 +62,8 @@ export interface Product {
   power_w: number | null
   peaks: Record<PrecisionKey, Peak>
   sparsity_2x: PrecisionKey[]
+  /** Rows whose FP32-accumulate rate this SKU runs at half speed (GeForce). The unlocked view doubles them. */
+  fp32acc_halved?: PrecisionKey[]
   confidence: Confidence
   notes_zh: string
   notes_en: string
@@ -82,4 +84,10 @@ export interface AtlasProduct extends Product {
 }
 
 export type Metric = 'peak' | 'ratio' | 'perWatt' | 'ridge'
+
+/** How values are read: `marketing` = spec-sheet figure, `unlocked` = GeForce FP32-accumulate at full rate. */
+export interface ValueMode {
+  marketing?: boolean
+  unlocked?: boolean
+}
 export type Scale = 'log' | 'linear'

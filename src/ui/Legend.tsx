@@ -1,7 +1,8 @@
+import { HALVED_IDS } from '../data'
 import { useAtlas } from '../state'
 import { useT } from './useT'
 
-function Swatch({ kind }: { kind: 'native' | 'vector' | 'unsupported' | 'unknown' | 'ghost' }) {
+function Swatch({ kind }: { kind: 'native' | 'vector' | 'unsupported' | 'unknown' | 'ghost' | 'unlocked' }) {
   const c = '#c9d1dc'
   return (
     <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden>
@@ -29,6 +30,14 @@ function Swatch({ kind }: { kind: 'native' | 'vector' | 'unsupported' | 'unknown
           <circle cx="9" cy="9" r="1.2" fill={c} />
         </>
       )}
+      {kind === 'unlocked' && (
+        <>
+          <rect x="5" y="9.5" width="8" height="6.5" rx="1" fill={c} opacity="0.55" />
+          <rect x="5" y="9" width="8" height="1.2" fill="#fff" />
+          <rect x="5" y="3" width="8" height="6" fill={c} opacity="0.16" />
+          <path d="M5 5h8M5 7h8" stroke={c} strokeWidth="0.8" opacity="0.6" />
+        </>
+      )}
       {kind === 'ghost' && (
         <>
           <rect x="5" y="9" width="8" height="7" rx="1" fill={c} opacity="0.55" />
@@ -42,6 +51,7 @@ function Swatch({ kind }: { kind: 'native' | 'vector' | 'unsupported' | 'unknown
 export function Legend() {
   const t = useT()
   const marketing = useAtlas((s) => s.marketing)
+  const unlocked = useAtlas((s) => s.unlocked && s.metric !== 'ratio' && s.selected.some((id) => HALVED_IDS.has(id)))
   return (
     <div className="legend panel" aria-label="legend">
       <span>
@@ -60,6 +70,12 @@ export function Legend() {
         <Swatch kind="unknown" />
         {t.status.unknown}
       </span>
+      {unlocked && (
+        <span>
+          <Swatch kind="unlocked" />
+          {t.unlockedPart}
+        </span>
+      )}
       {marketing && (
         <span>
           <Swatch kind="ghost" />

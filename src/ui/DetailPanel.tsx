@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { PRECISION_LABEL, PRODUCT_BY_ID, VENDOR_COLOR, baselineOf, marketingOf, peakOf } from '../data'
+import { HALVED_IDS, PRECISION_LABEL, PRODUCT_BY_ID, VENDOR_COLOR, baselineOf, isHalved, marketingOf, peakOf } from '../data'
 import { AXIS_PRECISIONS } from '../data/types'
 import { fmtBandwidth, fmtCapacity, fmtNum } from '../format'
 import { useAtlas } from '../state'
@@ -11,6 +11,7 @@ export function DetailPanel() {
   const lang = useAtlas((s) => s.lang)
   const focusId = useAtlas((s) => s.focusId)
   const marketing = useAtlas((s) => s.marketing)
+  const unlocked = useAtlas((s) => s.unlocked)
   const setFocus = useAtlas((s) => s.setFocus)
   const p = focusId ? PRODUCT_BY_ID.get(focusId) : undefined
 
@@ -23,8 +24,15 @@ export function DetailPanel() {
 
   if (!p) return null
   const color = VENDOR_COLOR[p.vendor]
-  const base = baselineOf(p)
-  const peaks = AXIS_PRECISIONS.map((k) => ({ k, v: peakOf(p, k), g: marketingOf(p, k), s: p.peaks[k]?.s ?? 'unknown' }))
+  const base = baselineOf(p, unlocked)
+  const peaks = AXIS_PRECISIONS.map((k) => ({
+    k,
+    v: peakOf(p, k, unlocked),
+    g: marketingOf(p, k, unlocked),
+    l: unlocked && isHalved(p, k) ? peakOf(p, k) : null,
+    s: p.peaks[k]?.s ?? 'unknown',
+  }))
+  const unlockedRows = unlocked && HALVED_IDS.has(p.id) ? peaks.filter((x) => x.l != null).map((x) => PRECISION_LABEL[x.k]) : []
   const max = Math.max(...peaks.map((x) => (marketing ? (x.g ?? 0) : (x.v ?? 0))), 1)
   const note = lang === 'zh' ? p.notes_zh : p.notes_en
   const archNote = p.archInfo ? (lang === 'zh' ? p.archInfo.notes_zh : p.archInfo.notes_en) : ''
@@ -73,16 +81,19 @@ export function DetailPanel() {
       <table className="ladder">
         <caption className="sr-only">{t.baseline}</caption>
         <tbody>
-          {peaks.map(({ k, v, g, s }) => {
+          {peaks.map(({ k, v, g, l, s }) => {
             const shown = marketing ? g : v
             const w = shown ? Math.max(2, (shown / max) * 100) : 0
+            const lw = l != null && shown ? (l / shown) * 100 : null
             const ratio = v != null && base ? v / base : null
             return (
               <tr key={k} className={`st-${s}`}>
                 <th className="mono">{PRECISION_LABEL[k]}</th>
                 <td className="bar">
                   {shown != null ? (
-                    <span className={`fill ${s}`} style={{ width: `${w}%` }} />
+                    <span className={`fill ${s}${lw != null ? ' unl' : ''}`} style={{ width: `${w}%` }}>
+                      {lw != null && <i style={{ width: `${lw}%` }} />}
+                    </span>
                   ) : (
                     <span className="nil">{t.status[s === 'unknown' ? 'unknown' : 'unsupported']}</span>
                   )}
@@ -99,6 +110,12 @@ export function DetailPanel() {
       </table>
       <p className="ladder-note muted small">
         TFLOPS · TOPS · {t.accNote}
+        {unlockedRows.length > 0 && (
+          <>
+            <br />
+            {t.unlockNote(unlockedRows.join(' / '))}
+          </>
+        )}
       </p>
 
       {archNote && (
