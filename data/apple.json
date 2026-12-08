@@ -2,6 +2,24 @@
   "vendor": "Apple",
   "architectures": [
     {
+      "id": "apple-m1-gpu",
+      "name": "Apple GPU (M1 generation)",
+      "notes_zh": "无矩阵单元，矩阵乘走 SIMD；每核 128 个 FP32 ALU，每周期 FP32 256，FP16 同速；BF16 经 FP32 运算",
+      "notes_en": "No matrix unit; matmul runs on SIMD. 128 FP32 ALUs per core: FP32 256 FLOP/clk, FP16 same rate; BF16 via FP32"
+    },
+    {
+      "id": "apple-m2-gpu",
+      "name": "Apple GPU (M2 generation)",
+      "notes_zh": "每核结构同 M1：无矩阵单元，每周期 FP32 256，FP16 同速；BF16 经 FP32 运算",
+      "notes_en": "Per-core layout as M1: no matrix unit, FP32 256 FLOP/clk, FP16 same rate; BF16 via FP32"
+    },
+    {
+      "id": "apple-m3-gpu",
+      "name": "Apple GPU (M3 generation)",
+      "notes_zh": "无矩阵单元，矩阵乘走 SIMD；每核每周期 FP32 256，FP16 同速（可与 FP32 并发）；新增动态缓存；BF16 经 FP32 运算",
+      "notes_en": "No matrix unit; matmul runs on SIMD. Per core/clk: FP32 256, FP16 same rate (co-issues with FP32); adds Dynamic Caching; BF16 via FP32"
+    },
+    {
       "id": "apple-m4-gpu",
       "name": "Apple GPU (M4 generation)",
       "notes_zh": "无矩阵单元，矩阵乘走 SIMD；每核每周期 FP32 256，FP16 同速（可与 FP32 并发）；BF16 经 FP32 运算",
@@ -21,6 +39,1176 @@
     }
   ],
   "products": [
+    {
+      "id": "apple-m1",
+      "name": "Apple M1 (8-core GPU)",
+      "short": "M1",
+      "line": "Mac (M series)",
+      "generation": "M1",
+      "arch": "apple-m1-gpu",
+      "chip": "T8103",
+      "kind": "SoC",
+      "year": 2020,
+      "units": {
+        "count": 8,
+        "label": "GPU core"
+      },
+      "clock_mhz": 1278,
+      "memory": {
+        "capacity_gb": [
+          8,
+          16
+        ],
+        "type": "LPDDR4X-4266",
+        "bus_bits": 128,
+        "bandwidth_gbs": 68.3,
+        "shared": true
+      },
+      "power_w": null,
+      "peaks": {
+        "fp32": {
+          "v": 2.62,
+          "s": "vector"
+        },
+        "tf32": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "bf16": {
+          "v": 2.62,
+          "s": "vector"
+        },
+        "fp16": {
+          "v": 2.62,
+          "s": "vector"
+        },
+        "fp16_acc16": {
+          "v": 2.62,
+          "s": "vector"
+        },
+        "fp8": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "fp8_acc16": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "int8": {
+          "v": null,
+          "s": "unknown"
+        },
+        "fp6": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "fp4": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "int4": {
+          "v": null,
+          "s": "unsupported"
+        }
+      },
+      "sparsity_2x": [],
+      "confidence": "derived",
+      "notes_zh": "推算=8核×256×1278MHz（metal-benchmarks）；Apple 标 2.6 TFLOPS；无矩阵单元，FP16/BF16 按 SIMD 与 FP32 同速；INT8 速率无可靠资料；另有 7 核 GPU 版；带宽按 LPDDR4X-4266×128bit 计算",
+      "notes_en": "Derived: 8 cores x 256 FLOP/clk x 1278 MHz (metal-benchmarks); Apple quotes 2.6 TFLOPS. No matrix unit: FP16/BF16 at FP32 SIMD rate; INT8 rate unknown. A 7-core GPU bin exists; bandwidth = LPDDR4X-4266 x 128-bit",
+      "sources": [
+        {
+          "label": "Apple Newsroom: Apple unleashes M1 (8-core GPU, 2.6 teraflops)",
+          "url": "https://www.apple.com/newsroom/2020/11/apple-unleashes-m1/"
+        },
+        {
+          "label": "Philip Turner: metal-benchmarks (M1 1278 MHz; M1 Pro/Max/Ultra 1296 MHz; M2/M2 Pro/M2 Max 1398 MHz; FP16 = FP32 rate)",
+          "url": "https://github.com/philipturner/metal-benchmarks"
+        },
+        {
+          "label": "Apple: Metal capabilities (bfloat data type from Apple6 GPU family)",
+          "url": "https://developer.apple.com/metal/capabilities/"
+        },
+        {
+          "label": "Wikipedia: Apple M1 (memory type, bus width, GPU configurations)",
+          "url": "https://en.wikipedia.org/wiki/Apple_M1"
+        }
+      ]
+    },
+    {
+      "id": "apple-m1-pro",
+      "name": "Apple M1 Pro (16-core GPU)",
+      "short": "M1 Pro",
+      "line": "Mac (M series)",
+      "generation": "M1",
+      "arch": "apple-m1-gpu",
+      "chip": "T6000",
+      "kind": "SoC",
+      "year": 2021,
+      "units": {
+        "count": 16,
+        "label": "GPU core"
+      },
+      "clock_mhz": 1296,
+      "memory": {
+        "capacity_gb": [
+          16,
+          32
+        ],
+        "type": "LPDDR5-6400",
+        "bus_bits": 256,
+        "bandwidth_gbs": 200,
+        "shared": true
+      },
+      "power_w": null,
+      "peaks": {
+        "fp32": {
+          "v": 5.31,
+          "s": "vector"
+        },
+        "tf32": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "bf16": {
+          "v": 5.31,
+          "s": "vector"
+        },
+        "fp16": {
+          "v": 5.31,
+          "s": "vector"
+        },
+        "fp16_acc16": {
+          "v": 5.31,
+          "s": "vector"
+        },
+        "fp8": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "fp8_acc16": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "int8": {
+          "v": null,
+          "s": "unknown"
+        },
+        "fp6": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "fp4": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "int4": {
+          "v": null,
+          "s": "unsupported"
+        }
+      },
+      "sparsity_2x": [],
+      "confidence": "derived",
+      "notes_zh": "推算=16核×256×1296MHz（metal-benchmarks）；无矩阵单元，FP16/BF16 按 SIMD 与 FP32 同速；INT8 速率无可靠资料；另有 14 核 GPU 版",
+      "notes_en": "Derived: 16 cores x 256 FLOP/clk x 1296 MHz (metal-benchmarks). No matrix unit: FP16/BF16 at FP32 SIMD rate; INT8 rate unknown. A 14-core GPU bin exists",
+      "sources": [
+        {
+          "label": "Apple Newsroom: Introducing M1 Pro and M1 Max (M1 Pro 200GB/s, 32GB; M1 Max 400GB/s, 64GB)",
+          "url": "https://www.apple.com/newsroom/2021/10/introducing-m1-pro-and-m1-max-the-most-powerful-chips-apple-has-ever-built/"
+        },
+        {
+          "label": "Philip Turner: metal-benchmarks (M1 1278 MHz; M1 Pro/Max/Ultra 1296 MHz; M2/M2 Pro/M2 Max 1398 MHz; FP16 = FP32 rate)",
+          "url": "https://github.com/philipturner/metal-benchmarks"
+        },
+        {
+          "label": "Apple: Metal capabilities (bfloat data type from Apple6 GPU family)",
+          "url": "https://developer.apple.com/metal/capabilities/"
+        },
+        {
+          "label": "Wikipedia: Apple M1 (memory type, bus width, GPU configurations)",
+          "url": "https://en.wikipedia.org/wiki/Apple_M1"
+        }
+      ]
+    },
+    {
+      "id": "apple-m1-max",
+      "name": "Apple M1 Max (32-core GPU)",
+      "short": "M1 Max",
+      "line": "Mac (M series)",
+      "generation": "M1",
+      "arch": "apple-m1-gpu",
+      "chip": "T6001",
+      "kind": "SoC",
+      "year": 2021,
+      "units": {
+        "count": 32,
+        "label": "GPU core"
+      },
+      "clock_mhz": 1296,
+      "memory": {
+        "capacity_gb": [
+          32,
+          64
+        ],
+        "type": "LPDDR5-6400",
+        "bus_bits": 512,
+        "bandwidth_gbs": 400,
+        "shared": true
+      },
+      "power_w": null,
+      "peaks": {
+        "fp32": {
+          "v": 10.62,
+          "s": "vector"
+        },
+        "tf32": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "bf16": {
+          "v": 10.62,
+          "s": "vector"
+        },
+        "fp16": {
+          "v": 10.62,
+          "s": "vector"
+        },
+        "fp16_acc16": {
+          "v": 10.62,
+          "s": "vector"
+        },
+        "fp8": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "fp8_acc16": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "int8": {
+          "v": null,
+          "s": "unknown"
+        },
+        "fp6": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "fp4": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "int4": {
+          "v": null,
+          "s": "unsupported"
+        }
+      },
+      "sparsity_2x": [],
+      "confidence": "derived",
+      "notes_zh": "推算=32核×256×1296MHz（metal-benchmarks）；无矩阵单元，FP16/BF16 按 SIMD 与 FP32 同速；INT8 速率无可靠资料；另有 24 核 GPU 版",
+      "notes_en": "Derived: 32 cores x 256 FLOP/clk x 1296 MHz (metal-benchmarks). No matrix unit: FP16/BF16 at FP32 SIMD rate; INT8 rate unknown. A 24-core GPU bin exists",
+      "sources": [
+        {
+          "label": "Apple Newsroom: Introducing M1 Pro and M1 Max (M1 Pro 200GB/s, 32GB; M1 Max 400GB/s, 64GB)",
+          "url": "https://www.apple.com/newsroom/2021/10/introducing-m1-pro-and-m1-max-the-most-powerful-chips-apple-has-ever-built/"
+        },
+        {
+          "label": "Philip Turner: metal-benchmarks (M1 1278 MHz; M1 Pro/Max/Ultra 1296 MHz; M2/M2 Pro/M2 Max 1398 MHz; FP16 = FP32 rate)",
+          "url": "https://github.com/philipturner/metal-benchmarks"
+        },
+        {
+          "label": "Apple: Metal capabilities (bfloat data type from Apple6 GPU family)",
+          "url": "https://developer.apple.com/metal/capabilities/"
+        },
+        {
+          "label": "Wikipedia: Apple M1 (memory type, bus width, GPU configurations)",
+          "url": "https://en.wikipedia.org/wiki/Apple_M1"
+        }
+      ]
+    },
+    {
+      "id": "apple-m1-ultra",
+      "name": "Apple M1 Ultra (64-core GPU)",
+      "short": "M1 Ultra",
+      "line": "Mac (M series)",
+      "generation": "M1",
+      "arch": "apple-m1-gpu",
+      "chip": "T6002",
+      "kind": "SoC",
+      "year": 2022,
+      "units": {
+        "count": 64,
+        "label": "GPU core"
+      },
+      "clock_mhz": 1296,
+      "memory": {
+        "capacity_gb": [
+          64,
+          128
+        ],
+        "type": "LPDDR5-6400",
+        "bus_bits": 1024,
+        "bandwidth_gbs": 800,
+        "shared": true
+      },
+      "power_w": null,
+      "peaks": {
+        "fp32": {
+          "v": 21.23,
+          "s": "vector"
+        },
+        "tf32": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "bf16": {
+          "v": 21.23,
+          "s": "vector"
+        },
+        "fp16": {
+          "v": 21.23,
+          "s": "vector"
+        },
+        "fp16_acc16": {
+          "v": 21.23,
+          "s": "vector"
+        },
+        "fp8": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "fp8_acc16": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "int8": {
+          "v": null,
+          "s": "unknown"
+        },
+        "fp6": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "fp4": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "int4": {
+          "v": null,
+          "s": "unsupported"
+        }
+      },
+      "sparsity_2x": [],
+      "confidence": "derived",
+      "notes_zh": "推算=64核×256×1296MHz（metal-benchmarks）；两颗 M1 Max 经 UltraFusion 互连；无矩阵单元，FP16/BF16 按 SIMD 与 FP32 同速；INT8 速率无可靠资料；另有 48 核 GPU 版",
+      "notes_en": "Derived: 64 cores x 256 FLOP/clk x 1296 MHz (metal-benchmarks); two M1 Max dies joined by UltraFusion. No matrix unit: FP16/BF16 at FP32 SIMD rate; INT8 rate unknown. A 48-core GPU bin exists",
+      "sources": [
+        {
+          "label": "Apple Newsroom: Apple unveils M1 Ultra (64-core GPU, 800GB/s, 128GB)",
+          "url": "https://www.apple.com/newsroom/2022/03/apple-unveils-m1-ultra-the-worlds-most-powerful-chip-for-a-personal-computer/"
+        },
+        {
+          "label": "Philip Turner: metal-benchmarks (M1 1278 MHz; M1 Pro/Max/Ultra 1296 MHz; M2/M2 Pro/M2 Max 1398 MHz; FP16 = FP32 rate)",
+          "url": "https://github.com/philipturner/metal-benchmarks"
+        },
+        {
+          "label": "Apple: Metal capabilities (bfloat data type from Apple6 GPU family)",
+          "url": "https://developer.apple.com/metal/capabilities/"
+        },
+        {
+          "label": "Wikipedia: Apple M1 (memory type, bus width, GPU configurations)",
+          "url": "https://en.wikipedia.org/wiki/Apple_M1"
+        }
+      ]
+    },
+    {
+      "id": "apple-m2",
+      "name": "Apple M2 (10-core GPU)",
+      "short": "M2",
+      "line": "Mac (M series)",
+      "generation": "M2",
+      "arch": "apple-m2-gpu",
+      "chip": "T8112",
+      "kind": "SoC",
+      "year": 2022,
+      "units": {
+        "count": 10,
+        "label": "GPU core"
+      },
+      "clock_mhz": 1398,
+      "memory": {
+        "capacity_gb": [
+          8,
+          16,
+          24
+        ],
+        "type": "LPDDR5-6400",
+        "bus_bits": 128,
+        "bandwidth_gbs": 100,
+        "shared": true
+      },
+      "power_w": null,
+      "peaks": {
+        "fp32": {
+          "v": 3.58,
+          "s": "vector"
+        },
+        "tf32": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "bf16": {
+          "v": 3.58,
+          "s": "vector"
+        },
+        "fp16": {
+          "v": 3.58,
+          "s": "vector"
+        },
+        "fp16_acc16": {
+          "v": 3.58,
+          "s": "vector"
+        },
+        "fp8": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "fp8_acc16": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "int8": {
+          "v": null,
+          "s": "unknown"
+        },
+        "fp6": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "fp4": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "int4": {
+          "v": null,
+          "s": "unsupported"
+        }
+      },
+      "sparsity_2x": [],
+      "confidence": "derived",
+      "notes_zh": "推算=10核×256×1398MHz（metal-benchmarks）；无矩阵单元，FP16/BF16 按 SIMD 与 FP32 同速；INT8 速率无可靠资料；另有 8 核 GPU 版",
+      "notes_en": "Derived: 10 cores x 256 FLOP/clk x 1398 MHz (metal-benchmarks). No matrix unit: FP16/BF16 at FP32 SIMD rate; INT8 rate unknown. An 8-core GPU bin exists",
+      "sources": [
+        {
+          "label": "Apple Newsroom: Apple unveils M2 (10-core GPU, 100GB/s, 24GB)",
+          "url": "https://www.apple.com/newsroom/2022/06/apple-unveils-m2-with-breakthrough-performance-and-capabilities/"
+        },
+        {
+          "label": "Philip Turner: metal-benchmarks (M1 1278 MHz; M1 Pro/Max/Ultra 1296 MHz; M2/M2 Pro/M2 Max 1398 MHz; FP16 = FP32 rate)",
+          "url": "https://github.com/philipturner/metal-benchmarks"
+        },
+        {
+          "label": "Apple: Metal capabilities (bfloat data type from Apple6 GPU family)",
+          "url": "https://developer.apple.com/metal/capabilities/"
+        },
+        {
+          "label": "Wikipedia: Apple M2 (memory type, bus width, GPU configurations)",
+          "url": "https://en.wikipedia.org/wiki/Apple_M2"
+        }
+      ]
+    },
+    {
+      "id": "apple-m2-pro",
+      "name": "Apple M2 Pro (19-core GPU)",
+      "short": "M2 Pro",
+      "line": "Mac (M series)",
+      "generation": "M2",
+      "arch": "apple-m2-gpu",
+      "chip": "T6020",
+      "kind": "SoC",
+      "year": 2023,
+      "units": {
+        "count": 19,
+        "label": "GPU core"
+      },
+      "clock_mhz": 1398,
+      "memory": {
+        "capacity_gb": [
+          16,
+          32
+        ],
+        "type": "LPDDR5-6400",
+        "bus_bits": 256,
+        "bandwidth_gbs": 200,
+        "shared": true
+      },
+      "power_w": null,
+      "peaks": {
+        "fp32": {
+          "v": 6.8,
+          "s": "vector"
+        },
+        "tf32": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "bf16": {
+          "v": 6.8,
+          "s": "vector"
+        },
+        "fp16": {
+          "v": 6.8,
+          "s": "vector"
+        },
+        "fp16_acc16": {
+          "v": 6.8,
+          "s": "vector"
+        },
+        "fp8": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "fp8_acc16": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "int8": {
+          "v": null,
+          "s": "unknown"
+        },
+        "fp6": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "fp4": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "int4": {
+          "v": null,
+          "s": "unsupported"
+        }
+      },
+      "sparsity_2x": [],
+      "confidence": "derived",
+      "notes_zh": "推算=19核×256×1398MHz（metal-benchmarks）；无矩阵单元，FP16/BF16 按 SIMD 与 FP32 同速；INT8 速率无可靠资料；另有 16 核 GPU 版",
+      "notes_en": "Derived: 19 cores x 256 FLOP/clk x 1398 MHz (metal-benchmarks). No matrix unit: FP16/BF16 at FP32 SIMD rate; INT8 rate unknown. A 16-core GPU bin exists",
+      "sources": [
+        {
+          "label": "Apple Newsroom: Apple unveils M2 Pro and M2 Max (M2 Pro 19-core GPU, 200GB/s; M2 Max 38-core GPU, 400GB/s, 96GB)",
+          "url": "https://www.apple.com/newsroom/2023/01/apple-unveils-m2-pro-and-m2-max-next-generation-chips-for-next-level-workflows/"
+        },
+        {
+          "label": "Philip Turner: metal-benchmarks (M1 1278 MHz; M1 Pro/Max/Ultra 1296 MHz; M2/M2 Pro/M2 Max 1398 MHz; FP16 = FP32 rate)",
+          "url": "https://github.com/philipturner/metal-benchmarks"
+        },
+        {
+          "label": "Apple: Metal capabilities (bfloat data type from Apple6 GPU family)",
+          "url": "https://developer.apple.com/metal/capabilities/"
+        },
+        {
+          "label": "Wikipedia: Apple M2 (memory type, bus width, GPU configurations)",
+          "url": "https://en.wikipedia.org/wiki/Apple_M2"
+        }
+      ]
+    },
+    {
+      "id": "apple-m2-max",
+      "name": "Apple M2 Max (38-core GPU)",
+      "short": "M2 Max",
+      "line": "Mac (M series)",
+      "generation": "M2",
+      "arch": "apple-m2-gpu",
+      "chip": "T6021",
+      "kind": "SoC",
+      "year": 2023,
+      "units": {
+        "count": 38,
+        "label": "GPU core"
+      },
+      "clock_mhz": 1398,
+      "memory": {
+        "capacity_gb": [
+          32,
+          64,
+          96
+        ],
+        "type": "LPDDR5-6400",
+        "bus_bits": 512,
+        "bandwidth_gbs": 400,
+        "shared": true
+      },
+      "power_w": null,
+      "peaks": {
+        "fp32": {
+          "v": 13.6,
+          "s": "vector"
+        },
+        "tf32": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "bf16": {
+          "v": 13.6,
+          "s": "vector"
+        },
+        "fp16": {
+          "v": 13.6,
+          "s": "vector"
+        },
+        "fp16_acc16": {
+          "v": 13.6,
+          "s": "vector"
+        },
+        "fp8": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "fp8_acc16": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "int8": {
+          "v": null,
+          "s": "unknown"
+        },
+        "fp6": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "fp4": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "int4": {
+          "v": null,
+          "s": "unsupported"
+        }
+      },
+      "sparsity_2x": [],
+      "confidence": "derived",
+      "notes_zh": "推算=38核×256×1398MHz（metal-benchmarks；30 核版 DVFS 最高档同为 1398MHz）；无矩阵单元，FP16/BF16 按 SIMD 与 FP32 同速；INT8 速率无可靠资料；另有 30 核 GPU 版",
+      "notes_en": "Derived: 38 cores x 256 FLOP/clk x 1398 MHz (metal-benchmarks; the 30-core part tops out at 1398 MHz too). No matrix unit: FP16/BF16 at FP32 SIMD rate; INT8 rate unknown. A 30-core GPU bin exists",
+      "sources": [
+        {
+          "label": "Apple Newsroom: Apple unveils M2 Pro and M2 Max (M2 Pro 19-core GPU, 200GB/s; M2 Max 38-core GPU, 400GB/s, 96GB)",
+          "url": "https://www.apple.com/newsroom/2023/01/apple-unveils-m2-pro-and-m2-max-next-generation-chips-for-next-level-workflows/"
+        },
+        {
+          "label": "Philip Turner: metal-benchmarks (M1 1278 MHz; M1 Pro/Max/Ultra 1296 MHz; M2/M2 Pro/M2 Max 1398 MHz; FP16 = FP32 rate)",
+          "url": "https://github.com/philipturner/metal-benchmarks"
+        },
+        {
+          "label": "maderix/apple-gpu-dvfs: GPU perf-states (M2 Max 30-core top state 1398 MHz)",
+          "url": "https://github.com/maderix/apple-gpu-dvfs"
+        },
+        {
+          "label": "Apple: Metal capabilities (bfloat data type from Apple6 GPU family)",
+          "url": "https://developer.apple.com/metal/capabilities/"
+        },
+        {
+          "label": "Wikipedia: Apple M2 (memory type, bus width, GPU configurations)",
+          "url": "https://en.wikipedia.org/wiki/Apple_M2"
+        }
+      ]
+    },
+    {
+      "id": "apple-m2-ultra",
+      "name": "Apple M2 Ultra (76-core GPU)",
+      "short": "M2 Ultra",
+      "line": "Mac (M series)",
+      "generation": "M2",
+      "arch": "apple-m2-gpu",
+      "chip": "T6022",
+      "kind": "SoC",
+      "year": 2023,
+      "units": {
+        "count": 76,
+        "label": "GPU core"
+      },
+      "clock_mhz": 1398,
+      "memory": {
+        "capacity_gb": [
+          64,
+          128,
+          192
+        ],
+        "type": "LPDDR5-6400",
+        "bus_bits": 1024,
+        "bandwidth_gbs": 800,
+        "shared": true
+      },
+      "power_w": null,
+      "peaks": {
+        "fp32": {
+          "v": 27.2,
+          "s": "vector"
+        },
+        "tf32": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "bf16": {
+          "v": 27.2,
+          "s": "vector"
+        },
+        "fp16": {
+          "v": 27.2,
+          "s": "vector"
+        },
+        "fp16_acc16": {
+          "v": 27.2,
+          "s": "vector"
+        },
+        "fp8": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "fp8_acc16": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "int8": {
+          "v": null,
+          "s": "unknown"
+        },
+        "fp6": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "fp4": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "int4": {
+          "v": null,
+          "s": "unsupported"
+        }
+      },
+      "sparsity_2x": [],
+      "confidence": "derived",
+      "notes_zh": "推算=76核×256×1398MHz（频率假定同 M2 Max，未见实测）；两颗 M2 Max 经 UltraFusion 互连；无矩阵单元，FP16/BF16 按 SIMD 与 FP32 同速；INT8 速率无可靠资料；另有 60 核 GPU 版",
+      "notes_en": "Derived: 76 cores x 256 FLOP/clk x 1398 MHz (clock assumed = M2 Max, not measured); two M2 Max dies joined by UltraFusion. No matrix unit: FP16/BF16 at FP32 SIMD rate; INT8 rate unknown. A 60-core GPU bin exists",
+      "sources": [
+        {
+          "label": "Apple Newsroom: Apple introduces M2 Ultra (800GB/s, 192GB)",
+          "url": "https://www.apple.com/newsroom/2023/06/apple-introduces-m2-ultra/"
+        },
+        {
+          "label": "Philip Turner: metal-benchmarks (M1 1278 MHz; M1 Pro/Max/Ultra 1296 MHz; M2/M2 Pro/M2 Max 1398 MHz; FP16 = FP32 rate)",
+          "url": "https://github.com/philipturner/metal-benchmarks"
+        },
+        {
+          "label": "maderix/apple-gpu-dvfs: GPU perf-states (M2 Max 30-core top state 1398 MHz)",
+          "url": "https://github.com/maderix/apple-gpu-dvfs"
+        },
+        {
+          "label": "Apple: Metal capabilities (bfloat data type from Apple6 GPU family)",
+          "url": "https://developer.apple.com/metal/capabilities/"
+        },
+        {
+          "label": "Wikipedia: Apple M2 (memory type, bus width, GPU configurations)",
+          "url": "https://en.wikipedia.org/wiki/Apple_M2"
+        }
+      ]
+    },
+    {
+      "id": "apple-m3",
+      "name": "Apple M3 (10-core GPU)",
+      "short": "M3",
+      "line": "Mac (M series)",
+      "generation": "M3",
+      "arch": "apple-m3-gpu",
+      "chip": "T8122",
+      "kind": "SoC",
+      "year": 2023,
+      "units": {
+        "count": 10,
+        "label": "GPU core"
+      },
+      "clock_mhz": 1380,
+      "memory": {
+        "capacity_gb": [
+          8,
+          16,
+          24
+        ],
+        "type": "LPDDR5-6400",
+        "bus_bits": 128,
+        "bandwidth_gbs": 100,
+        "shared": true
+      },
+      "power_w": null,
+      "peaks": {
+        "fp32": {
+          "v": 3.53,
+          "s": "vector"
+        },
+        "tf32": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "bf16": {
+          "v": 3.53,
+          "s": "vector"
+        },
+        "fp16": {
+          "v": 3.53,
+          "s": "vector"
+        },
+        "fp16_acc16": {
+          "v": 3.53,
+          "s": "vector"
+        },
+        "fp8": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "fp8_acc16": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "int8": {
+          "v": null,
+          "s": "unknown"
+        },
+        "fp6": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "fp4": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "int4": {
+          "v": null,
+          "s": "unsupported"
+        }
+      },
+      "sparsity_2x": [],
+      "confidence": "derived",
+      "notes_zh": "推算=10核×256×1380MHz（频率假定同 M3 Pro 实测，未见本芯片实测）；无矩阵单元，FP16/BF16 按 SIMD 与 FP32 同速；INT8 速率无可靠资料；另有 8 核 GPU 版",
+      "notes_en": "Derived: 10 cores x 256 FLOP/clk x 1380 MHz (clock assumed = measured M3 Pro). No matrix unit: FP16/BF16 at FP32 SIMD rate; INT8 rate unknown. An 8-core GPU bin exists",
+      "sources": [
+        {
+          "label": "Apple Support: MacBook Pro (14-inch, M3, Nov 2023) tech specs (100GB/s)",
+          "url": "https://support.apple.com/en-us/117735"
+        },
+        {
+          "label": "Apple Newsroom: Apple unveils M3, M3 Pro, and M3 Max (10/18/40-core GPU)",
+          "url": "https://www.apple.com/newsroom/2023/10/apple-unveils-m3-m3-pro-and-m3-max-the-most-advanced-chips-for-a-personal-computer/"
+        },
+        {
+          "label": "Eclectic Light: Power Modes and Apple silicon GPUs (M3 Pro GPU max 1,380 MHz via powermetrics)",
+          "url": "https://eclecticlight.co/2025/01/06/power-modes-and-apple-silicon-gpus/"
+        },
+        {
+          "label": "Apple: Metal capabilities (bfloat data type from Apple6 GPU family)",
+          "url": "https://developer.apple.com/metal/capabilities/"
+        },
+        {
+          "label": "Wikipedia: Apple M3 (memory type, controllers, GPU configurations)",
+          "url": "https://en.wikipedia.org/wiki/Apple_M3"
+        }
+      ]
+    },
+    {
+      "id": "apple-m3-pro",
+      "name": "Apple M3 Pro (18-core GPU)",
+      "short": "M3 Pro",
+      "line": "Mac (M series)",
+      "generation": "M3",
+      "arch": "apple-m3-gpu",
+      "chip": "T6030",
+      "kind": "SoC",
+      "year": 2023,
+      "units": {
+        "count": 18,
+        "label": "GPU core"
+      },
+      "clock_mhz": 1380,
+      "memory": {
+        "capacity_gb": [
+          18,
+          36
+        ],
+        "type": "LPDDR5-6400",
+        "bus_bits": 192,
+        "bandwidth_gbs": 150,
+        "shared": true
+      },
+      "power_w": null,
+      "peaks": {
+        "fp32": {
+          "v": 6.36,
+          "s": "vector"
+        },
+        "tf32": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "bf16": {
+          "v": 6.36,
+          "s": "vector"
+        },
+        "fp16": {
+          "v": 6.36,
+          "s": "vector"
+        },
+        "fp16_acc16": {
+          "v": 6.36,
+          "s": "vector"
+        },
+        "fp8": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "fp8_acc16": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "int8": {
+          "v": null,
+          "s": "unknown"
+        },
+        "fp6": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "fp4": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "int4": {
+          "v": null,
+          "s": "unsupported"
+        }
+      },
+      "sparsity_2x": [],
+      "confidence": "derived",
+      "notes_zh": "推算=18核×256×1380MHz（powermetrics 实测最高频率）；无矩阵单元，FP16/BF16 按 SIMD 与 FP32 同速；INT8 速率无可靠资料；另有 14 核 GPU 版",
+      "notes_en": "Derived: 18 cores x 256 FLOP/clk x 1380 MHz (powermetrics max). No matrix unit: FP16/BF16 at FP32 SIMD rate; INT8 rate unknown. A 14-core GPU bin exists",
+      "sources": [
+        {
+          "label": "Apple Support: MacBook Pro (14-inch, M3 Pro or M3 Max, Nov 2023) tech specs (150/300/400GB/s)",
+          "url": "https://support.apple.com/en-us/117736"
+        },
+        {
+          "label": "Apple Newsroom: Apple unveils M3, M3 Pro, and M3 Max (10/18/40-core GPU)",
+          "url": "https://www.apple.com/newsroom/2023/10/apple-unveils-m3-m3-pro-and-m3-max-the-most-advanced-chips-for-a-personal-computer/"
+        },
+        {
+          "label": "Eclectic Light: Power Modes and Apple silicon GPUs (M3 Pro GPU max 1,380 MHz via powermetrics)",
+          "url": "https://eclecticlight.co/2025/01/06/power-modes-and-apple-silicon-gpus/"
+        },
+        {
+          "label": "Apple: Metal capabilities (bfloat data type from Apple6 GPU family)",
+          "url": "https://developer.apple.com/metal/capabilities/"
+        },
+        {
+          "label": "Wikipedia: Apple M3 (memory type, controllers, GPU configurations)",
+          "url": "https://en.wikipedia.org/wiki/Apple_M3"
+        }
+      ]
+    },
+    {
+      "id": "apple-m3-max",
+      "name": "Apple M3 Max (40-core GPU)",
+      "short": "M3 Max",
+      "line": "Mac (M series)",
+      "generation": "M3",
+      "arch": "apple-m3-gpu",
+      "chip": null,
+      "kind": "SoC",
+      "year": 2023,
+      "units": {
+        "count": 40,
+        "label": "GPU core"
+      },
+      "clock_mhz": 1380,
+      "memory": {
+        "capacity_gb": [
+          48,
+          64,
+          128
+        ],
+        "type": "LPDDR5-6400",
+        "bus_bits": 512,
+        "bandwidth_gbs": 400,
+        "shared": true
+      },
+      "power_w": null,
+      "peaks": {
+        "fp32": {
+          "v": 14.13,
+          "s": "vector"
+        },
+        "tf32": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "bf16": {
+          "v": 14.13,
+          "s": "vector"
+        },
+        "fp16": {
+          "v": 14.13,
+          "s": "vector"
+        },
+        "fp16_acc16": {
+          "v": 14.13,
+          "s": "vector"
+        },
+        "fp8": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "fp8_acc16": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "int8": {
+          "v": null,
+          "s": "unknown"
+        },
+        "fp6": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "fp4": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "int4": {
+          "v": null,
+          "s": "unsupported"
+        }
+      },
+      "sparsity_2x": [],
+      "confidence": "derived",
+      "notes_zh": "推算=40核×256×1380MHz（频率假定同 M3 Pro 实测，未见本芯片实测）；无矩阵单元，FP16/BF16 按 SIMD 与 FP32 同速；INT8 速率无可靠资料；30 核 GPU 版为 384-bit、300GB/s，内存 36/96GB",
+      "notes_en": "Derived: 40 cores x 256 FLOP/clk x 1380 MHz (clock assumed = measured M3 Pro). No matrix unit: FP16/BF16 at FP32 SIMD rate; INT8 rate unknown. The 30-core GPU bin has 384-bit, 300GB/s and 36/96GB",
+      "sources": [
+        {
+          "label": "Apple Support: MacBook Pro (14-inch, M3 Pro or M3 Max, Nov 2023) tech specs (150/300/400GB/s)",
+          "url": "https://support.apple.com/en-us/117736"
+        },
+        {
+          "label": "Apple Newsroom: Apple unveils M3, M3 Pro, and M3 Max (10/18/40-core GPU)",
+          "url": "https://www.apple.com/newsroom/2023/10/apple-unveils-m3-m3-pro-and-m3-max-the-most-advanced-chips-for-a-personal-computer/"
+        },
+        {
+          "label": "Eclectic Light: Power Modes and Apple silicon GPUs (M3 Pro GPU max 1,380 MHz via powermetrics)",
+          "url": "https://eclecticlight.co/2025/01/06/power-modes-and-apple-silicon-gpus/"
+        },
+        {
+          "label": "Apple: Metal capabilities (bfloat data type from Apple6 GPU family)",
+          "url": "https://developer.apple.com/metal/capabilities/"
+        },
+        {
+          "label": "Wikipedia: Apple M3 (memory type, controllers, GPU configurations)",
+          "url": "https://en.wikipedia.org/wiki/Apple_M3"
+        }
+      ]
+    },
+    {
+      "id": "apple-m3-ultra",
+      "name": "Apple M3 Ultra (80-core GPU)",
+      "short": "M3 Ultra",
+      "line": "Mac (M series)",
+      "generation": "M3",
+      "arch": "apple-m3-gpu",
+      "chip": null,
+      "kind": "SoC",
+      "year": 2025,
+      "units": {
+        "count": 80,
+        "label": "GPU core"
+      },
+      "clock_mhz": 1380,
+      "memory": {
+        "capacity_gb": [
+          96,
+          256,
+          512
+        ],
+        "type": "LPDDR5-6400",
+        "bus_bits": 1024,
+        "bandwidth_gbs": 819,
+        "shared": true
+      },
+      "power_w": null,
+      "peaks": {
+        "fp32": {
+          "v": 28.26,
+          "s": "vector"
+        },
+        "tf32": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "bf16": {
+          "v": 28.26,
+          "s": "vector"
+        },
+        "fp16": {
+          "v": 28.26,
+          "s": "vector"
+        },
+        "fp16_acc16": {
+          "v": 28.26,
+          "s": "vector"
+        },
+        "fp8": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "fp8_acc16": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "int8": {
+          "v": null,
+          "s": "unknown"
+        },
+        "fp6": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "fp4": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "int4": {
+          "v": null,
+          "s": "unsupported"
+        }
+      },
+      "sparsity_2x": [],
+      "confidence": "derived",
+      "notes_zh": "推算=80核×256×1380MHz（频率假定同 M3 Pro 实测，未见本芯片实测）；两颗 M3 Max 经 UltraFusion 互连；无矩阵单元，FP16/BF16 按 SIMD 与 FP32 同速；INT8 速率无可靠资料；另有 60 核 GPU 版",
+      "notes_en": "Derived: 80 cores x 256 FLOP/clk x 1380 MHz (clock assumed = measured M3 Pro); two M3 Max dies joined by UltraFusion. No matrix unit: FP16/BF16 at FP32 SIMD rate; INT8 rate unknown. A 60-core GPU bin exists",
+      "sources": [
+        {
+          "label": "Apple Support: Mac Studio (2025) tech specs (M3 Ultra 819GB/s)",
+          "url": "https://support.apple.com/en-us/122211"
+        },
+        {
+          "label": "Apple Newsroom: Apple reveals M3 Ultra (80-core GPU)",
+          "url": "https://www.apple.com/newsroom/2025/03/apple-reveals-m3-ultra-taking-apple-silicon-to-a-new-extreme/"
+        },
+        {
+          "label": "Eclectic Light: Power Modes and Apple silicon GPUs (M3 Pro GPU max 1,380 MHz via powermetrics)",
+          "url": "https://eclecticlight.co/2025/01/06/power-modes-and-apple-silicon-gpus/"
+        },
+        {
+          "label": "Apple: Metal capabilities (bfloat data type from Apple6 GPU family)",
+          "url": "https://developer.apple.com/metal/capabilities/"
+        },
+        {
+          "label": "Wikipedia: Apple M3 (memory type, controllers, GPU configurations)",
+          "url": "https://en.wikipedia.org/wiki/Apple_M3"
+        }
+      ]
+    },
     {
       "id": "apple-m4",
       "name": "Apple M4 (10-core GPU)",
