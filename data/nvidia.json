@@ -2,6 +2,12 @@
   "vendor": "NVIDIA",
   "architectures": [
     {
+      "id": "volta",
+      "name": "Volta",
+      "notes_zh": "第一代 Tensor Core，只做 FP16 乘法，FP16 与 FP32 累加同速。无 BF16/TF32/FP8，张量单元不做 INT8/INT4（INT8 只能在 CUDA 核心上跑 DP4A），无稀疏。",
+      "notes_en": "1st-gen Tensor Cores: FP16 multiply only, FP16 and FP32 accumulate at the same rate. No BF16/TF32/FP8; no INT8 or INT4 on Tensor Cores (INT8 runs as DP4A on CUDA cores); no sparsity."
+    },
+    {
       "id": "turing",
       "name": "Turing",
       "notes_zh": "第二代 Tensor Core；GeForce 把 FP16 的 FP32 累加砍半，INT8/INT4 不锁；Quadro RTX 与数据中心卡 T4 全速。无 BF16/TF32/FP8，无稀疏。",
@@ -2217,6 +2223,93 @@
         {
           "label": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition product page",
           "url": "https://www.nvidia.com/en-us/products/workstations/professional-desktop-gpus/rtx-pro-6000/"
+        }
+      ]
+    },
+    {
+      "id": "v100-sxm2",
+      "name": "V100 SXM2",
+      "short": "V100",
+      "line": "Data Center",
+      "generation": "Volta",
+      "arch": "volta",
+      "chip": "GV100",
+      "kind": "Accelerator",
+      "year": 2017,
+      "units": {
+        "count": 80,
+        "label": "SM"
+      },
+      "clock_mhz": 1530,
+      "memory": {
+        "capacity_gb": [
+          16,
+          32
+        ],
+        "type": "HBM2",
+        "bus_bits": 4096,
+        "bandwidth_gbs": 900,
+        "shared": false
+      },
+      "power_w": 300,
+      "peaks": {
+        "fp32": {
+          "v": 15.7,
+          "s": "vector"
+        },
+        "tf32": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "bf16": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "fp16": {
+          "v": 125.3,
+          "s": "native"
+        },
+        "fp16_acc16": {
+          "v": 125.3,
+          "s": "native"
+        },
+        "fp8": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "fp8_acc16": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "int8": {
+          "v": null,
+          "s": "unknown"
+        },
+        "fp6": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "fp4": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "int4": {
+          "v": null,
+          "s": "unsupported"
+        }
+      },
+      "sparsity_2x": [],
+      "confidence": "official",
+      "notes_zh": "取自 Volta 白皮书表 1 的 Tesla V100 列（80 SM、1530 MHz）与数据表的 SXM2 列：FP32 15.7、Tensor 125，此处保留一位小数。显存有 16 GB 与 32 GB 两版，带宽都是 900 GB/s。INT8 没有张量单元路径，只能在 CUDA 核心上跑 DP4A；NVIDIA 没公布 V100 的 INT8 数字，按每核每周期 4 个乘加约 63 TOPS，所以记为未公开。PCIe 版为 250 W、FP32 14、Tensor 112。",
+      "notes_en": "Volta whitepaper Table 1 (Tesla V100: 80 SM, 1530 MHz) and the datasheet’s SXM2 column: FP32 15.7, Tensor 125; one decimal here. 16 GB and 32 GB versions, both 900 GB/s. INT8 has no Tensor Core path and runs as DP4A on CUDA cores; NVIDIA publishes no V100 INT8 figure (4 MACs per core per clock would be about 63 TOPS), so it is undisclosed. The PCIe card is 250 W, FP32 14, Tensor 112.",
+      "sources": [
+        {
+          "label": "NVIDIA Tesla V100 GPU Architecture whitepaper (WP-08608-001_v1.1), Table 1",
+          "url": "https://images.nvidia.com/content/volta-architecture/pdf/volta-architecture-whitepaper.pdf"
+        },
+        {
+          "label": "NVIDIA Tesla V100 datasheet",
+          "url": "https://images.nvidia.com/content/technologies/volta/pdf/tesla-volta-v100-datasheet-letter-fnl-web.pdf"
         }
       ]
     },
