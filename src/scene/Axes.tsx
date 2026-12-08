@@ -102,8 +102,8 @@ export const Axes = memo(function Axes({ layout, metric }: { layout: Layout; met
       ))}
       <Line points={[new THREE.Vector3(left, 0, back), new THREE.Vector3(left, MAX_H, back)]} color="#2b333e" lineWidth={1} />
 
-      {/* precision lanes */}
-      {lanes.map((l) => (
+      {/* precision lanes; bandwidth has a single unnamed lane */}
+      {metric !== 'bandwidth' && lanes.map((l) => (
         <Billboard key={l.prec} position={[left - 0.15, 0.22, l.z]}>
           <Text font={FONT_BOLD} fontSize={0.3} anchorX="right" anchorY="middle" color={INK} letterSpacing={0.04}>
             {PRECISION_LABEL[l.prec]}

@@ -124,6 +124,8 @@ export function baselineOf(p: AtlasProduct, unlocked = false): number | null {
 }
 
 export function metricValue(p: AtlasProduct, key: AxisPrecision, metric: Metric, mode: ValueMode = {}): number | null {
+  // bandwidth belongs to the chip, not to a precision
+  if (metric === 'bandwidth') return p.memory.bandwidth_gbs
   const v = mode.marketing ? marketingOf(p, key, mode.unlocked) : peakOf(p, key, mode.unlocked)
   if (v == null) return null
   switch (metric) {
@@ -138,6 +140,12 @@ export function metricValue(p: AtlasProduct, key: AxisPrecision, metric: Metric,
     case 'ridge':
       return p.memory.bandwidth_gbs ? (v * 1000) / p.memory.bandwidth_gbs : null
   }
+}
+
+/** What a non-brand sort ranks by: memory bandwidth when asked for or shown, otherwise the metric at that precision. */
+export function sortValue(p: AtlasProduct, key: AxisPrecision | 'bandwidth', metric: Metric, mode: ValueMode = {}): number | null {
+  if (key === 'bandwidth' || metric === 'bandwidth') return p.memory.bandwidth_gbs
+  return metricValue(p, key, metric, mode)
 }
 
 export const DEFAULT_SELECTION: string[] = meta.defaultSelection.filter((id: string) => PRODUCT_BY_ID.has(id))

@@ -1,5 +1,5 @@
 import { PRECISION_LABEL, PRECISION_MATH, PRODUCT_BY_ID, VENDOR_COLOR, baselineOf, isHalved, isIntPrecision, metricValue, peakOf } from '../data'
-import { fmtMetric, fmtNum } from '../format'
+import { fmtCapacity, fmtMetric, fmtNum } from '../format'
 import { useAtlas, useHover } from '../state'
 import { useT } from './useT'
 
@@ -12,6 +12,32 @@ export function Tooltip() {
   if (!hover) return null
   const p = PRODUCT_BY_ID.get(hover.pid)
   if (!p) return null
+
+  const left = Math.min(hover.x + 16, window.innerWidth - 260)
+  const top = Math.min(hover.y + 16, window.innerHeight - 150)
+  const style = { left, top, '--c': VENDOR_COLOR[p.vendor] } as React.CSSProperties
+
+  if (metric === 'bandwidth') {
+    const m = p.memory
+    const memory = [fmtCapacity(m.capacity_gb), m.type, m.bus_bits ? `${m.bus_bits}-bit` : null].filter(Boolean).join(' · ')
+    return (
+      <div className="tooltip panel" style={style} role="status">
+        <div className="tt-head">
+          <span className="tt-name">{p.name}</span>
+        </div>
+        {m.bandwidth_gbs != null ? (
+          <div className="tt-value mono">
+            {fmtNum(m.bandwidth_gbs)}
+            <small>{t.metricUnit.bandwidth}</small>
+          </div>
+        ) : (
+          <div className="tt-value muted">{t.status.unknown}</div>
+        )}
+        {memory && <div className="tt-math mono">{memory}</div>}
+      </div>
+    )
+  }
+
   const k = hover.prec
   const peak = peakOf(p, k, unlocked)
   const locked = unlocked && isHalved(p, k) ? peakOf(p, k) : null
@@ -21,11 +47,8 @@ export function Tooltip() {
   const base = baselineOf(p, unlocked)
   const unit = isIntPrecision(k) ? 'TOPS' : 'TFLOPS'
 
-  const left = Math.min(hover.x + 16, window.innerWidth - 260)
-  const top = Math.min(hover.y + 16, window.innerHeight - 150)
-
   return (
-    <div className="tooltip panel" style={{ left, top, '--c': VENDOR_COLOR[p.vendor] } as React.CSSProperties} role="status">
+    <div className="tooltip panel" style={style} role="status">
       <div className="tt-head">
         <span className="tt-name">{p.name}</span>
         <span className="mono tt-prec">{PRECISION_LABEL[k]}</span>

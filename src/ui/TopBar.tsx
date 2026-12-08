@@ -5,7 +5,7 @@ import { useAtlas, type ViewPreset } from '../state'
 import { useT } from './useT'
 import { IconCube, IconFront, IconInfo, IconIso, IconLink, IconMenu, IconTable, IconTop, Logo } from './icons'
 
-const METRICS: Metric[] = ['peak', 'ratio', 'perWatt', 'ridge']
+const METRICS: Metric[] = ['peak', 'ratio', 'perWatt', 'ridge', 'bandwidth']
 const NARROW = '(max-width: 920px)'
 
 /** the rail is a drawer on narrow screens and a docked panel otherwise */
@@ -173,12 +173,17 @@ export function TopBar({ canToggleScene }: { canToggleScene: boolean }) {
           />
         )}
         <label className="switch">
-          <input type="checkbox" checked={marketing} onChange={(e) => a.setMarketing(e.target.checked)} />
+          <input type="checkbox" checked={marketing} disabled={metric === 'bandwidth'} onChange={(e) => a.setMarketing(e.target.checked)} />
           <span className="track" aria-hidden />
           <span>{t.marketing}</span>
         </label>
         <label className="switch">
-          <input type="checkbox" checked={unlocked} disabled={!canUnlock} onChange={(e) => a.setUnlocked(e.target.checked)} />
+          <input
+            type="checkbox"
+            checked={unlocked}
+            disabled={!canUnlock || metric === 'bandwidth'}
+            onChange={(e) => a.setUnlocked(e.target.checked)}
+          />
           <span className="track" aria-hidden />
           <span>{t.unlock}</span>
         </label>

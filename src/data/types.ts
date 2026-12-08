@@ -84,7 +84,7 @@ export interface AtlasProduct extends Product {
   archInfo: Architecture | undefined
 }
 
-export type Metric = 'peak' | 'ratio' | 'perWatt' | 'ridge'
+export type Metric = 'peak' | 'ratio' | 'perWatt' | 'ridge' | 'bandwidth'
 
 /** How values are read: `marketing` = spec-sheet figure, `unlocked` = GeForce FP32-accumulate at full rate. */
 export interface ValueMode {

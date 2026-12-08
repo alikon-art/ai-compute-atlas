@@ -56,8 +56,9 @@ function measureSafe(w: number, h: number): Safe {
 function framePoints(layout: Layout): THREE.Vector3[] {
   const longest = Math.max(4, ...layout.columns.map((c) => c.product.short.length))
   // slanted labels drop forward and left of the front lane
-  const front = layout.z1 + LANE_D * 0.42 + longest * 0.3 * 0.62 * 0.8
-  const back = layout.z0 - LANE_D * 0.62 - 0.6
+  const { z0, z1 } = layout.frame
+  const front = z1 + LANE_D * 0.42 + longest * 0.3 * 0.62 * 0.8
+  const back = z0 - LANE_D * 0.62 - 0.6
   const left = layout.x0 - 0.75 - Math.max(1.5, longest * 0.3 * 0.62 * 0.6)
   const right = layout.x1 + 0.75
   const top = layout.ticks.length ? Math.max(...layout.ticks.map((t) => t.y)) : MAX_H
@@ -68,7 +69,7 @@ function framePoints(layout: Layout): THREE.Vector3[] {
     new THREE.Vector3(right, 0, front),
     new THREE.Vector3(left, top, back),
     new THREE.Vector3(right, top, back),
-    new THREE.Vector3(right, top, layout.z1 + 0.5),
+    new THREE.Vector3(right, top, z1 + 0.5),
   ]
 }
 
@@ -122,6 +123,9 @@ function Rig({ layout }: { layout: Layout }) {
   const target = useRef<Safe>({ l: 0, t: 0, r: 1, b: 1 })
 
   const pts = useMemo(() => framePoints(layout), [layout])
+  // switching metric, scale, sort or workload keeps the camera where the user left it;
+  // only adding or removing products or precisions reframes the field
+  const frameKey = useMemo(() => `${layout.columns.map((c) => c.product.id).sort().join(',')}|${layout.frame.z1}`, [layout])
   const refit = (az?: number, polar?: number, animate = true) => {
     const c = ref.current
     const s = target.current
@@ -204,7 +208,7 @@ function Rig({ layout }: { layout: Layout }) {
   useEffect(() => {
     if (!first.current) refit()
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [pts])
+  }, [frameKey])
 
   return (
     <CameraControls

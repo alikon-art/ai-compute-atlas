@@ -1,4 +1,4 @@
-import { HALVED_IDS } from '../data'
+import { HALVED_IDS, PRODUCT_BY_ID } from '../data'
 import { useAtlas } from '../state'
 import { useT } from './useT'
 
@@ -52,6 +52,18 @@ export function Legend() {
   const t = useT()
   const marketing = useAtlas((s) => s.marketing)
   const unlocked = useAtlas((s) => s.unlocked && s.metric !== 'ratio' && s.selected.some((id) => HALVED_IDS.has(id)))
+  const bandwidth = useAtlas((s) => s.metric === 'bandwidth')
+  const missing = useAtlas((s) => s.selected.some((id) => PRODUCT_BY_ID.get(id)?.memory.bandwidth_gbs == null))
+  // bandwidth bars are all solid; only an unpublished figure needs a key
+  if (bandwidth)
+    return missing ? (
+      <div className="legend panel" aria-label="legend">
+        <span>
+          <Swatch kind="unknown" />
+          {t.status.unknown}
+        </span>
+      </div>
+    ) : null
   return (
     <div className="legend panel" aria-label="legend">
       <span>

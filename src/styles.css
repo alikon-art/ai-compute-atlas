@@ -641,6 +641,11 @@ a:hover {
   font-size: 12px;
   white-space: nowrap;
 }
+/* bandwidth has no precision chips: nothing to divide from */
+.sort:first-child {
+  border-left: 0;
+  padding-left: 4px;
+}
 .sort select {
   height: 30px;
   padding: 0 8px;

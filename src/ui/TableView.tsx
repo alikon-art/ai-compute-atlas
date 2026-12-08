@@ -1,5 +1,5 @@
 import { useMemo } from 'react'
-import { PRECISION_LABEL, PRODUCT_BY_ID, VENDOR_COLOR, VENDORS, isHalved, metricValue, PRODUCTS } from '../data'
+import { PRECISION_LABEL, PRODUCT_BY_ID, VENDOR_COLOR, VENDORS, isHalved, metricValue, sortValue, PRODUCTS } from '../data'
 import { AXIS_PRECISIONS, type AtlasProduct } from '../data/types'
 import { fmtBandwidth, fmtMetric } from '../format'
 import { useAtlas } from '../state'
@@ -23,8 +23,12 @@ export function TableView() {
     if (sortKey === 'brand')
       return ps.sort((a, b) => VENDORS.indexOf(a.vendor) - VENDORS.indexOf(b.vendor) || ORDER.get(a.id)! - ORDER.get(b.id)!)
     const mode = { marketing, unlocked }
-    return ps.sort((a, b) => (metricValue(b, sortKey, metric, mode) ?? -1) - (metricValue(a, sortKey, metric, mode) ?? -1))
+    return ps.sort((a, b) => (sortValue(b, sortKey, metric, mode) ?? -1) - (sortValue(a, sortKey, metric, mode) ?? -1))
   }, [selected, sortKey, metric, marketing, unlocked])
+  // bandwidth has no precision columns; there every ranking is by bandwidth
+  const bandwidth = metric === 'bandwidth'
+  const cols = bandwidth ? [] : AXIS_PRECISIONS
+  const bwSort = sortKey === 'bandwidth' || (bandwidth && sortKey !== 'brand')
 
   return (
     <div className="table-view">
@@ -37,14 +41,18 @@ export function TableView() {
                   {t.hardware}
                 </button>
               </th>
-              {AXIS_PRECISIONS.map((k) => (
+              {cols.map((k) => (
                 <th key={k} className="mono" aria-sort={sortKey === k ? 'descending' : 'none'}>
                   <button className={sortKey === k ? 'on' : ''} onClick={() => setSortKey(k)}>
                     {PRECISION_LABEL[k]}
                   </button>
                 </th>
               ))}
-              <th>{t.bandwidth}</th>
+              <th aria-sort={bwSort ? 'descending' : 'none'}>
+                <button className={bwSort ? 'on' : ''} onClick={() => setSortKey('bandwidth')}>
+                  {t.bandwidth}
+                </button>
+              </th>
               <th>{t.power}</th>
             </tr>
           </thead>
@@ -57,7 +65,7 @@ export function TableView() {
                     {p.name}
                   </button>
                 </th>
-                {AXIS_PRECISIONS.map((k) => {
+                {cols.map((k) => {
                   const v = metricValue(p, k, metric, { marketing, unlocked })
                   const s = p.peaks[k]?.s ?? 'unknown'
                   const unl = unlocked && isHalved(p, k) && metric !== 'ratio'

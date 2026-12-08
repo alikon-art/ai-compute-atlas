@@ -14,6 +14,7 @@ Select brands, product lines and generations, then drag the scene to compare:
 - **Speed-up:** each precision relative to the same chip's FP16 rate.
 - **Efficiency:** GFLOPS per rated watt.
 - **Ridge point:** peak ÷ memory bandwidth, the arithmetic intensity at which a workload stops being bandwidth-bound.
+- **Bandwidth:** peak memory bandwidth, one bar per chip.
 
 Each bar shows how a precision runs:
 

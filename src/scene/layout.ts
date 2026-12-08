@@ -1,4 +1,4 @@
-import { PRODUCT_BY_ID, PRODUCTS, VENDORS, isHalved, metricValue } from '../data'
+import { PRODUCT_BY_ID, PRODUCTS, VENDORS, isHalved, metricValue, sortValue } from '../data'
 import type { AtlasProduct, AxisPrecision, Metric, Scale, Status, VendorId } from '../data/types'
 import type { SortKey } from '../state'
 
@@ -48,6 +48,8 @@ export interface Layout {
   x1: number
   z0: number
   z1: number
+  /** depth the field takes with every chosen precision as a lane, whatever the metric; the camera frames this */
+  frame: { z0: number; z1: number }
   ticks: { value: number; y: number; major: boolean }[]
   toY: (v: number) => number
   domain: [number, number]
@@ -82,7 +84,7 @@ export function computeLayout(
     )
   } else {
     const mode = { unlocked }
-    products.sort((a, b) => (metricValue(b, sortKey, metric, mode) ?? -1) - (metricValue(a, sortKey, metric, mode) ?? -1))
+    products.sort((a, b) => (sortValue(b, sortKey, metric, mode) ?? -1) - (sortValue(a, sortKey, metric, mode) ?? -1))
   }
 
   // x positions; vendor gaps only matter when grouped by brand
@@ -107,9 +109,13 @@ export function computeLayout(
     s.x1 -= shift
   }
 
-  const depth = Math.max(0, (precisions.length - 1) * LANE_D)
+  const bandwidth = metric === 'bandwidth'
+  const frameDepth = Math.max(0, (precisions.length - 1) * LANE_D)
+  // bandwidth has no precision: one lane, carried by the front precision so its bars turn into the bandwidth bars
+  const lanePrecs = bandwidth ? precisions.slice(0, 1) : precisions
+  const depth = Math.max(0, (lanePrecs.length - 1) * LANE_D)
   // first precision (usually the slowest) sits at the front so taller lanes stay visible behind it
-  const lanes = precisions.map((prec, i) => ({ prec, z: depth / 2 - i * LANE_D }))
+  const lanes = lanePrecs.map((prec, i) => ({ prec, z: depth / 2 - i * LANE_D }))
 
   // value domain
   const vals: number[] = []
@@ -117,8 +123,8 @@ export function computeLayout(
   for (const col of columns) {
     for (const lane of lanes) {
       const v = metricValue(col.product, lane.prec, metric, { unlocked })
-      const g = marketing ? metricValue(col.product, lane.prec, metric, { marketing, unlocked }) : null
-      const l = unlocked && isHalved(col.product, lane.prec) ? metricValue(col.product, lane.prec, metric) : null
+      const g = marketing && !bandwidth ? metricValue(col.product, lane.prec, metric, { marketing, unlocked }) : null
+      const l = unlocked && !bandwidth && isHalved(col.product, lane.prec) ? metricValue(col.product, lane.prec, metric) : null
       if (v != null && v > 0) vals.push(v)
       if (g != null && g > 0) vals.push(g)
       raw.push({ col, lane, v, g, l })
@@ -155,6 +161,13 @@ export function computeLayout(
 
   const cells: Cell[] = raw.map(({ col, lane, v, g, l }) => {
     const peak = col.product.peaks[lane.prec]
+    const status: Status = bandwidth
+      ? v == null
+        ? 'unknown'
+        : 'native'
+      : v == null && peak?.s !== 'unknown' && peak?.s !== 'unsupported'
+        ? 'unknown'
+        : (peak?.s ?? 'unknown')
     const h = v != null ? toY(v) : 0
     const gh = g != null && v != null && g > v * 1.001 ? toY(g) : 0
     const lh = l != null && v != null && l < v * 0.999 ? toY(l) : 0
@@ -167,7 +180,7 @@ export function computeLayout(
       z: lane.z,
       value: v,
       ghost: g,
-      status: v == null && peak?.s !== 'unknown' && peak?.s !== 'unsupported' ? 'unknown' : (peak?.s ?? 'unknown'),
+      status,
       h,
       gh,
       lh,
@@ -185,6 +198,7 @@ export function computeLayout(
     x1: width / 2,
     z0: -depth / 2,
     z1: depth / 2,
+    frame: { z0: -frameDepth / 2, z1: frameDepth / 2 },
     ticks,
     toY,
     domain,

@@ -5,7 +5,7 @@ import type { Lang } from './i18n'
 import { DEFAULT_WORKLOAD, decodeWorkload, encodeWorkload, type WorkloadInput } from './workload'
 
 export type ViewPreset = 'iso' | 'front' | 'top'
-export type SortKey = 'brand' | AxisPrecision
+export type SortKey = 'brand' | 'bandwidth' | AxisPrecision
 export type Mode = 'scene' | 'table'
 
 export const DEFAULT_PRECISIONS: AxisPrecision[] = ['fp32', 'tf32', 'bf16', 'fp16', 'fp8', 'int8', 'fp4', 'int4']
@@ -55,7 +55,7 @@ interface AtlasState {
 
 /* ---------- URL hash <-> state ---------- */
 
-const METRICS: Metric[] = ['peak', 'ratio', 'perWatt', 'ridge']
+const METRICS: Metric[] = ['peak', 'ratio', 'perWatt', 'ridge', 'bandwidth']
 
 function readHash() {
   const out: Partial<AtlasState> = {}
@@ -74,7 +74,7 @@ function readHash() {
   if (h.get('mk') === '1') out.marketing = true
   if (h.get('u') === '1') out.unlocked = true
   const o = h.get('o')
-  if (o && (o === 'brand' || (AXIS_PRECISIONS as readonly string[]).includes(o))) out.sortKey = o as SortKey
+  if (o && (o === 'brand' || o === 'bandwidth' || (AXIS_PRECISIONS as readonly string[]).includes(o))) out.sortKey = o as SortKey
   const l = h.get('l')
   if (l === 'zh' || l === 'en') out.lang = l
   const f = h.get('f')
