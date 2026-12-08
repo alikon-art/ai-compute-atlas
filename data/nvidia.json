@@ -4,8 +4,8 @@
     {
       "id": "turing",
       "name": "Turing",
-      "notes_zh": "第二代 Tensor Core；GeForce 把 FP16 的 FP32 累加砍半，INT8/INT4 不锁；Quadro RTX 全速。无 BF16/TF32/FP8，无稀疏。",
-      "notes_en": "2nd-gen Tensor Cores. GeForce halves FP32-accumulate for FP16; INT8 and INT4 are not halved. Quadro RTX runs full rate. No BF16/TF32/FP8, no sparsity."
+      "notes_zh": "第二代 Tensor Core；GeForce 把 FP16 的 FP32 累加砍半，INT8/INT4 不锁；Quadro RTX 与数据中心卡 T4 全速。无 BF16/TF32/FP8，无稀疏。",
+      "notes_en": "2nd-gen Tensor Cores. GeForce halves FP32-accumulate for FP16; INT8 and INT4 are not halved. Quadro RTX and the data-center T4 run full rate. No BF16/TF32/FP8, no sparsity."
     },
     {
       "id": "ampere-ga10x",
@@ -22,8 +22,8 @@
     {
       "id": "ada",
       "name": "Ada Lovelace",
-      "notes_zh": "新增 FP8；GeForce 把 TF32/BF16/FP16/FP8 的 FP32 累加砍半，INT8/INT4 不锁；RTX 6000 Ada 全速。",
-      "notes_en": "Adds FP8. GeForce halves FP32-accumulate for TF32/BF16/FP16/FP8; INT8 and INT4 are not halved. RTX 6000 Ada runs full rate."
+      "notes_zh": "新增 FP8；GeForce 把 TF32/BF16/FP16/FP8 的 FP32 累加砍半，INT8/INT4 不锁；RTX 6000 Ada 与数据中心卡 L4 全速。",
+      "notes_en": "Adds FP8. GeForce halves FP32-accumulate for TF32/BF16/FP16/FP8; INT8 and INT4 are not halved. RTX 6000 Ada and the data-center L4 run full rate."
     },
     {
       "id": "hopper",
@@ -2221,6 +2221,92 @@
       ]
     },
     {
+      "id": "t4",
+      "name": "T4 16GB PCIe",
+      "short": "T4",
+      "line": "Data Center",
+      "generation": "Turing",
+      "arch": "turing",
+      "chip": "TU104",
+      "kind": "Accelerator",
+      "year": 2018,
+      "units": {
+        "count": 40,
+        "label": "SM"
+      },
+      "clock_mhz": 1590,
+      "memory": {
+        "capacity_gb": [
+          16
+        ],
+        "type": "GDDR6",
+        "bus_bits": 256,
+        "bandwidth_gbs": 320,
+        "shared": false
+      },
+      "power_w": 70,
+      "peaks": {
+        "fp32": {
+          "v": 8.1,
+          "s": "vector"
+        },
+        "tf32": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "bf16": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "fp16": {
+          "v": 65.1,
+          "s": "native"
+        },
+        "fp16_acc16": {
+          "v": 65.1,
+          "s": "native"
+        },
+        "fp8": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "fp8_acc16": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "int8": {
+          "v": 130.3,
+          "s": "native"
+        },
+        "fp6": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "fp4": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "int4": {
+          "v": 260.5,
+          "s": "native"
+        }
+      },
+      "sparsity_2x": [],
+      "confidence": "official",
+      "notes_zh": "数据表给 FP32 8.1、FP16（FP32 累加）65、INT8 130、INT4 260，此处按 40 SM × 1590 MHz 保留一位小数。数据中心卡，FP16 的 FP32 累加不降速。无 BF16/TF32，无稀疏。带宽取产品简报的 320 GB/s，数据表写 300 GB/s。",
+      "notes_en": "Datasheet: FP32 8.1, FP16 (FP32 accumulate) 65, INT8 130, INT4 260; one decimal here at 40 SM x 1590 MHz. A data-center card, so FP32 accumulate runs full rate. No BF16/TF32, no sparsity. Bandwidth is the product brief’s 320 GB/s; the datasheet says 300 GB/s.",
+      "sources": [
+        {
+          "label": "NVIDIA T4 Tensor Core GPU datasheet",
+          "url": "https://www.nvidia.com/content/dam/en-zz/Solutions/Data-Center/tesla-t4/t4-tensor-core-datasheet-951643.pdf"
+        },
+        {
+          "label": "NVIDIA T4 70W Low Profile PCIe GPU Accelerator product brief (PB-09256-001_v05)",
+          "url": "https://www.nvidia.com/content/dam/en-zz/Solutions/Data-Center/tesla-t4/t4-tensor-core-product-brief.pdf"
+        }
+      ]
+    },
+    {
       "id": "a100-80gb-sxm",
       "name": "A100 80GB SXM",
       "short": "A100",
@@ -2310,6 +2396,105 @@
         {
           "label": "NVIDIA A100 datasheet (Jun 2021)",
           "url": "https://www.nvidia.com/content/dam/en-zz/Solutions/Data-Center/a100/pdf/nvidia-a100-datasheet-us-nvidia-1758950-r4-web.pdf"
+        }
+      ]
+    },
+    {
+      "id": "l4",
+      "name": "L4 24GB PCIe",
+      "short": "L4",
+      "line": "Data Center",
+      "generation": "Ada Lovelace",
+      "arch": "ada",
+      "chip": "AD104",
+      "kind": "Accelerator",
+      "year": 2023,
+      "units": {
+        "count": 58,
+        "label": "SM"
+      },
+      "clock_mhz": 2040,
+      "memory": {
+        "capacity_gb": [
+          24
+        ],
+        "type": "GDDR6",
+        "bus_bits": 192,
+        "bandwidth_gbs": 300,
+        "shared": false
+      },
+      "power_w": 72,
+      "peaks": {
+        "fp32": {
+          "v": 30.3,
+          "s": "vector"
+        },
+        "tf32": {
+          "v": 60.6,
+          "s": "native"
+        },
+        "bf16": {
+          "v": 121.2,
+          "s": "native"
+        },
+        "fp16": {
+          "v": 121.2,
+          "s": "native"
+        },
+        "fp16_acc16": {
+          "v": 121.2,
+          "s": "native"
+        },
+        "fp8": {
+          "v": 242.3,
+          "s": "native"
+        },
+        "fp8_acc16": {
+          "v": 242.3,
+          "s": "native"
+        },
+        "int8": {
+          "v": 242.3,
+          "s": "native"
+        },
+        "fp6": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "fp4": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "int4": {
+          "v": 484.6,
+          "s": "native"
+        }
+      },
+      "sparsity_2x": [
+        "tf32",
+        "bf16",
+        "fp16",
+        "fp16_acc16",
+        "fp8",
+        "fp8_acc16",
+        "int8",
+        "int4"
+      ],
+      "confidence": "official",
+      "notes_zh": "数据表只给稀疏值（TF32 120、FP16/BF16 242、FP8/INT8 485），稠密取一半，此处按 58 SM × 2040 MHz 保留一位小数。BF16 标明为 FP32 累加，数据中心卡全速。INT4 不在数据表上，按 Ada 每 SM 速率取 INT8 的 2 倍。",
+      "notes_en": "The datasheet lists sparse rates only (TF32 120, FP16/BF16 242, FP8/INT8 485); dense is half, one decimal here at 58 SM x 2040 MHz. BF16 is quoted at FP32 accumulate: full rate on this data-center card. INT4 is not on the datasheet; it is 2x INT8 at Ada’s per-SM rate.",
+      "sources": [
+        {
+          "label": "NVIDIA L4 Tensor Core GPU, product specifications",
+          "url": "https://www.nvidia.com/en-us/data-center/l4/"
+        },
+        {
+          "label": "NVIDIA L4 product brief (PB-11316-001_v01)",
+          "url": "https://www.nvidia.com/content/dam/en-zz/Solutions/Data-Center/l4/PB-11316-001_v01.pdf"
+        },
+        {
+          "label": "Lenovo Press LP1717, ThinkSystem NVIDIA L4 24GB PCIe Gen4 Passive GPU, Table 2",
+          "url": "https://lenovopress.lenovo.com/lp1717-nvidia-l4-24gb-pcie-gen4-passive-gpu"
         }
       ]
     },
