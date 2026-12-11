@@ -8,7 +8,7 @@ English | [简体中文](README.zh-CN.md)
 
 An interactive 3D map of the theoretical AI throughput of GPUs, iGPUs and SoCs from NVIDIA, AMD, Intel and Apple, plus Chinese GPUs and accelerator cards from other vendors, at every precision: FP32, TF32, BF16, FP16, FP8, INT8, FP6, FP4 and INT4.
 
-Select brands, product lines and generations, then drag the scene to compare:
+A left drag turns the scene around the point you press. Select brands, product lines and generations to compare five metrics:
 
 - **Peak:** dense TFLOPS / TOPS.
 - **Speed-up:** each precision relative to the same chip's FP16 rate.

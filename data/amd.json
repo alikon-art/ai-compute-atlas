@@ -20,6 +20,18 @@
       "notes_en": "Per CU/clk: FP16/BF16 1024, FP8/INT8 2048, INT4 4096; FP32 acc full rate; FP8 acc FP32 only; 4:2 sparsity; no FP4/TF32"
     },
     {
+      "id": "gcn5",
+      "name": "GCN5 (Vega 10)",
+      "notes_zh": "无矩阵单元。打包 FP16（FP16 累加）为 FP32 的 2 倍；FP16 用 FP32 累加按 FP32 速率记。没有 INT8 点积指令，无 BF16/FP8。",
+      "notes_en": "No matrix units. Packed FP16 (FP16 accumulate) runs at 2x FP32; FP16 with FP32 accumulate counts at the FP32 rate. No INT8 dot-product instructions, no BF16/FP8."
+    },
+    {
+      "id": "gcn5-1",
+      "name": "GCN5.1 (Vega 20)",
+      "notes_zh": "无矩阵单元。新增点积指令：V_DOT2_F32_F16 让 FP16 用 FP32 累加也跑 FP32 的 2 倍，V_DOT4_I32_I8 为 4 倍，V_DOT8_I32_I4 为 8 倍。无 BF16/FP8。",
+      "notes_en": "No matrix units. Adds dot-product instructions: V_DOT2_F32_F16 runs FP16 with FP32 accumulate at 2x FP32, V_DOT4_I32_I8 at 4x and V_DOT8_I32_I4 at 8x. No BF16/FP8."
+    },
+    {
       "id": "cdna3",
       "name": "CDNA3",
       "notes_zh": "独立 Matrix Core；每CU每周期 TF32 1024、FP16 2048、FP8/INT8 4096；FP8为FNUZ；2:4稀疏；无INT4矩阵",
@@ -1774,6 +1786,261 @@
         {
           "label": "AMD ROCm docs: Data types and precision support",
           "url": "https://rocm.docs.amd.com/en/latest/reference/precision-support.html"
+        }
+      ]
+    },
+    {
+      "id": "radeon-instinct-mi25",
+      "name": "Radeon Instinct MI25",
+      "short": "MI25",
+      "line": "Instinct",
+      "generation": "GCN5 · Vega",
+      "arch": "gcn5",
+      "chip": "Vega 10 (gfx900)",
+      "kind": "Accelerator",
+      "year": 2017,
+      "units": {
+        "count": 64,
+        "label": "CU"
+      },
+      "clock_mhz": 1500,
+      "memory": {
+        "capacity_gb": [
+          16
+        ],
+        "type": "HBM2",
+        "bus_bits": 2048,
+        "bandwidth_gbs": 484,
+        "shared": false
+      },
+      "power_w": 300,
+      "peaks": {
+        "fp32": {
+          "v": 12.3,
+          "s": "vector"
+        },
+        "tf32": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "bf16": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "fp16": {
+          "v": 12.3,
+          "s": "vector"
+        },
+        "fp16_acc16": {
+          "v": 24.6,
+          "s": "vector"
+        },
+        "fp8": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "fp8_acc16": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "int8": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "fp6": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "fp4": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "int4": {
+          "v": null,
+          "s": "unsupported"
+        }
+      },
+      "sparsity_2x": [],
+      "confidence": "official",
+      "notes_zh": "AMD 规格页：FP32 12.29、FP16 24.6（打包 FP16，FP16 累加），对应 64 CU × 1500 MHz（规格页未列频率）。FP16 用 FP32 累加按 FP32 速率记。Vega 10 没有 INT8 点积指令，INT8 记为不支持。",
+      "notes_en": "AMD spec page: FP32 12.29, FP16 24.6 (packed FP16, FP16 accumulate), i.e. 64 CU x 1500 MHz (the page lists no clock). FP16 with FP32 accumulate counts at the FP32 rate. Vega 10 has no INT8 dot-product instructions, so INT8 is unsupported.",
+      "sources": [
+        {
+          "label": "AMD Instinct MI25 specifications",
+          "url": "https://www.amd.com/en/support/downloads/drivers.html/accelerators/instinct/instinct-mi-series/instinct-mi25.html"
+        }
+      ]
+    },
+    {
+      "id": "radeon-instinct-mi50",
+      "name": "Radeon Instinct MI50",
+      "short": "MI50",
+      "line": "Instinct",
+      "generation": "GCN5 · Vega",
+      "arch": "gcn5-1",
+      "chip": "Vega 20 (gfx906)",
+      "kind": "Accelerator",
+      "year": 2018,
+      "units": {
+        "count": 60,
+        "label": "CU"
+      },
+      "clock_mhz": 1725,
+      "memory": {
+        "capacity_gb": [
+          16,
+          32
+        ],
+        "type": "HBM2",
+        "bus_bits": 4096,
+        "bandwidth_gbs": 1024,
+        "shared": false
+      },
+      "power_w": 300,
+      "peaks": {
+        "fp32": {
+          "v": 13.2,
+          "s": "vector"
+        },
+        "tf32": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "bf16": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "fp16": {
+          "v": 26.5,
+          "s": "vector"
+        },
+        "fp16_acc16": {
+          "v": 26.5,
+          "s": "vector"
+        },
+        "fp8": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "fp8_acc16": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "int8": {
+          "v": 53.0,
+          "s": "vector"
+        },
+        "fp6": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "fp4": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "int4": {
+          "v": 106.0,
+          "s": "vector"
+        }
+      },
+      "sparsity_2x": [],
+      "confidence": "official",
+      "notes_zh": "AMD 规格页：FP16 26.5、FP32 13.3、INT8 53，对应 60 CU × 1725 MHz，此处保留一位小数。FP16 用 FP32 累加走 V_DOT2_F32_F16，与 FP16 同速。INT4 不在规格页上，按 V_DOT8_I32_I4 取 INT8 的 2 倍。",
+      "notes_en": "AMD spec page: FP16 26.5, FP32 13.3, INT8 53, i.e. 60 CU x 1725 MHz; one decimal here. FP16 with FP32 accumulate uses V_DOT2_F32_F16 at the FP16 rate. INT4 is not on the spec page; it is 2x INT8 via V_DOT8_I32_I4.",
+      "sources": [
+        {
+          "label": "AMD Instinct MI50 specifications",
+          "url": "https://www.amd.com/en/support/downloads/drivers.html/accelerators/instinct/instinct-mi-series/instinct-mi50.html"
+        },
+        {
+          "label": "LLVM AMDGPU, syntax of gfx906 instructions (V_DOT2_F32_F16, V_DOT4_I32_I8, V_DOT8_I32_I4)",
+          "url": "https://rocm.docs.amd.com/projects/llvm-project/en/latest/reference/AMDGPU/AMDGPUAsmGFX906.html"
+        }
+      ]
+    },
+    {
+      "id": "radeon-instinct-mi60",
+      "name": "Radeon Instinct MI60",
+      "short": "MI60",
+      "line": "Instinct",
+      "generation": "GCN5 · Vega",
+      "arch": "gcn5-1",
+      "chip": "Vega 20 (gfx906)",
+      "kind": "Accelerator",
+      "year": 2018,
+      "units": {
+        "count": 64,
+        "label": "CU"
+      },
+      "clock_mhz": 1800,
+      "memory": {
+        "capacity_gb": [
+          32
+        ],
+        "type": "HBM2",
+        "bus_bits": 4096,
+        "bandwidth_gbs": 1024,
+        "shared": false
+      },
+      "power_w": 300,
+      "peaks": {
+        "fp32": {
+          "v": 14.7,
+          "s": "vector"
+        },
+        "tf32": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "bf16": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "fp16": {
+          "v": 29.5,
+          "s": "vector"
+        },
+        "fp16_acc16": {
+          "v": 29.5,
+          "s": "vector"
+        },
+        "fp8": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "fp8_acc16": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "int8": {
+          "v": 59.0,
+          "s": "vector"
+        },
+        "fp6": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "fp4": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "int4": {
+          "v": 118.0,
+          "s": "vector"
+        }
+      },
+      "sparsity_2x": [],
+      "confidence": "official",
+      "notes_zh": "AMD 规格页：FP16 29.5、FP32 14.7、INT8 59，对应 64 CU × 1800 MHz。FP16 用 FP32 累加走 V_DOT2_F32_F16，与 FP16 同速。INT4 不在规格页上，按 V_DOT8_I32_I4 取 INT8 的 2 倍。",
+      "notes_en": "AMD spec page: FP16 29.5, FP32 14.7, INT8 59, i.e. 64 CU x 1800 MHz. FP16 with FP32 accumulate uses V_DOT2_F32_F16 at the FP16 rate. INT4 is not on the spec page; it is 2x INT8 via V_DOT8_I32_I4.",
+      "sources": [
+        {
+          "label": "AMD Instinct MI60 specifications",
+          "url": "https://www.amd.com/en/support/downloads/drivers.html/accelerators/instinct/instinct-mi-series/instinct-mi60.html"
+        },
+        {
+          "label": "LLVM AMDGPU, syntax of gfx906 instructions (V_DOT2_F32_F16, V_DOT4_I32_I8, V_DOT8_I32_I4)",
+          "url": "https://rocm.docs.amd.com/projects/llvm-project/en/latest/reference/AMDGPU/AMDGPUAsmGFX906.html"
         }
       ]
     },

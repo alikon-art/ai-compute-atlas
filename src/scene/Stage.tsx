@@ -106,7 +106,60 @@ function fit(c: CameraControls, cam: THREE.PerspectiveCamera, pts: THREE.Vector3
     dist *= Math.max((x1 - x0) / 2, (y1 - y0) / 2) / margin
   }
   const pos = target.clone().addScaledVector(dir, dist)
+  // a drag pivot leaves a focal offset behind; framing starts from none
+  void c.setFocalOffset(0, 0, 0, animate)
   void c.setLookAt(pos.x, pos.y, pos.z, target.x, target.y, target.z, animate)
+}
+
+const MIN_DIST = 4
+const MAX_DIST = 160
+const floorPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0)
+
+/** Left drag orbits around the bar or floor point under the cursor instead of the middle of the screen. */
+function useCursorPivot(ref: React.RefObject<CameraControls>, layout: Layout) {
+  const gl = useThree((s) => s.gl)
+  const scene = useThree((s) => s.scene)
+  const camera = useThree((s) => s.camera)
+  const field = useRef(layout)
+  field.current = layout
+
+  useEffect(() => {
+    const el = gl.domElement
+    const ray = new THREE.Raycaster()
+    const ndc = new THREE.Vector2()
+    const hit = new THREE.Vector3()
+    const sph = new THREE.Spherical()
+    const onDown = (e: PointerEvent) => {
+      const c = ref.current
+      if (!c || e.button !== 0 || !e.isPrimary) return
+      const r = el.getBoundingClientRect()
+      ndc.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1)
+      camera.updateMatrixWorld()
+      ray.setFromCamera(ndc, camera)
+      const bars: THREE.Object3D[] = []
+      scene.traverseVisible((o) => {
+        if ((o as THREE.InstancedMesh).isInstancedMesh) bars.push(o)
+      })
+      const bar = ray.intersectObjects(bars, false)[0]
+      if (bar) hit.copy(bar.point)
+      else if (ray.ray.intersectPlane(floorPlane, hit)) {
+        // a floor point far past the field (near the horizon) would swing the view wildly
+        const l = field.current
+        const m = LANE_D * 2
+        hit.x = THREE.MathUtils.clamp(hit.x, l.x0 - m, l.x1 + m)
+        hit.z = THREE.MathUtils.clamp(hit.z, l.frame.z0 - m, l.frame.z1 + m)
+      } else return
+      const d = hit.distanceTo(camera.position)
+      // the controls clamp the orbit radius; a pivot outside it would make the camera jump
+      if (d < MIN_DIST + 0.1 || d > MAX_DIST - 0.1) return
+      // stop any glide where it is, so moving the pivot cannot move the camera
+      c.getSpherical(sph, false)
+      void c.rotateTo(sph.theta, sph.phi, false)
+      c.setOrbitPoint(hit.x, hit.y, hit.z)
+    }
+    el.addEventListener('pointerdown', onDown, { capture: true })
+    return () => el.removeEventListener('pointerdown', onDown, { capture: true })
+  }, [gl, scene, camera, ref])
 }
 
 function Rig({ layout }: { layout: Layout }) {
@@ -121,6 +174,7 @@ function Rig({ layout }: { layout: Layout }) {
   const first = useRef(true)
   const safe = useRef<Safe | null>(null)
   const target = useRef<Safe>({ l: 0, t: 0, r: 1, b: 1 })
+  useCursorPivot(ref, layout)
 
   const pts = useMemo(() => framePoints(layout), [layout])
   // switching metric, scale, sort or workload keeps the camera where the user left it;
@@ -218,8 +272,8 @@ function Rig({ layout }: { layout: Layout }) {
       draggingSmoothTime={0.12}
       minPolarAngle={0}
       maxPolarAngle={Math.PI / 2 - 0.06}
-      minDistance={4}
-      maxDistance={160}
+      minDistance={MIN_DIST}
+      maxDistance={MAX_DIST}
       dollySpeed={0.6}
     />
   )

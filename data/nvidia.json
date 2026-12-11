@@ -2,6 +2,18 @@
   "vendor": "NVIDIA",
   "architectures": [
     {
+      "id": "pascal-gp100",
+      "name": "Pascal (GP100)",
+      "notes_zh": "无 Tensor Core。CUDA 核心原生 FP16 为 FP32 的 2 倍（half2，FP16 累加）；FP16 用 FP32 累加按 FP32 速率。没有 DP4A，不跑 INT8。无 BF16/TF32/FP8。",
+      "notes_en": "No Tensor Cores. CUDA cores run FP16 at 2x FP32 (half2, FP16 accumulate); FP16 with FP32 accumulate runs at the FP32 rate. No DP4A, so no INT8. No BF16/TF32/FP8."
+    },
+    {
+      "id": "pascal-gp10x",
+      "name": "Pascal (GP102/GP104)",
+      "notes_zh": "无 Tensor Core。新增 DP4A：INT8 点积为 FP32 的 4 倍。原生 FP16 只有 FP32 的 1/64，FP16 按 FP16 存储、FP32 计算，记 FP32 速率。无 BF16/TF32/FP8/INT4。",
+      "notes_en": "No Tensor Cores. Adds DP4A: INT8 dot products at 4x FP32. Native FP16 runs at 1/64 of FP32, so FP16 data is computed in FP32, at the FP32 rate. No BF16/TF32/FP8/INT4."
+    },
+    {
       "id": "volta",
       "name": "Volta",
       "notes_zh": "第一代 Tensor Core，只做 FP16 乘法，FP16 与 FP32 累加同速。无 BF16/TF32/FP8，张量单元不做 INT8/INT4（INT8 只能在 CUDA 核心上跑 DP4A），无稀疏。",
@@ -2223,6 +2235,264 @@
         {
           "label": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition product page",
           "url": "https://www.nvidia.com/en-us/products/workstations/professional-desktop-gpus/rtx-pro-6000/"
+        }
+      ]
+    },
+    {
+      "id": "p100-pcie-16gb",
+      "name": "Tesla P100 PCIe 16GB",
+      "short": "P100",
+      "line": "Data Center",
+      "generation": "Pascal",
+      "arch": "pascal-gp100",
+      "chip": "GP100",
+      "kind": "Accelerator",
+      "year": 2016,
+      "units": {
+        "count": 56,
+        "label": "SM"
+      },
+      "clock_mhz": 1303,
+      "memory": {
+        "capacity_gb": [
+          16
+        ],
+        "type": "HBM2",
+        "bus_bits": 4096,
+        "bandwidth_gbs": 732,
+        "shared": false
+      },
+      "power_w": 250,
+      "peaks": {
+        "fp32": {
+          "v": 9.3,
+          "s": "vector"
+        },
+        "tf32": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "bf16": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "fp16": {
+          "v": 9.3,
+          "s": "vector"
+        },
+        "fp16_acc16": {
+          "v": 18.7,
+          "s": "vector"
+        },
+        "fp8": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "fp8_acc16": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "int8": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "fp6": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "fp4": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "int4": {
+          "v": null,
+          "s": "unsupported"
+        }
+      },
+      "sparsity_2x": [],
+      "confidence": "official",
+      "notes_zh": "数据表 FP32 9.3、FP16 18.7（half2，FP16 累加），对应 56 SM × 1303 MHz；产品简报写最高加速 1328 MHz。FP16 用 FP32 累加按 FP32 速率记。GP100 没有 DP4A，INT8 记为不支持。另有 12 GB 版（3072 位，549 GB/s）和 SXM2 版（300 W，1480 MHz，FP32 10.6、FP16 21.2）。",
+      "notes_en": "Datasheet: FP32 9.3, FP16 18.7 (half2, FP16 accumulate), i.e. 56 SM x 1303 MHz; the product brief gives a 1328 MHz maximum boost. FP16 with FP32 accumulate runs at the FP32 rate. GP100 has no DP4A, so INT8 is unsupported. A 12 GB card (3072-bit, 549 GB/s) and the SXM2 module (300 W, 1480 MHz, FP32 10.6, FP16 21.2) also exist.",
+      "sources": [
+        {
+          "label": "NVIDIA Tesla P100 PCIe datasheet",
+          "url": "https://www.nvidia.com/content/dam/en-zz/Solutions/Data-Center/tesla-p100/pdf/nvidia-tesla-p100-PCIe-datasheet.pdf"
+        },
+        {
+          "label": "NVIDIA Tesla P100 PCIe product brief (PB-08248-001_v01)",
+          "url": "https://images.nvidia.com/content/tesla/pdf/NV-tesla-p100-pcie-PB-08248-001-v01.pdf"
+        }
+      ]
+    },
+    {
+      "id": "p40",
+      "name": "Tesla P40",
+      "short": "P40",
+      "line": "Data Center",
+      "generation": "Pascal",
+      "arch": "pascal-gp10x",
+      "chip": "GP102",
+      "kind": "Accelerator",
+      "year": 2016,
+      "units": {
+        "count": 30,
+        "label": "SM"
+      },
+      "clock_mhz": 1531,
+      "memory": {
+        "capacity_gb": [
+          24
+        ],
+        "type": "GDDR5",
+        "bus_bits": 384,
+        "bandwidth_gbs": 346,
+        "shared": false
+      },
+      "power_w": 250,
+      "peaks": {
+        "fp32": {
+          "v": 11.8,
+          "s": "vector"
+        },
+        "tf32": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "bf16": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "fp16": {
+          "v": 11.8,
+          "s": "vector"
+        },
+        "fp16_acc16": {
+          "v": 11.8,
+          "s": "vector"
+        },
+        "fp8": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "fp8_acc16": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "int8": {
+          "v": 47.0,
+          "s": "vector"
+        },
+        "fp6": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "fp4": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "int4": {
+          "v": null,
+          "s": "unsupported"
+        }
+      },
+      "sparsity_2x": [],
+      "confidence": "official",
+      "notes_zh": "取自 NVIDIA 开发者博客的 P4/P40 规格表（30 SM、1531 MHz）：FP32 11758 GFLOPS、INT8 47.0（DP4A）。原生 FP16 只有 FP32 的 1/64，FP16 按 FP16 存储、FP32 计算，记 FP32 速率。产品简报写带宽最高 347 GB/s。",
+      "notes_en": "NVIDIA Developer Blog P4/P40 table (30 SM, 1531 MHz): FP32 11758 GFLOPS, INT8 47.0 (DP4A). Native FP16 runs at 1/64 of FP32, so FP16 is FP16 data computed in FP32, at the FP32 rate. The product brief gives up to 347 GB/s.",
+      "sources": [
+        {
+          "label": "NVIDIA Developer Blog, New Pascal GPUs Accelerate Inference in the Data Center (Tesla P4/P40 spec table)",
+          "url": "https://developer.nvidia.com/blog/new-pascal-gpus-accelerate-inference-in-the-data-center/"
+        },
+        {
+          "label": "NVIDIA Tesla P40 product brief (PB-08338-001_v01)",
+          "url": "https://images.nvidia.com/content/pdf/tesla/Tesla-P40-Product-Brief.pdf"
+        }
+      ]
+    },
+    {
+      "id": "p4",
+      "name": "Tesla P4",
+      "short": "P4",
+      "line": "Data Center",
+      "generation": "Pascal",
+      "arch": "pascal-gp10x",
+      "chip": "GP104",
+      "kind": "Accelerator",
+      "year": 2016,
+      "units": {
+        "count": 20,
+        "label": "SM"
+      },
+      "clock_mhz": 1063,
+      "memory": {
+        "capacity_gb": [
+          8
+        ],
+        "type": "GDDR5",
+        "bus_bits": 256,
+        "bandwidth_gbs": 192,
+        "shared": false
+      },
+      "power_w": 75,
+      "peaks": {
+        "fp32": {
+          "v": 5.4,
+          "s": "vector"
+        },
+        "tf32": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "bf16": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "fp16": {
+          "v": 5.4,
+          "s": "vector"
+        },
+        "fp16_acc16": {
+          "v": 5.4,
+          "s": "vector"
+        },
+        "fp8": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "fp8_acc16": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "int8": {
+          "v": 21.8,
+          "s": "vector"
+        },
+        "fp6": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "fp4": {
+          "v": null,
+          "s": "unsupported"
+        },
+        "int4": {
+          "v": null,
+          "s": "unsupported"
+        }
+      },
+      "sparsity_2x": [],
+      "confidence": "official",
+      "notes_zh": "取自 NVIDIA 开发者博客的 P4/P40 规格表（20 SM、1063 MHz）：FP32 5442 GFLOPS、INT8 21.8（DP4A）。原生 FP16 只有 FP32 的 1/64，FP16 按 FP16 存储、FP32 计算，记 FP32 速率。另有 50 W 版；产品简报的默认加速为 1113 MHz。",
+      "notes_en": "NVIDIA Developer Blog P4/P40 table (20 SM, 1063 MHz): FP32 5442 GFLOPS, INT8 21.8 (DP4A). Native FP16 runs at 1/64 of FP32, so FP16 is FP16 data computed in FP32, at the FP32 rate. A 50 W option exists; the product brief gives a 1113 MHz default boost.",
+      "sources": [
+        {
+          "label": "NVIDIA Developer Blog, New Pascal GPUs Accelerate Inference in the Data Center (Tesla P4/P40 spec table)",
+          "url": "https://developer.nvidia.com/blog/new-pascal-gpus-accelerate-inference-in-the-data-center/"
+        },
+        {
+          "label": "NVIDIA Tesla P4 product brief (PB-08449-001_v01)",
+          "url": "https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/solutions/resources/documents1/Tesla-P4-Product-Brief.pdf"
         }
       ]
     },
